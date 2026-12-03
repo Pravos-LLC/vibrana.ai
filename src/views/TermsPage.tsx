@@ -8,6 +8,7 @@ import React from 'react';
 import Link from 'next/link';
 import { EnterprisePageShell } from '../components/enterprise/EnterprisePageShell';
 import { LEGAL_ENTITY, POSTAL_ADDRESS_LINE } from '../legal-entity-content';
+import { SERVICE_COMPLAINTS } from '../terms-content';
 
 export default function TermsPage() {
   return (
@@ -15,7 +16,7 @@ export default function TermsPage() {
       <section className="mx-auto max-w-4xl px-6 pb-24 pt-32">
         <h1 className="mb-8 text-4xl font-semibold text-ink">Terms of Service</h1>
         <div className="max-w-none text-ink-secondary">
-          <p className="mb-4 text-sm">Last updated: November 22, 2026</p>
+          <p className="mb-4 text-sm">Last updated: December 4, 2026</p>
 
           <section className="mb-8">
             <h2 className="mb-4 text-2xl font-semibold text-ink">Who We Are</h2>
@@ -49,6 +50,21 @@ export default function TermsPage() {
             <h2 className="mb-4 text-2xl font-semibold text-ink">Paid Services</h2>
             <p className="mb-4">
               Paid work, including Build Sprints, the Company Brain Lab and transformation engagements, is provided only under a separate written agreement, or a proposal you accept in writing. That agreement sets the scope, price, payment terms, any guarantee or refund, ownership of what we build, liability and governing law, and for that work it applies instead of these Terms. Prices, guarantees, payment schedules and other offer details on the site are summaries, not offers that can be accepted. The written agreement sets out the binding version.
+            </p>
+          </section>
+
+          <section className="mb-8">
+            <h2 className="mb-4 text-2xl font-semibold text-ink">{SERVICE_COMPLAINTS.heading}</h2>
+            <p className="mb-4">
+              {SERVICE_COMPLAINTS.intake}
+              <a href={`mailto:${LEGAL_ENTITY.contactEmail}`} className="underline">{LEGAL_ENTITY.contactEmail}</a>
+              {SERVICE_COMPLAINTS.details}
+            </p>
+            <p className="mb-4">{SERVICE_COMPLAINTS.process}</p>
+            <p className="mb-4">{SERVICE_COMPLAINTS.escalation}</p>
+            <p className="mb-4">
+              {SERVICE_COMPLAINTS.contentPolicyLead}
+              <Link href="/content-policy" className="underline">{SERVICE_COMPLAINTS.contentPolicyLabel}</Link>.
             </p>
           </section>
 
