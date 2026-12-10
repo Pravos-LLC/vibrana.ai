@@ -105,8 +105,6 @@ export const SPRINT_OUTCOMES = {
   eyebrow: 'What you get',
   heading: 'On day 10, you have three things.',
   accent: 'three things',
-  /** One line under the heading so the cards also fit the non-software tracks. */
-  trackNote: 'On the Governance and People tracks, the thing you get is a working policy or program, not software.',
   cards: [
     { visual: 'product', title: 'A working product, in use.', body: 'Not a demo and not a prototype. The people who will use it put it to work on real tasks while we watch, so what you get has already survived contact with your team. Every step that matters has a person approving it.' },
     { visual: 'team', title: 'A team that can build the next one.', body: 'One of your people builds with ours, in your tools, on your data. How much they build depends on how technical they are. By day 10 they know how it works and why, so they can fix it, extend it and start the next one without us.' },
@@ -210,11 +208,8 @@ export const SPRINT_TRACKS: readonly SprintTrackCard[] = [
     outcome: 'Take a prototype to production, or build a new product.',
     media: { video: 'build-sprint/team/john-workshop-16x9' },
     dayTen: 'On day 10: a product real users have already tried.',
-    leads: [
-      { name: 'John Ellison', photo: '/assets/team/john-ellison.webp' },
-      { name: 'Chetan Nandakumar', photo: '/assets/team/chetan-nandakumar.webp' },
-    ],
-    ledBy: 'Led by John Ellison, with Chetan Nandakumar',
+    leads: [{ name: 'John Ellison', photo: '/assets/team/john-ellison.webp' }],
+    ledBy: 'Led by John Ellison',
   },
   {
     id: 'workflow',
@@ -322,7 +317,6 @@ export const SPRINT_TEAM = {
   accent: 'build with you',
   members: [
     { name: 'John Ellison', role: 'Leads Product', line: '16 years building software. Built and exited two companies.', photo: '/assets/team/polaroid/john-ellison.webp', angle: -3 },
-    { name: 'Chetan Nandakumar', role: 'Co-leads Product', line: 'AI PhD from UC Berkeley. 10+ years launching AI products.', photo: '/assets/team/polaroid/chetan-nandakumar.webp', angle: 2 },
     { name: 'Abe Isleem', role: 'Leads Workflow automation', line: 'Senior AI engineer, 8+ years, formerly at Microsoft.', photo: '/assets/team/polaroid/abe-isleem.webp', angle: -1.5 },
     { name: 'Stephan Ledain', role: 'Leads Governance & policy', line: 'EU AI Act specialist. Founder of AdaptAI.', photo: '/assets/team/polaroid/stephan-ledain.webp', angle: 3 },
     { name: 'Fatma Ghedira', role: 'Leads People & culture', line: 'Organizational psychologist. Has worked with Google, Snapchat and the World Economic Forum.', photo: '/assets/team/polaroid/fatma-ghedira.webp', angle: -2.5 },

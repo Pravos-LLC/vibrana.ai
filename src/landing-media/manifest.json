@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "totalBytes": 37579062,
+  "totalBytes": 37549965,
   "assets": [
     {
       "id": "eu-ai-act/eu-ai-act-explainer-full.mp4",
@@ -448,7 +448,7 @@
     },
     {
       "id": "build-sprint/team/john-workshop-16x9.mp4",
-      "path": "/assets/landing/build-sprint/team/john-workshop-16x9.328f9f97.mp4",
+      "path": "/assets/landing/build-sprint/team/john-workshop-16x9.87954289.mp4",
       "kind": "video-loop",
       "page": "ai-build-sprint",
       "slot": "Team member loop (muted)",
@@ -456,14 +456,14 @@
       "alt": "A facilitator in a white shirt smiles and points at a wall of sticky notes in a workshop",
       "width": 1280,
       "height": 720,
-      "duration": 4.375,
+      "duration": 4.333,
       "codecs": "h264",
-      "bytes": 663369,
-      "sha256": "328f9f97e5847657e478def6556320c7269d80a1aaab4cc9966ee8e986d9d5a8"
+      "bytes": 647861,
+      "sha256": "8795428985a4252b504a9e48bb7e1e53041b143a890c5e8503015e1de167d203"
     },
     {
       "id": "build-sprint/team/john-workshop-16x9.webm",
-      "path": "/assets/landing/build-sprint/team/john-workshop-16x9.2555a438.webm",
+      "path": "/assets/landing/build-sprint/team/john-workshop-16x9.b94b7463.webm",
       "kind": "video-loop",
       "page": "ai-build-sprint",
       "slot": "Team member loop (muted)",
@@ -471,14 +471,14 @@
       "alt": "A facilitator in a white shirt smiles and points at a wall of sticky notes in a workshop",
       "width": 1280,
       "height": 720,
-      "duration": 4.375,
+      "duration": 4.334,
       "codecs": "av1",
-      "bytes": 277262,
-      "sha256": "2555a438aac2dbb22f79fe937d6360ae24f9f7fea86acd7a5a8c6766c7b5e968"
+      "bytes": 266469,
+      "sha256": "b94b7463595784931bd2b06d6cdaa0e893eb919f588507ca21f7d4ad481ce706"
     },
     {
       "id": "build-sprint/team/john-workshop-16x9-poster.webp",
-      "path": "/assets/landing/build-sprint/team/john-workshop-16x9-poster.c69463ec.webp",
+      "path": "/assets/landing/build-sprint/team/john-workshop-16x9-poster.c5346cee.webp",
       "kind": "poster",
       "page": "ai-build-sprint",
       "slot": "Poster for the team loop",
@@ -488,8 +488,8 @@
       "height": 720,
       "duration": null,
       "codecs": "webp",
-      "bytes": 31730,
-      "sha256": "c69463ec6b8cf7226351d386000cde113a6a0ec8b8a5374f2af0a52d3d409bfe"
+      "bytes": 28934,
+      "sha256": "c5346ceeb1615cd874d8ffde8f98bfac664c638fa3cbefa67ced4f9ad91443b0"
     },
     {
       "id": "build-sprint/team/fatma-workshop.webp",

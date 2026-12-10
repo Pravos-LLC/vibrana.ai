@@ -70,9 +70,7 @@ export default function AIBuildSprintPage() {
       <section aria-labelledby="sprint-outcomes-heading" className="px-6 py-20 md:py-28">
         <div className="mx-auto max-w-7xl">
           <Reveal>
-            <SprintHeading id="sprint-outcomes-heading" label={SPRINT_OUTCOMES.eyebrow} heading={SPRINT_OUTCOMES.heading} accent={SPRINT_OUTCOMES.accent}>
-              <p className="mt-5 max-w-xl text-ink-secondary">{SPRINT_OUTCOMES.trackNote}</p>
-            </SprintHeading>
+            <SprintHeading id="sprint-outcomes-heading" label={SPRINT_OUTCOMES.eyebrow} heading={SPRINT_OUTCOMES.heading} accent={SPRINT_OUTCOMES.accent} />
           </Reveal>
           <div className="mt-14">
             <SprintOutcomePlates />
@@ -182,7 +180,7 @@ export default function AIBuildSprintPage() {
           <Reveal>
             <SprintHeading id="sprint-team-heading" label={SPRINT_TEAM.eyebrow} heading={SPRINT_TEAM.heading} accent={SPRINT_TEAM.accent} />
           </Reveal>
-          <RevealStack as="ul" className="mt-12 grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-3 lg:grid-cols-5" stagger={0.12}>
+          <RevealStack as="ul" className="mt-12 grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4" stagger={0.12}>
             {SPRINT_TEAM.members.map((member) => (
               <Reveal as="li" variant="item" key={member.name} className="flex flex-col items-center text-center">
                 <PolaroidPhoto src={member.photo} alt={member.name} name={member.name} role={member.role} angle={member.angle} className="w-full max-w-[200px]" />

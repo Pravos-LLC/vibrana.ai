@@ -6,7 +6,9 @@ import { LoopPlate } from './LoopPlate'
 /** The track card's picture: a loop or a still of the person who leads it. Real people, large. */
 export function TrackMedia({ track }: { track: SprintTrackCard }) {
   if ('video' in track.media) {
-    return <LoopPlate stem={track.media.video} aspect="4 / 3" className="rounded-2xl" />
+    // Keep the back of John's head in frame when the workshop clip is cropped to 4:3.
+    const framing = track.id === 'product' ? 'rounded-2xl [&_video]:object-[10%_50%]' : 'rounded-2xl'
+    return <LoopPlate stem={track.media.video} aspect="4 / 3" className={framing} />
   }
   const asset = landingMedia(track.media.landing)
   return (
