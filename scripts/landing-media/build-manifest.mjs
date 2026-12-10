@@ -132,7 +132,7 @@ for (const [slug, b] of Object.entries(TEAM_LOOPS)) {
   add(`build-sprint/team/${slug}-poster.webp`, { ...pub, kind: 'poster', slot: 'Poster for the team loop' }, prov)
 }
 {
-  const prov = { source: `${GTM}/build-sprint-campaign/film-v2/work/ai-john/vid-listen-1.mp4, centre-cropped to 16:9 (generated from John's photo for Build Sprint film v2.7, graded); a seamless 4.4 s cross-faded loop (locked-off camera), with a shared light grade`, sourceFile: 'vid-listen-1.mp4', approval: 'John Ellison workshop shot from the Build Sprint film, requested by John 2026-11-10; Chetan removed' }
+  const prov = { source: 'Generative hairstyle edit of the existing John Ellison workshop loop, using his profile photo and headshot as references. Cropped to 16:9 and encoded without audio with a short loop cross-fade.', approval: 'John Ellison supplied the likeness references and authorized publication after visual verification on 2026-12-10' }
   const pub = { kind: 'video-loop', page: 'ai-build-sprint', slot: 'Team member loop (muted)', captions: 'None (no speech)', alt: 'A facilitator in a white shirt smiles and points at a wall of sticky notes in a workshop' }
   for (const ext of ['mp4', 'webm']) add(`build-sprint/team/john-workshop-16x9.${ext}`, pub, prov)
   add('build-sprint/team/john-workshop-16x9-poster.webp', { ...pub, kind: 'poster', slot: 'Poster for the team loop' }, prov)
