@@ -93,6 +93,7 @@
   background: linear-gradient(90deg, #02102670, #02102630 39%, transparent 65%),
     linear-gradient(0deg, #030c19bb, transparent 28%, transparent 72%, #04142c55);
 }
+.res-field:not([data-rendered]) { background: url(/resonance/field.webp) center / contain no-repeat }
 .res-field {
   position: absolute;
   top: 35%;
