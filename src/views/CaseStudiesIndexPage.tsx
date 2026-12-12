@@ -36,7 +36,7 @@ export default function CaseStudiesIndexPage({
   return (
     <StudioShell>
       <section className="res-pad res-about res-tide">
-        <Tide />
+        <Tide autoStart={false} />
         <div className="res-label">{hero.eyebrow}</div>
         <h1>{STUDIO.work}</h1>
         <p>{hero.subtitle}</p>

@@ -36,7 +36,8 @@
 .res-site .res-nav .nav-logo, .res-site .res-nav .nav-links > a,
 .res-site .res-nav .nav-links .nav-dropdown-trigger, .res-nav .res-menu { color: inherit }
 .res-site .res-nav .nav-links { gap: clamp(24px,3vw,56px) }
-.res-nav .res-toggle { display: none }
+.res-nav .res-toggle button { color: white; border-color: #ffffff73 }
+.res-nav .res-toggle button:hover { background: #ffffff26 }
 .res-talk, .res-pill, .res-inline, .res-watch, .res-bottom a, .res-label, .res-actions, .res-controls, .res-frequency {
   display: inline-flex;
   align-items: center;
@@ -210,10 +211,12 @@ body:has(.res-film[open], .res-overlay[open]) { overflow: hidden }
 .res-faces small { font-size: 14px; opacity: .76 }
 .res-close, .res-about { background-image: linear-gradient(90deg,#0d121f99,transparent),url(/resonance/roots.webp) }
 @media(min-width: 940px) {
+  .res-tools .res-split { grid-template-columns: 1.9fr 1fr }
   .res-nav .res-links { display: block }
   .res-nav .res-menu { display: none }
 }
 @media(max-width: 939px) {
+  .res-nav .res-toggle { display: none }
   .res-site { --inset: 5vw }
   .res-nav > div > div:last-child { gap: 6px }
   .res-split { grid-template-columns: 1fr; gap: 40px }
