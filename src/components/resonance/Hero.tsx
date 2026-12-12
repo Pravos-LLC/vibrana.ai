@@ -46,7 +46,7 @@ export function Hero() {
         </div>
       </div>
       <div className="res-bottom">
-        <a href="#services"><ArrowDown size={18} /> {S.scroll}</a>
+        <a href="#studio"><ArrowDown size={18} /> {S.scroll}</a>
         <div className="res-controls">
           {scene === 0 && <button className="res-freeze" aria-label={paused ? 'Animate field' : 'Pause animation'} onClick={() => setFreeze(!paused)}>
             {paused ? <Play size={14} /> : <Pause size={14} />}

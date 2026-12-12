@@ -103,9 +103,13 @@ export const metadata: Metadata = {
   title: SEO_CONFIGS.home.title,
   description: SEO_CONFIGS.home.description,
   icons: {
-    icon: '/resonance/icon.png',
-    shortcut: '/resonance/icon.png',
-    apple: '/resonance/icon.png',
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: '/favicon-256x256.png',
   },
   // No canonical here: a root-level canonical is inherited by every page that doesn't
   // set its own, which pointed /about, /contact, the case studies etc. at the homepage.

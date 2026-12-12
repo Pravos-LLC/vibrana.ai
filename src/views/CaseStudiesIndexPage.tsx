@@ -55,12 +55,12 @@ export default function CaseStudiesIndexPage({
                 <span className="res-label">{cs.vertical}</span>
                 {cs.anonymized && <AnonymizedTag />}
               </div>
-              <h2>{cs.oneLineOutcome}</h2>
+              <h2>{cs.slug === 'european-proptech-rag' ? <><em>{STUDIO.caseLead}</em>{STUDIO.caseTitle}</> : cs.oneLineOutcome}</h2>
             </div>
             <div>
               {cs.logo && <PublicDemoImg src={cs.logo} alt="" className="logo-mono mb-5 h-8" />}
               <h3>{cs.name}</h3>
-              <p>{cs.summary}</p>
+              <p>{cs.slug === 'european-proptech-rag' ? STUDIO.caseBody : cs.summary}</p>
               <Link className="res-inline" href={`/case-studies/${cs.slug}`}>
                 {ENTERPRISE_HOME_SECTIONS.featuredCaseStudy.cta}<ArrowUpRight />
               </Link>

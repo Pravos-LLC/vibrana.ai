@@ -7,7 +7,6 @@ import { Menu, X, ChevronDown, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from './utils/cn';
 import { ThemeToggle } from './ThemeToggle';
-import { Mark } from '../resonance/Mark';
 import { Button } from './Button';
 
 export interface NavItem {
@@ -40,8 +39,8 @@ export function Nav({
   dropdownItems = [],
   cta,
   cinematic = false,
-  logoSrc,
-  logoText = 'Vibrana',
+  logoSrc = '/assets/vibrana-v-prism-96.webp',
+  logoText = 'VIBRANA',
   logoHref = '/',
   activeHref,
 }: NavProps) {
@@ -66,7 +65,7 @@ export function Nav({
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
           {/* Logo */}
           <Link href={logoHref} className="nav-logo flex items-center gap-3 text-lg">
-            {logoSrc ? <PublicDemoImg src={logoSrc} alt="" className="h-8 w-auto" /> : <Mark />}
+            <PublicDemoImg src={logoSrc} alt="" className="h-8 w-auto" width={32} height={32} />
             {logoText}
           </Link>
 

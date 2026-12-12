@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { StudioShell } from '@/src/components/resonance/StudioShell'
 import { Tide } from '@/src/components/resonance/Tide'
+import { landingVideo } from '@/src/landing-media'
 import { Hero } from '@/src/components/resonance/Hero'
 import { PublicDemoImg } from '@/src/components/PublicDemoImage'
 import { StudioProof } from '@/src/components/resonance/StudioProof'
@@ -18,66 +19,78 @@ export interface EnterpriseHomePageProps {
 }
 
 export default function EnterpriseHomePage({ featuredCaseStudy, secondCaseStudy }: EnterpriseHomePageProps) {
-  const work = [featuredCaseStudy, secondCaseStudy].filter((cs): cs is CaseStudy => !!cs)
+  const clip = landingVideo('build-sprint/broll/builders-pair-16x9')
+  const study = featuredCaseStudy?.slug === 'european-proptech-rag' ? featuredCaseStudy : undefined
+  const additional = [featuredCaseStudy, secondCaseStudy].filter((cs): cs is CaseStudy => !!cs && cs !== study)
+  const read = ENTERPRISE_HOME_SECTIONS.featuredCaseStudy.cta
   return (
     <StudioShell>
       <Hero />
-      <StudioProof />
-      <section id="services" className="res-split res-pad">
+      <section id="studio" className="res-pad res-founders">
         <div>
-          <h2>{S.ways}</h2>
-          <div className="res-tide res-panel"><Tide /></div>
+          <h2>{S.people[0]}<em>{S.people[1]}</em>{S.people[2]}</h2>
+          <p>{S.story}</p>
+          <Link className="res-inline" href="/about">{S.studio} <ArrowUpRight /></Link>
+        </div>
+        <div className="res-album">
+          {ABOUT_TEAM.members.map(({ name, photo, polaroidPhoto, role }) => (
+            <Link key={name} href={`/about#${name.toLowerCase().replaceAll(' ', '-')}`} aria-label={`${name}, ${role}`}>
+              <PublicDemoImg loading="lazy" src={polaroidPhoto ?? photo ?? undefined} alt="" />
+              <span>{name.split(' ')[0]}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <StudioProof />
+      {study && <section className="res-case">
+        <div className="res-etching">
+          <PublicDemoImg src="/resonance/city.webp" alt="" loading="lazy" />
         </div>
         <div>
-          {S.paths.map(({ name, href, body }) => (
+          <div className="res-label">{S.work} &nbsp; / &nbsp; {study.vertical}</div>
+          <h2><em>{S.caseLead}</em>{S.caseTitle}</h2>
+          <p>{S.caseBody}</p>
+          <p>{S.transfer}</p>
+          <Link className="res-inline" href={`/case-studies/${study.slug}`}>{read} <ArrowUpRight /></Link>
+        </div>
+      </section>}
+      {additional.map(cs => (
+        <article key={cs.slug} className="res-pad res-split">
+          <h2>{cs.homepageStatement ?? cs.oneLineOutcome}</h2>
+          <div>
+            <h3>{cs.client ?? cs.anonymizedName}</h3>
+            <p>{cs.summary}</p>
+            <Link className="res-inline" href={`/case-studies/${cs.slug}`}>{read} <ArrowUpRight /></Link>
+          </div>
+        </article>
+      ))}
+      <section id="services" className="res-split res-pad res-services">
+        <div>
+          <h2>{S.ways} <em>{S.start}</em></h2>
+          <div className="res-tide res-panel">
+            <Tide clip={{ webm: clip.webm.path, mp4: clip.mp4.path, poster: clip.poster.path, label: 'studio clip' }} />
+          </div>
+        </div>
+        <div>
+          {S.paths.map(({ name, goal, href, body }) => (
             <Link key={name} href={href} className="res-path">
-              <h3>{name}<ArrowUpRight /></h3>
+              <span className="res-label">{name}</span>
+              <h3>{goal}<ArrowUpRight /></h3>
               <p>{body}</p>
             </Link>
           ))}
         </div>
       </section>
-      <section className="res-story res-pad">
-        <h2>{S.ask}</h2>
-        <p>{S.example}</p>
-      </section>
-      {work.length > 0 && <section className="res-pad res-work">
-        <div className="res-label">{S.work}</div>
-        {work.map(cs => (
-          <article key={cs.slug} className="res-split">
-            <h2>{cs.homepageStatement ?? cs.oneLineOutcome}</h2>
-            <div>
-              <h3>{cs.client ?? cs.anonymizedName}</h3>
-              <p>{cs.summary}</p>
-              <Link className="res-inline" href={`/case-studies/${cs.slug}`}>{ENTERPRISE_HOME_SECTIONS.featuredCaseStudy.cta} <ArrowUpRight /></Link>
-            </div>
-          </article>
-        ))}
-      </section>}
       <section className="res-pad res-tools">
-        <div className="res-label">{AIOS_ECOSYSTEM.eyebrow}</div>
-        <h2>{AIOS_ECOSYSTEM.title}</h2>
-        <div className="res-split">
-          {AIOS_SCREENSHOTS.map((shot, index) => (
-            <figure key={shot.src}>
-              <PublicDemoImg loading="lazy" src={shot.srcDark} alt={shot.alt} width={shot.width} height={shot.height} />
-              <figcaption>{AIOS_ECOSYSTEM.points[index].title}</figcaption>
-            </figure>
-          ))}
+        <div>
+          <div className="res-label">{S.tools} &nbsp; / &nbsp; {AIOS_ECOSYSTEM.eyebrow}</div>
+          <h2>{S.memory} <em>{S.last}</em></h2>
+          <p>{S.system}</p>
+          <a className="res-inline" href={AIOS_ECOSYSTEM.cta.href}>{AIOS_ECOSYSTEM.cta.text}<ArrowUpRight /></a>
         </div>
-        <a className="res-inline" href={AIOS_ECOSYSTEM.cta.href}>{AIOS_ECOSYSTEM.cta.text}<ArrowUpRight /></a>
-      </section>
-      <section className="res-pad res-team">
-        <div className="res-split">
-          <h2>{S.people}</h2>
-          <div><p>{S.story}</p><Link className="res-inline" href="/about">{S.studio} <ArrowUpRight /></Link></div>
-        </div>
-        <div className="res-faces">
-          {ABOUT_TEAM.members.map(({ name, photo, role }) => (
-            <Link key={name} href={`/about#${name.toLowerCase().replaceAll(' ', '-')}`}>
-              {photo && <PublicDemoImg loading="lazy" src={photo} alt="" />}
-              <strong>{name}</strong><small>{role}</small>
-            </Link>
+        <div className="res-screen">
+          {AIOS_SCREENSHOTS.map(shot => (
+            <PublicDemoImg key={shot.src} loading="lazy" src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} />
           ))}
         </div>
       </section>

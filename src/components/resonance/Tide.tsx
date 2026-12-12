@@ -4,7 +4,10 @@ import { useEffect, useRef, useState } from 'react'
 import { Pause, Play } from 'lucide-react'
 import { useHydratedReducedMotion } from '../prism/motion/useHydratedReducedMotion'
 
-export function Tide({ autoStart = true }: { autoStart?: boolean }) {
+type Clip = { poster: string; webm: string; mp4: string; label: string }
+const wave = { poster: '/resonance/tide.webp', webm: '/resonance/tide.webm', mp4: '/resonance/tide.mp4', label: 'wave' }
+
+export function Tide({ autoStart = true, clip = wave }: { autoStart?: boolean; clip?: Clip }) {
   const video = useRef<HTMLVideoElement>(null)
   const reduce = useHydratedReducedMotion()
   const [choice, setChoice] = useState<boolean>()
@@ -42,11 +45,11 @@ export function Tide({ autoStart = true }: { autoStart?: boolean }) {
   return (
     <>
       <video ref={video} muted loop playsInline aria-hidden="true" preload="none"
-        poster="/resonance/tide.webp">
-        <source src="/resonance/tide.webm" type="video/webm" />
-        <source src="/resonance/tide.mp4" type="video/mp4" />
+        poster={clip.poster}>
+        <source src={clip.webm} type="video/webm" />
+        <source src={clip.mp4} type="video/mp4" />
       </video>
-      <button onClick={toggle} aria-label={play ? 'Pause wave' : 'Play wave'}>
+      <button onClick={toggle} aria-label={`${play ? 'Pause' : 'Play'} ${clip.label}`}>
         {play ? <Pause size={15} /> : <Play size={15} />}
       </button>
     </>

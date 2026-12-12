@@ -10,7 +10,6 @@ export function EnterprisePageShell({ children }: { children: React.ReactNode })
   return (
     <div className="res-inner">
       <PageShell
-        background={false}
         nav={{ items: [...STUDIO.nav], dropdownItems: NAV_ASSESSMENTS, cta: NAV_CTA }}
         footer={<Footer />}
       >

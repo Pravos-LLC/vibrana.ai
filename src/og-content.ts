@@ -22,7 +22,7 @@ function keepTogether(text: string, n: number) {
 }
 
 export const OG_BRAND = {
-  wordmark: 'Vibrana',
+  wordmark: 'VIBRANA',
   url: 'vibrana.ai',
 } as const
 

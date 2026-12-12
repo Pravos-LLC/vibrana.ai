@@ -1,10 +1,4 @@
 /* Resonance. Keep the marketing palette separate from form status colors. */
-.prism-light .nav-logo {
-  font: 560 29px/1 var(--font-geist-sans), sans-serif;
-  letter-spacing: -.065em;
-  gap: 9px;
-}
-.res-mark { width: 1.32em; height: auto; flex-shrink: 0 }
 .prism-light .nav-links > a, .prism-light .nav-links .nav-dropdown-trigger {
   font: 460 14px/1.5 var(--font-geist-sans), sans-serif;
   text-transform: none;
@@ -14,14 +8,15 @@
 .prism-light .nav-links a::after { background: currentColor; height: 1px }
 .res-site {
   --inset: max(6.2vw, (100vw - 1520px) / 2);
-  --night: #08192e;
-  --day: #f4f6f5;
+  --night: #24192d;
+  --accent: #7431ad;
+  --day: #fffbf6;
   background: var(--day);
   color: var(--night);
   overflow: clip;
-  font-family: var(--font-geist-sans), sans-serif;
+  font-family: var(--font-body), sans-serif;
 }
-[data-theme="dark"] .res-site { --night: #eff4f4; --day: #08192e }
+[data-theme="dark"] .res-site { --night: #fff8f4; --day: #211929; --accent: #e3bcff }
 .res-site footer { background: var(--surface-inset) }
 .res-site .site-nav.res-nav {
   position: absolute;
@@ -70,6 +65,7 @@
 .res-main .res-hero {
   position: relative;
   isolation: isolate;
+  font-family: var(--font-geist-sans), sans-serif;
   min-height: max(680px,100svh);
   display: flex;
   align-items: center;
@@ -172,24 +168,19 @@ body:has(.res-film[open], .res-overlay[open]) { overflow: hidden }
   position: fixed; inset: 0; background: var(--surface-base); color: var(--text-primary);
   width: 100%; height: 100dvh; max-height: none; max-width: none; padding: 0; overflow-y: auto;
 }
- .res-logos {
+.res-logos {
   display: flex; flex-wrap: wrap; justify-content: space-evenly;
   gap: 42px; text-align: center; padding: 54px var(--inset);
-  border-bottom: 1px solid #8996a446;
+  border-block: 1px solid #8996a446;
 }
 .res-logos ul {
   display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
   gap: 24px 32px; min-height: 30px; margin-top: 26px;
 }
 .res-logos .proof-logo { width: auto; opacity: .78 }
-.res-tools { background: #08192e; color: #eff4f4 }
-.res-tools h2 { max-width: 24ch; margin: 26px 0 58px }
-.res-tools .res-split { gap: 3vw }
-.res-tools img { width: 100%; border: 1px solid #ffffff25; border-radius: 9px }
-.res-tools figcaption { margin: 18px 0; font-size: 20px; letter-spacing: -.03em }
 .res-pad { padding: clamp(72px,9vw,172px) var(--inset) }
 .res-split { display: grid; grid-template-columns: 1fr 1fr; gap: 8vw }
-.res-main h2 { font-size: clamp(44px,4.9vw,94px); line-height: 1.04; letter-spacing: -.065em; text-wrap: balance }
+.res-main h2 { font-family: var(--font-display), sans-serif; font-weight: 540; font-size: clamp(44px,4.9vw,94px); line-height: 1.04; letter-spacing: -.065em; text-wrap: balance }
 .res-main h3 { font-size: clamp(23px,2.1vw,44px); letter-spacing: -.045em; line-height: 1.2 }
 .res-path { display: block; padding: 30px 0; border-top: 1px solid #8996a475 }
 .res-path:last-child { border-bottom: 1px solid #8996a475 }
@@ -204,15 +195,10 @@ body:has(.res-film[open], .res-overlay[open]) { overflow: hidden }
 .res-work article { margin-top: 36px; border-top: 1px solid #8996a470; padding-top: 52px }
 .res-inline { margin-top: 28px; gap: 14px; font-weight: 550; border-bottom: 1px solid; padding-bottom: 6px }
 .res-inline svg { width: 18px }
-.res-team { background: #819eae1a }
-.res-faces { display: grid; grid-template-columns: repeat(5,1fr); gap: 1.5vw; margin-top: 70px }
-.res-faces img, .res-bio img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 6px; filter: grayscale(100%); transition: filter .45s }
-.res-faces a:hover img, .res-bio img:hover { filter: none }
-.res-faces strong { display: block; margin-top: 16px; font-size: 18px; font-weight: 540; letter-spacing: -.035em }
-.res-faces small { font-size: 14px; opacity: .76 }
+.res-team { background: #be92551a }
+.res-bio img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 6px }
 .res-close, .res-about { background-image: linear-gradient(90deg,#0d121f99,transparent),url(/resonance/roots.webp) }
 @media(min-width: 940px) {
-  .res-tools .res-split { grid-template-columns: 1.9fr 1fr }
   .res-nav .res-links { display: block }
   .res-nav .res-menu { display: none }
 }
@@ -221,14 +207,14 @@ body:has(.res-film[open], .res-overlay[open]) { overflow: hidden }
   .res-site { --inset: 5vw }
   .res-nav > div > div:last-child { gap: 6px }
   .res-split { grid-template-columns: 1fr; gap: 40px }
-  .res-faces { grid-template-columns: repeat(3,1fr); gap: 30px 18px }
   .res-intro p { max-width: 49vw }
   .res-intro h1 { font-size: 8vw }
 }
 @media(max-width: 700px) {
   .res-site { --inset: 6vw }
   .res-site .site-nav.res-nav { padding: 20px var(--inset) }
-  .prism-light .nav-logo { font-size: 23px; gap: 6px }
+  .prism-light .res-nav .nav-logo { font-size: 15px; gap: 6px }
+  .res-nav .nav-logo img { height: 28px }
   .res-site .res-talk { padding: 0 14px; height: 38px; font-size: 13px; gap: 8px }
   .res-nav .res-menu { margin-right: -10px }
   .res-main .res-hero { min-height: max(750px,100svh); align-items: end; padding: 350px var(--inset) 105px }
@@ -248,7 +234,6 @@ body:has(.res-film[open], .res-overlay[open]) { overflow: hidden }
   .res-index { width: 48px }
   .res-controls { gap: 7px }
   .res-label { font-size: 10px }
-  .res-faces { grid-template-columns: repeat(2,1fr); margin-top: 42px }
   .res-story, .res-close, .res-about { background-blend-mode: normal; box-shadow: inset 0 0 0 1200px #04122370 }
   .res-film video { height: min(78svh,150vw) }
 }
@@ -290,53 +275,112 @@ body:has(.res-film[open], .res-overlay[open]) { overflow: hidden }
   .res-bio > div:last-child { grid-column: 1 / -1 }
   .res-tide::after { background: #04112570 }
 }
-.res-inner > .prism-light {
-  --font-display: var(--font-geist-sans), sans-serif;
-  --font-body: var(--font-geist-sans), sans-serif;
-  --surface-base: #f5f7f7;
-  --text-primary: #08192e;
-  --text-secondary: #364b5e;
-  --text-tertiary: #536574;
-  --violet: #16616a;
-  --violet-strong: #125760;
-  --gradient-prism-text: linear-gradient(115deg,#19496b,#13696a);
-  --gradient-prism: linear-gradient(115deg,#175571,#237d77);
-  --gradient-prism-fill: linear-gradient(115deg,#08192e,#144b58);
-  --gradient-rainbow: linear-gradient(110deg,#1a4767,#328985,#ffac73);
-}
-[data-theme="dark"] .res-inner > .prism-light {
-  --surface-base: #08192e;
-  --text-primary: #f4f6f5;
-  --text-secondary: #d0dce4;
-  --text-tertiary: #abbfce;
-  --violet: #94ded6;
-  --violet-strong: #a5e0db;
-  --gradient-prism-text: linear-gradient(120deg,#a6dfeb,#ffe2c9);
-}
-.res-inner .prism-light .font-serif-accent {
-  font-family: var(--res-serif), 'Times New Roman', serif;
-  font-weight: 400;
-}
-.res-inner .prism-light h1:not(:where(.lk-native h1)) { font-weight: 480; letter-spacing: -.055em }
-.res-inner .prism-light .site-nav { box-shadow: none }
 .res-panel { margin-top: 44px; aspect-ratio: 16/9; border-radius: 8px; overflow: hidden; color: white }
 .res-panel button { bottom: 15px; right: 15px }
-.res-inner .prism-light .btn-primary {
-  --g-bg: #0b253e;
-  --g-bg-hover: #174858;
-  --g-text: white;
-  --g-edge: transparent;
-  border-radius: 40px;
-  box-shadow: none;
-}
-[data-theme="dark"] .res-inner .prism-light .btn-primary {
-  --g-bg: #f4f6f5;
-  --g-bg-hover: #ffc396;
-  --g-text: #08192e;
-}
-.res-inner .prism-light .btn-secondary { border-radius: 40px }
 .res-site :focus-visible { outline: 2px solid currentColor; outline-offset: 5px }
 @media(min-width: 701px) and (max-width: 939px) {
   .res-actions { gap: 18px }
   .res-main .res-pill { padding: 0 16px; gap: 10px }
+}
+
+/* A family album threaded through the studio's prism colors. */
+.res-founders, .res-tools, .res-case {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.res-founders { isolation: isolate; padding-block: clamp(74px,7vw,142px) }
+.res-founders::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 69%;
+  height: 100%;
+  right: -9%;
+  top: 0;
+  background: url('/resonance/current.webp') center / cover no-repeat;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(90deg,transparent,black 34%),linear-gradient(transparent,black 17%,black 82%,transparent);
+  mask-composite: intersect;
+}
+.res-founders h2 { font-size: clamp(48px,5.25vw,100px); line-height: 1.02 }
+.res-main :is(.res-founders,.res-services,.res-tools,.res-case) em { color: var(--accent); font-size: 1.16em }
+.res-founders p, .res-tools p { margin-top: 30px; max-width: 39ch; font-size: clamp(18px,1.52vw,26px) }
+.res-album { position: relative; aspect-ratio: 1.15 }
+.res-album a {
+  display: block;
+  position: absolute;
+  width: 31%;
+  padding: 1.25% 1.25% 1%;
+  background: #fffdfa;
+  color: #352138;
+  text-align: center;
+  font: 400 clamp(14px,1.35vw,26px)/1.8 var(--font-marker), cursive;
+  box-shadow: 0 2px 4px #291d2f20, 0 18px 36px -13px #39134055;
+  transition: scale .36s, rotate .36s;
+}
+.res-album img { width: 100%; aspect-ratio: 1; object-fit: cover }
+.res-album a:nth-child(1) { left: 14%; top: 9%; rotate: -10deg; width: 35% }
+.res-album a:nth-child(2) { left: 51%; top: 1%; rotate: 8deg; width: 36% }
+.res-album a:nth-child(3) { left: 2%; top: 55%; rotate: 5deg }
+.res-album a:nth-child(4) { left: 36%; top: 52%; rotate: -6deg }
+.res-album a:nth-child(5) { left: 70%; top: 48%; rotate: 11deg }
+.res-album a:is(:hover,:focus-visible) { z-index: 1; scale: 1.1; rotate: 0deg }
+.res-case { background: #fff1df; color: #291823; --accent: #b63416 }
+.res-etching { align-self: stretch; position: relative }
+.res-etching img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply }
+.res-case > div + div { padding: clamp(55px,6vw,120px) var(--inset) clamp(55px,6vw,120px) 5vw }
+.res-case h2 { margin: 28px 0; font-size: clamp(40px,4.35vw,90px) }
+.res-case p + p { margin-top: 16px }
+.res-services { grid-template-columns: .92fr 1.08fr; align-items: center }
+.res-services h2 { font-size: clamp(48px,5vw,100px) }
+.res-services h2 em { display: inline }
+.res-services .res-panel::after { background: none }
+.res-services .res-panel button { background: #2c182b90 }
+.res-services .res-path { transition: color .3s }
+.res-services .res-path:hover h3, .res-services .res-label { color: var(--accent) }
+.res-services h3 { margin: 12px 0; font-size: clamp(27px,2.5vw,58px); font-family: var(--font-display),sans-serif; font-weight: 550 }
+.res-services .res-path p { margin: 0 }
+.res-services svg { flex-shrink: 0 }
+.res-tools { gap: 5vw; background: radial-gradient(ellipse at 80% 112%,#97e4d2,transparent 45%),linear-gradient(125deg,#f3eaff,#dfd5ff 70%,#f9d9c5); color: #23152f; --accent: #6a2f9b }
+.res-tools h2 { margin-top: 32px }
+.res-screen { position: relative; aspect-ratio: 1.38 }
+.res-screen img { position: absolute; border-radius: 9px; box-shadow: 0 10px 48px #44125a25 }
+.res-screen img:first-child { width: 88%; top: 0; left: 0; transform: rotate(-3deg) }
+.res-screen img + img { width: 44%; bottom: 0; right: 0; transform: rotate(5deg) }
+[data-theme="dark"] .res-founders::before { mix-blend-mode: soft-light }
+[data-theme="dark"] .res-case { background: #371f29; color: #fff8f4; --accent: #ffb097 }
+[data-theme="dark"] .res-etching img { mix-blend-mode: normal }
+[data-theme="dark"] .res-tools { background: linear-gradient(135deg,#23172b,#523057); color: #fff8f4; --accent: #ecd3ff }
+@media(max-width: 939px) {
+  .res-services, .res-tools, .res-case { grid-template-columns: 1fr }
+  .res-tools { gap: 60px }
+  .res-founders { grid-template-columns: 1fr; gap: 44px }
+  .res-founders::before { width: 120%; height: 56%; top: auto; bottom: 0; mask-image: linear-gradient(transparent,black 17%,black 82%,transparent) }
+  .res-founders h2 { font-size: clamp(38px,9.6vw,78px) }
+  .res-album { width: min(96%,540px); margin: auto }
+  .res-album a { font-size: clamp(11px,3.2vw,18px) }
+  .res-etching { aspect-ratio: 1.6; order: 2 }
+  .res-case > div + div { padding-inline: var(--inset) }
+  .res-tools h2, .res-case h2 { font-size: clamp(41px,8.75vw,76px) }
+  .res-services .res-panel { margin-top: 26px }
+}
+@media(max-width: 370px) {
+  .res-site .res-nav .nav-logo { font-size: 13px; letter-spacing: .075em }
+  .res-site .res-talk { gap: 4px; padding: 0 10px }
+}
+@supports (animation-timeline: view()) {
+  @media(prefers-reduced-motion: no-preference) {
+    .res-album a {
+      animation: album-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .res-album a:nth-child(even) { --angle: 8deg }
+    @keyframes album-settle {
+      from { translate: 0 18%; transform: rotate(var(--angle,-8deg)) }
+      to { translate: 0; transform: none }
+    }
+  }
 }

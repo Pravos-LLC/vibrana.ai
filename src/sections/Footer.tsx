@@ -1,4 +1,4 @@
-import { Mark } from '@/src/components/resonance/Mark'
+import { PublicDemoImg } from '@/src/components/PublicDemoImage'
 /**
  * Footer — site footer (Prism Light, strict DS). Token-driven, no theme reads.
  * Renders inside the `.prism-light` scope (PageShell), so token vars resolve.
@@ -26,8 +26,9 @@ export function Footer() {
       <div className="mx-auto max-w-5xl">
         <div className="mb-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1.3fr_1fr]">
           <div className="sm:col-span-2 lg:col-span-1">
-            <div className="nav-logo mb-4 flex items-center">
-              <Mark /> Vibrana
+            <div className="font-display mb-4 flex items-center gap-3 text-xl font-semibold tracking-widest text-ink">
+              <PublicDemoImg src="/assets/vibrana-v-prism-96.webp" alt="Vibrana logo" width={32} height={32} className="h-8 w-auto" />
+              VIBRANA
             </div>
             <p className="type-sm max-w-sm leading-relaxed text-ink-secondary">
               {FOOTER_CONTENT.tagline}

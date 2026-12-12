@@ -63,7 +63,7 @@ test('work shows a poster until play is requested', async ({ page }) => {
   await expect(page.locator('.res-tide video')).toHaveJSProperty('paused', true)
 })
 
-test('wave recovers when playback requires a click', async ({ page }) => {
+test('studio clip recovers when playback requires a click', async ({ page }) => {
   await page.addInitScript(() => {
     const play = HTMLMediaElement.prototype.play
     let inClick = false
@@ -78,6 +78,6 @@ test('wave recovers when playback requires a click', async ({ page }) => {
   const wave = page.locator('.res-tide video')
   await wave.scrollIntoViewIfNeeded()
   await expect(wave).toHaveAttribute('data-blocked', 'true')
-  await page.getByRole('button', { name: 'Play wave' }).click()
+  await page.getByRole('button', { name: 'Play studio clip' }).click()
   await expect.poll(() => wave.evaluate(v => (v as HTMLVideoElement).currentTime)).toBeGreaterThan(0.1)
 })
