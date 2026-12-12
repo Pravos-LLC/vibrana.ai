@@ -54,38 +54,11 @@ describe('image slot guard', () => {
   })
 })
 
-/**
- * Pages under guard. Wave 2 rebuilds start with `known: []`. The existing offer pages carry their
- * current violations (measured 2026-11-02) so this suite passes today and documents them; each
- * rebuild must delete its page's entries (a stale entry fails the test, so the list stays true).
- *
- * Logo duplicates on Build Sprint and the Simulator come from the looping logo marquee, which
- * renders its track several times (six logo slots each); the rebuild should render the second copy without media or mark it as
- * one slot.
- */
-// Keys carry the slot count (`x6`): a page that adds one more slot of an allowlisted asset fails.
-const LOGO_MARQUEE = [
-  'duplicate /logos/logo-astrazeneca.svg x6',
-  'duplicate /logos/logo-google-wordmark.svg x6',
-  'duplicate /logos/logo-microsoft.svg x6',
-  'duplicate /logos/logo-opengov.svg x6',
-  'duplicate /logos/logo-optimise-media.svg x6',
-  'duplicate /logos/logo-pikl.svg x6',
-  'duplicate /logos/logo-snapchat-wordmark.svg x6',
-  'duplicate /logos/logo-wef-wordmark.svg x6',
-]
-
 const PAGES: { route: string; load: () => Promise<{ default: () => React.ReactElement }>; known: string[] }[] = [
   {
     route: '/',
     load: () => import('@/app/page'),
-    // Repeated phase images remain allowlisted when the same story renders in multiple sections.
-    known: [
-      'duplicate /assets/imagery/homepage/phase-embed.webp x2',
-      'duplicate /assets/imagery/sprint/sprint-track-people.webp x2',
-      'duplicate /assets/imagery/sprint/sprint-track-workflow.webp x2',
-      ...LOGO_MARQUEE,
-    ],
+    known: [],
   },
   { route: '/ai-build-sprint', load: () => import('@/app/ai-build-sprint/page'), known: [] },
   { route: '/ai-transformation', load: () => import('@/app/ai-transformation/page'), known: [] },

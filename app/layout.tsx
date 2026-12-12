@@ -6,6 +6,17 @@ import { Providers } from '@/src/components/Providers';
 import { SEO_CONFIGS } from '@/src/components/seo-configs';
 import { SITE_URL } from '@/src/lib/site';
 import './globals.css';
+import '@/src/styles/resonance.css';
+import { GeistSans } from 'geist/font/sans';
+
+const instrument = localFont({
+  src: './fonts/InstrumentSerif-Italic.ttf',
+  variable: '--res-serif',
+  weight: '400',
+  style: 'italic',
+  preload: false,
+  adjustFontFallback: 'Times New Roman',
+});
 import '@/src/styles/assessment.css';
 
 // All faces are self-hosted from app/fonts/ (the latin woff2 files Google Fonts
@@ -110,7 +121,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${bricolageGrotesque.variable} ${playfair.variable} ${playfairItalic.variable} ${hankenGrotesk.variable} ${jetbrainsMono.variable} ${permanentMarker.variable}`}
+      className={`${GeistSans.variable} ${instrument.variable} ${bricolageGrotesque.variable} ${playfair.variable} ${playfairItalic.variable} ${hankenGrotesk.variable} ${jetbrainsMono.variable} ${permanentMarker.variable}`}
     >
       <head>
         <script

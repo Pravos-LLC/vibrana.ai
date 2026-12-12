@@ -1,9 +1,9 @@
 'use client';
 import { PublicDemoImg } from '@/src/components/PublicDemoImage'
 
-import React, { useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { Menu, X, ChevronDown, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from './utils/cn';
 import { ThemeToggle } from './ThemeToggle';
@@ -23,6 +23,7 @@ export interface NavProps {
   items: NavItem[];
   dropdownItems?: NavDropdownItem[];
   cta?: { label: string; href: string };
+  cinematic?: boolean;
   logoSrc?: string;
   logoText?: string;
   logoHref?: string;
@@ -37,12 +38,21 @@ export function Nav({
   items,
   dropdownItems = [],
   cta,
+  cinematic = false,
   logoSrc = '/assets/vibrana-v-prism-96.webp',
   logoText = 'VIBRANA',
   logoHref = '/',
   activeHref,
 }: NavProps) {
+  const menu = useRef<HTMLDialogElement>(null);
   const [isOpen, setIsOpen] = useState(false);
+  useEffect(() => {
+    if (!isOpen) return;
+    const wide = window.matchMedia(cinematic ? '(min-width: 940px)' : '(min-width: 1280px)');
+    const closeOnResize = () => { if (wide.matches) menu.current?.close(); };
+    wide.addEventListener('change', closeOnResize);
+    return () => wide.removeEventListener('change', closeOnResize);
+  }, [cinematic, isOpen]);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   // A tap or click that follows a hover-open keeps the panel open instead of toggling it shut.
   const openedByHover = useRef(false);
@@ -51,16 +61,16 @@ export function Nav({
 
   return (
     <>
-      <nav className="site-nav">
+      <nav className={cn("site-nav", cinematic && "res-nav")} aria-label="Main">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
           {/* Logo */}
           <Link href={logoHref} className="nav-logo flex items-center gap-3 text-lg">
-            <PublicDemoImg src={logoSrc} alt={`${logoText} logo`} className="h-8 w-auto" />
+            <PublicDemoImg src={logoSrc} alt="" className="h-8 w-auto" width={32} height={32} />
             {logoText}
           </Link>
 
           {/* Centered links (desktop) */}
-          <div className="absolute left-1/2 hidden -translate-x-1/2 xl:block">
+          <div className="absolute left-1/2 hidden -translate-x-1/2 xl:block res-links">
             <div className="nav-links">
               {items.map((item) =>
                 item.hasDropdown ? (
@@ -149,10 +159,12 @@ export function Nav({
 
           {/* Right: CTA + mobile toggle */}
           <div className="flex items-center gap-4">
-            <div className="hidden sm:block">
+            <div className="hidden sm:block res-toggle">
               <ThemeToggle />
             </div>
-            {cta && (
+            {cta && cinematic ? (
+              <Link className="res-talk" href={cta.href}>{cta.label} <ArrowUpRight size={17} /></Link>
+            ) : cta && (
               <div className="hidden lg:block">
                 <Button href={cta.href} size="sm" showArrow>
                   {cta.label}
@@ -161,30 +173,30 @@ export function Nav({
             )}
             <button
               type="button"
-              onClick={() => setIsOpen((v) => !v)}
-              className="flex h-11 w-11 items-center justify-center text-ink-secondary xl:hidden"
-              aria-label={isOpen ? 'Close menu' : 'Open menu'}
+              onClick={() => { menu.current?.showModal(); setIsOpen(true); }}
+              className="res-menu flex h-11 w-11 items-center justify-center text-ink-secondary xl:hidden"
+              aria-expanded={isOpen}
+              aria-label="Open menu"
+              aria-haspopup="dialog"
             >
-              {isOpen ? <X size={20} /> : <Menu size={20} />}
+              <Menu size={20} />
             </button>
           </div>
         </div>
       </nav>
 
-      {/* Mobile overlay */}
-      <AnimatePresence>
+      <dialog
+        ref={menu}
+        className="res-overlay"
+        aria-label="Navigation"
+        onClose={() => setIsOpen(false)}
+      >
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 overflow-y-auto xl:hidden"
-            style={{ background: 'var(--surface-nav)', backdropFilter: 'blur(24px) saturate(1.4)' }}
-          >
+          <>
             {/* Visible close button for discoverability */}
             <button
               type="button"
-              onClick={() => setIsOpen(false)}
+              onClick={() => menu.current?.close()}
               className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center text-ink-secondary"
               aria-label="Close menu"
             >
@@ -201,7 +213,7 @@ export function Nav({
                 >
                   <Link
                     href={item.href}
-                    onClick={() => setIsOpen(false)}
+                    onClick={() => menu.current?.close()}
                     className="font-display text-3xl font-semibold text-primary-token"
                   >
                     {item.label}
@@ -212,7 +224,7 @@ export function Nav({
                         <Link
                           key={d.label}
                           href={d.href}
-                          onClick={() => setIsOpen(false)}
+                          onClick={() => menu.current?.close()}
                           className="type-sm text-secondary-token"
                         >
                           {d.label}
@@ -228,15 +240,15 @@ export function Nav({
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: items.length * 0.08 }}
                 >
-                  <Button href={cta.href} onClick={() => setIsOpen(false)} showArrow className="mt-4">
+                  <Button href={cta.href} onClick={() => menu.current?.close()} showArrow className="mt-4">
                     {cta.label}
                   </Button>
                 </motion.div>
               )}
             </div>
-          </motion.div>
+          </>
         )}
-      </AnimatePresence>
+      </dialog>
     </>
   );
 }

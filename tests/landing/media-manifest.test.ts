@@ -74,6 +74,12 @@ describe('landing media manifest', () => {
     expect(LANDING_MEDIA.reduce((s, a) => s + a.bytes, 0)).toBeLessThanOrEqual(36 * 1024 * 1024)
   })
 
+  it('keeps both studio wave formats within one 3 MiB loop budget', () => {
+    const formats = ['tide.webm', 'tide.mp4']
+    const bytes = formats.map(file => statSync(path.join(PUBLIC, 'resonance', file)).size)
+    expect(bytes[0] + bytes[1]).toBeLessThanOrEqual(3 * 1024 * 1024)
+  })
+
   it('uses only approved b-roll, and only the hook-free site cut of the Build Sprint film', () => {
     for (const p of provenance.assets) {
       // The full film opens on a client story that still waits on that client's sign-off. Only the
