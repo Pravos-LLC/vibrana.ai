@@ -165,7 +165,11 @@
 .res-film::backdrop { background: #030d1afa }
 .res-film video { height: min(84svh,154vw); aspect-ratio: 9/16; border-radius: 12px; background: #020709 }
 .res-film button { position: fixed; right: 18px; top: 14px; z-index: 1 }
-body:has(.res-film[open]) { overflow: hidden }
+body:has(.res-film[open], .res-overlay[open]) { overflow: hidden }
+.res-overlay {
+  position: fixed; inset: 0; background: var(--surface-base); color: var(--text-primary);
+  width: 100%; height: 100dvh; max-height: none; max-width: none; padding: 0; overflow-y: auto;
+}
  .res-logos {
   display: flex; flex-wrap: wrap; justify-content: space-evenly;
   gap: 42px; text-align: center; padding: 54px var(--inset);
@@ -207,7 +211,7 @@ body:has(.res-film[open]) { overflow: hidden }
 .res-close, .res-about { background-image: linear-gradient(90deg,#0d121f99,transparent),url(/resonance/roots.webp) }
 @media(min-width: 940px) {
   .res-nav .res-links { display: block }
-  .res-nav .res-menu, .res-site .res-overlay { display: none }
+  .res-nav .res-menu { display: none }
 }
 @media(max-width: 939px) {
   .res-site { --inset: 5vw }

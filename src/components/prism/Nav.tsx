@@ -1,7 +1,7 @@
 'use client';
 import { PublicDemoImg } from '@/src/components/PublicDemoImage'
 
-import React, { useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
@@ -45,7 +45,15 @@ export function Nav({
   logoHref = '/',
   activeHref,
 }: NavProps) {
+  const menu = useRef<HTMLDialogElement>(null);
   const [isOpen, setIsOpen] = useState(false);
+  useEffect(() => {
+    if (!isOpen) return;
+    const wide = window.matchMedia(cinematic ? '(min-width: 940px)' : '(min-width: 1280px)');
+    const closeOnResize = () => { if (wide.matches) menu.current?.close(); };
+    wide.addEventListener('change', closeOnResize);
+    return () => wide.removeEventListener('change', closeOnResize);
+  }, [cinematic, isOpen]);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   // A tap or click that follows a hover-open keeps the panel open instead of toggling it shut.
   const openedByHover = useRef(false);
@@ -166,32 +174,30 @@ export function Nav({
             )}
             <button
               type="button"
-              onClick={() => setIsOpen((v) => !v)}
+              onClick={() => { menu.current?.showModal(); setIsOpen(true); }}
               className="res-menu flex h-11 w-11 items-center justify-center text-ink-secondary xl:hidden"
               aria-expanded={isOpen}
-              aria-label={isOpen ? 'Close menu' : 'Open menu'}
+              aria-label="Open menu"
+              aria-haspopup="dialog"
             >
-              {isOpen ? <X size={20} /> : <Menu size={20} />}
+              <Menu size={20} />
             </button>
           </div>
         </div>
       </nav>
 
-      {/* Mobile overlay */}
-      <AnimatePresence>
+      <dialog
+        ref={menu}
+        className="res-overlay"
+        aria-label="Navigation"
+        onClose={() => setIsOpen(false)}
+      >
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="res-overlay fixed inset-0 z-[110] overflow-y-auto xl:hidden"
-            onKeyDown={(e) => { if (e.key === 'Escape') setIsOpen(false) }}
-            style={{ background: 'var(--surface-nav)', backdropFilter: 'blur(24px) saturate(1.4)' }}
-          >
+          <>
             {/* Visible close button for discoverability */}
             <button
               type="button"
-              onClick={() => setIsOpen(false)}
+              onClick={() => menu.current?.close()}
               className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center text-ink-secondary"
               aria-label="Close menu"
             >
@@ -208,7 +214,7 @@ export function Nav({
                 >
                   <Link
                     href={item.href}
-                    onClick={() => setIsOpen(false)}
+                    onClick={() => menu.current?.close()}
                     className="font-display text-3xl font-semibold text-primary-token"
                   >
                     {item.label}
@@ -219,7 +225,7 @@ export function Nav({
                         <Link
                           key={d.label}
                           href={d.href}
-                          onClick={() => setIsOpen(false)}
+                          onClick={() => menu.current?.close()}
                           className="type-sm text-secondary-token"
                         >
                           {d.label}
@@ -235,15 +241,15 @@ export function Nav({
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: items.length * 0.08 }}
                 >
-                  <Button href={cta.href} onClick={() => setIsOpen(false)} showArrow className="mt-4">
+                  <Button href={cta.href} onClick={() => menu.current?.close()} showArrow className="mt-4">
                     {cta.label}
                   </Button>
                 </motion.div>
               )}
             </div>
-          </motion.div>
+          </>
         )}
-      </AnimatePresence>
+      </dialog>
     </>
   );
 }
