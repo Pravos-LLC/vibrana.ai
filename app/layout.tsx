@@ -6,6 +6,17 @@ import { Providers } from '@/src/components/Providers';
 import { SEO_CONFIGS } from '@/src/components/seo-configs';
 import { SITE_URL } from '@/src/lib/site';
 import './globals.css';
+import '@/src/styles/resonance.css';
+import { GeistSans } from 'geist/font/sans';
+
+const instrument = localFont({
+  src: './fonts/InstrumentSerif-Italic.ttf',
+  variable: '--res-serif',
+  weight: '400',
+  style: 'italic',
+  preload: false,
+  adjustFontFallback: 'Times New Roman',
+});
 import '@/src/styles/assessment.css';
 
 // All faces are self-hosted from app/fonts/ (the latin woff2 files Google Fonts
@@ -92,13 +103,9 @@ export const metadata: Metadata = {
   title: SEO_CONFIGS.home.title,
   description: SEO_CONFIGS.home.description,
   icons: {
-    icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-    ],
-    shortcut: '/favicon.ico',
-    apple: '/favicon-256x256.png',
+    icon: '/resonance/icon.png',
+    shortcut: '/resonance/icon.png',
+    apple: '/resonance/icon.png',
   },
   // No canonical here: a root-level canonical is inherited by every page that doesn't
   // set its own, which pointed /about, /contact, the case studies etc. at the homepage.
@@ -110,7 +117,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${bricolageGrotesque.variable} ${playfair.variable} ${playfairItalic.variable} ${hankenGrotesk.variable} ${jetbrainsMono.variable} ${permanentMarker.variable}`}
+      className={`${GeistSans.variable} ${instrument.variable} ${bricolageGrotesque.variable} ${playfair.variable} ${playfairItalic.variable} ${hankenGrotesk.variable} ${jetbrainsMono.variable} ${permanentMarker.variable}`}
     >
       <head>
         <script

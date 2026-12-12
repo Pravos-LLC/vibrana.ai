@@ -1,0 +1,32 @@
+import { test, expect } from '@playwright/test'
+
+test('scene controls, reduced motion and film dismissal', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await expect(page.getByRole('button', { name: 'Animate field' })).toBeVisible()
+  const landscape = page.locator('.res-visual img.shown')
+  await page.getByRole('button', { name: 'Previous landscape' }).click()
+  await expect(landscape).toHaveAttribute('src', '/resonance/roots.webp')
+  await page.getByRole('button', { name: 'Next landscape' }).click()
+  await expect(landscape).toHaveAttribute('src', '/resonance/summit.webp')
+  await page.getByRole('button', { name: 'Watch film' }).click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toBeHidden()
+  await expect(page.locator('dialog video')).toHaveJSProperty('paused', true)
+})
+
+test('mobile navigation reaches the team and work', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Open menu' }).click()
+  await page.getByRole('link', { name: 'Studio', exact: true }).click()
+  await expect(page).toHaveURL(/\/about$/)
+  await page.getByRole('link', { name: 'Meet the studio' }).click()
+  await expect(page).toHaveURL(/#team$/)
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await page.getByRole('button', { name: 'Open menu' }).click()
+  await page.getByRole('link', { name: 'Work', exact: true }).click()
+  await expect(page).toHaveURL(/\/case-studies$/)
+  await expect(page.locator('article a[href^="/case-studies/"]').first()).toBeVisible()
+})

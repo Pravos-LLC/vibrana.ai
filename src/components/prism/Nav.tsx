@@ -3,10 +3,11 @@ import { PublicDemoImg } from '@/src/components/PublicDemoImage'
 
 import React, { useId, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { Menu, X, ChevronDown, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from './utils/cn';
 import { ThemeToggle } from './ThemeToggle';
+import { Mark } from '../resonance/Mark';
 import { Button } from './Button';
 
 export interface NavItem {
@@ -23,6 +24,7 @@ export interface NavProps {
   items: NavItem[];
   dropdownItems?: NavDropdownItem[];
   cta?: { label: string; href: string };
+  cinematic?: boolean;
   logoSrc?: string;
   logoText?: string;
   logoHref?: string;
@@ -37,8 +39,9 @@ export function Nav({
   items,
   dropdownItems = [],
   cta,
-  logoSrc = '/assets/vibrana-v-prism-96.webp',
-  logoText = 'VIBRANA',
+  cinematic = false,
+  logoSrc,
+  logoText = 'Vibrana',
   logoHref = '/',
   activeHref,
 }: NavProps) {
@@ -51,16 +54,16 @@ export function Nav({
 
   return (
     <>
-      <nav className="site-nav">
+      <nav className={cn("site-nav", cinematic && "res-nav")} aria-label="Main">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
           {/* Logo */}
           <Link href={logoHref} className="nav-logo flex items-center gap-3 text-lg">
-            <PublicDemoImg src={logoSrc} alt={`${logoText} logo`} className="h-8 w-auto" />
+            {logoSrc ? <PublicDemoImg src={logoSrc} alt="" className="h-8 w-auto" /> : <Mark />}
             {logoText}
           </Link>
 
           {/* Centered links (desktop) */}
-          <div className="absolute left-1/2 hidden -translate-x-1/2 xl:block">
+          <div className="absolute left-1/2 hidden -translate-x-1/2 xl:block res-links">
             <div className="nav-links">
               {items.map((item) =>
                 item.hasDropdown ? (
@@ -149,10 +152,12 @@ export function Nav({
 
           {/* Right: CTA + mobile toggle */}
           <div className="flex items-center gap-4">
-            <div className="hidden sm:block">
+            <div className="hidden sm:block res-toggle">
               <ThemeToggle />
             </div>
-            {cta && (
+            {cta && cinematic ? (
+              <Link className="res-talk" href={cta.href}>{cta.label} <ArrowUpRight size={17} /></Link>
+            ) : cta && (
               <div className="hidden lg:block">
                 <Button href={cta.href} size="sm" showArrow>
                   {cta.label}
@@ -162,7 +167,8 @@ export function Nav({
             <button
               type="button"
               onClick={() => setIsOpen((v) => !v)}
-              className="flex h-11 w-11 items-center justify-center text-ink-secondary xl:hidden"
+              className="res-menu flex h-11 w-11 items-center justify-center text-ink-secondary xl:hidden"
+              aria-expanded={isOpen}
               aria-label={isOpen ? 'Close menu' : 'Open menu'}
             >
               {isOpen ? <X size={20} /> : <Menu size={20} />}
@@ -178,7 +184,8 @@ export function Nav({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 overflow-y-auto xl:hidden"
+            className="res-overlay fixed inset-0 z-[110] overflow-y-auto xl:hidden"
+            onKeyDown={(e) => { if (e.key === 'Escape') setIsOpen(false) }}
             style={{ background: 'var(--surface-nav)', backdropFilter: 'blur(24px) saturate(1.4)' }}
           >
             {/* Visible close button for discoverability */}

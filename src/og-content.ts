@@ -1,9 +1,4 @@
-// Open Graph / Twitter share-card copy. Copy is data (DESIGN.md § Page copy is data).
-//
-// Both headlines reuse the persona-reviewed AI Build Sprint hero line
-// (SPRINT_HERO in src/ai-build-sprint-content.ts). The site-wide card drops the
-// "in 10 days" tail so it stays short and legible at thumbnail size.
-
+import { STUDIO } from '@/src/resonance-content'
 import { SPRINT_HERO } from '@/src/ai-build-sprint-content'
 
 export interface OgCardCopy {
@@ -11,7 +6,7 @@ export interface OgCardCopy {
   eyebrow?: string
   headline: {
     lead: string
-    /** The one Playfair italic gradient word. */
+    /** The phrase set in Instrument Serif. */
     accent: string
     trail: string
   }
@@ -27,17 +22,13 @@ function keepTogether(text: string, n: number) {
 }
 
 export const OG_BRAND = {
-  wordmark: 'VIBRANA',
+  wordmark: 'Vibrana',
   url: 'vibrana.ai',
 } as const
 
 export const OG_SITE: OgCardCopy = {
-  headline: {
-    lead: SPRINT_HERO.headline.lead,
-    accent: SPRINT_HERO.headline.accent,
-    trail: `${SPRINT_HERO.headline.trail} with your team.`,
-  },
-  alt: 'Vibrana: We build working AI with your team.',
+  headline: { lead: STUDIO.headline, accent: STUDIO.accent, trail: '' },
+  alt: `Vibrana. ${STUDIO.headline} ${STUDIO.accent}`,
 }
 
 export const OG_SPRINT: OgCardCopy = {
