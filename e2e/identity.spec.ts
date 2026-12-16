@@ -305,3 +305,27 @@ test('a partially cached readiness film retains the same bytes across rollout', 
   expect(seek.headers()['content-range']).toBe('bytes 48000-49023/' + bytes.length)
   expect(await seek.body()).toEqual(bytes.subarray(48000, 49024))
 })
+
+test('the static mark stays until a failed worker frame is redrawn locally', async ({ page }) => {
+  await page.addInitScript(() => {
+    // Hold the first frame until the test simulates a bitmap deserialization error.
+    window.Worker = class extends Worker {
+      override postMessage() {
+        document.documentElement.dataset.waitingFrame = 'true'
+        window.addEventListener('reject-frame', () => {
+          this.dispatchEvent(new MessageEvent('messageerror'))
+        }, { once: true })
+      }
+    }
+  })
+  await page.goto('/')
+  const art = page.locator('.harmonic-art')
+  await expect(page.locator('html')).toHaveAttribute('data-waiting-frame', 'true')
+  await expect(art).toHaveCSS('background-image', /vibrana-mark\.svg/)
+  await page.evaluate(() => window.dispatchEvent(new Event('reject-frame')))
+  await expect(art).toBeEnabled()
+  await expect(art).toHaveCSS('background-image', 'none')
+  await expect.poll(() => art.locator('canvas').evaluate((c: HTMLCanvasElement) =>
+    c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 3 && v > 0),
+  )).toBe(true)
+})

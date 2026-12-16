@@ -38,12 +38,34 @@ export function Harmonics() {
       if (canvas.height !== height) canvas.height = height
       context.setTransform(width / 715, 0, 0, height / 416, 0, 0)
     }
+    const didPaint = () => {
+      painted = phase
+      if (control.disabled) {
+        control.disabled = false
+        control.removeAttribute('aria-hidden')
+      }
+    }
+    const paintLocal = () => {
+      prepareFrame()
+      draw(context, phase, document.documentElement.dataset.theme !== 'dark')
+      didPaint()
+    }
+    const stopWorker = () => {
+      if (!worker) return
+      worker.onmessage = worker.onerror = null
+      worker.removeEventListener('messageerror', recover)
+      worker.terminate()
+      worker = undefined
+      pending = busy = false
+    }
+    const recover = () => {
+      stopWorker()
+      if (visible && !document.hidden) paintLocal()
+    }
     const paint = () => {
       const paper = document.documentElement.dataset.theme !== 'dark'
       if (!worker) {
-        prepareFrame()
-        draw(context, phase, paper)
-        painted = phase
+        paintLocal()
         return
       }
       // Allow at most one frame in flight. Coalesce a resize, theme change or pause.
@@ -52,7 +74,11 @@ export function Harmonics() {
         return
       }
       busy = true
-      worker.postMessage({ width, height, phase, paper })
+      try {
+        worker.postMessage({ width, height, phase, paper })
+      } catch {
+        recover()
+      }
     }
     if (typeof OffscreenCanvas !== 'undefined' && typeof Worker !== 'undefined') {
       try {
@@ -60,10 +86,14 @@ export function Harmonics() {
         worker.onmessage = ({ data }: MessageEvent<ImageBitmap>) => {
           busy = false
           if (!pending && visible && !document.hidden) {
-            prepareFrame()
-            context.clearRect(0, 0, 715, 416)
-            context.drawImage(data, 0, 0, 715, 416)
-            painted = phase
+            try {
+              prepareFrame()
+              context.clearRect(0, 0, 715, 416)
+              context.drawImage(data, 0, 0, 715, 416)
+              didPaint()
+            } catch {
+              recover()
+            }
           }
           data.close()
           if (pending) {
@@ -71,15 +101,11 @@ export function Harmonics() {
             if (visible && !document.hidden) paint()
           }
         }
-        worker.onerror = () => {
-          worker?.terminate()
-          worker = undefined
-          busy = false
-          if (visible && !document.hidden) paint()
-        }
+        worker.onerror = recover
+        worker.addEventListener('messageerror', recover)
       } catch {
         // Some embedded browsers disallow workers. Keep the same drawing and controls.
-        worker = undefined
+        stopWorker()
       }
     }
     const advance = (now: number) => {
@@ -137,13 +163,11 @@ export function Harmonics() {
     )
     document.addEventListener('visibilitychange', update, options)
     reduce.addEventListener('change', update, options)
-    control.disabled = false
-    control.removeAttribute('aria-hidden')
     update()
     return () => {
       control.disabled = true
       control.setAttribute('aria-hidden', 'true')
-      worker?.terminate()
+      stopWorker()
       events.abort()
       cancelAnimationFrame(frame)
       size.disconnect()
