@@ -1560,6 +1560,450 @@
       "tags": [],
       "status": "withheld",
       "createdAt": ""
+    },
+    {
+      "id": "engraving-sprint",
+      "file": "/assets/imagery/engraving/sprint.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "Three colleagues building together at a laptop",
+      "description": "Three colleagues building together at a laptop",
+      "aspect": "1 / 1",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "Copperplate illustration on ivory paper with thin violet and gold strands. Three colleagues building together at a laptop."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "engraving-call",
+      "file": "/assets/imagery/engraving/call.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "A team meeting by video call",
+      "description": "A team meeting by video call",
+      "aspect": "1 / 1",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "Copperplate illustration on ivory paper with thin violet and gold strands. A team meeting by video call."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "engraving-lesson",
+      "file": "/assets/imagery/engraving/lesson.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "Two colleagues taking a lesson together",
+      "description": "Two colleagues taking a lesson together",
+      "aspect": "1 / 1",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "Copperplate illustration on ivory paper with thin violet and gold strands. Two colleagues taking a lesson together."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "engraving-workflow",
+      "file": "/assets/imagery/engraving/workflow.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "A team mapping a workflow on a board",
+      "description": "A team mapping a workflow on a board",
+      "aspect": "1 / 1",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "Copperplate illustration on ivory paper with thin violet and gold strands. A team mapping a workflow on a board."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "engraving-keyboard",
+      "file": "/assets/imagery/engraving/keyboard.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "Hands typing on a keyboard",
+      "description": "Hands typing on a keyboard",
+      "aspect": "1 / 1",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "Copperplate illustration on ivory paper with thin violet and gold strands. Hands typing on a keyboard."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "engraving-handover",
+      "file": "/assets/imagery/engraving/handover.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "A notebook passing between two people",
+      "description": "A notebook passing between two people",
+      "aspect": "1 / 1",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "Copperplate illustration on ivory paper with thin violet and gold strands. A notebook passing between two people."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "engraving-ledger",
+      "file": "/assets/imagery/engraving/ledger.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "A ledger and pen",
+      "description": "A ledger and pen",
+      "aspect": "1 / 1",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "Copperplate illustration on ivory paper with thin violet and gold strands. A ledger and pen."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "engraving-review",
+      "file": "/assets/imagery/engraving/review.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "A magnifying glass following a strand",
+      "description": "A magnifying glass following a strand",
+      "aspect": "1 / 1",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "Copperplate illustration on ivory paper with thin violet and gold strands. A magnifying glass following a strand."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "engraving-time",
+      "file": "/assets/imagery/engraving/time.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "A pocket watch",
+      "description": "A pocket watch",
+      "aspect": "1 / 1",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "Copperplate illustration on ivory paper with thin violet and gold strands. A pocket watch."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "engraving-hand-paper",
+      "file": "/assets/imagery/engraving/hand-paper.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "A hand lifts one strand",
+      "description": "A hand lifts one strand",
+      "aspect": "768 / 438",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "A hand lifts one strand in fine engraved lines on paper."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving",
+        "paper"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "engraving-hand-midnight",
+      "file": "/assets/imagery/engraving/hand-midnight.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "A hand lifts one strand",
+      "description": "A hand lifts one strand",
+      "aspect": "768 / 438",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "A hand lifts one strand in fine engraved lines on midnight."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving",
+        "midnight"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "engraving-stone-paper",
+      "file": "/assets/imagery/engraving/stone-paper.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "A strand curves around a stone",
+      "description": "A strand curves around a stone",
+      "aspect": "627 / 358",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "A strand curves around a stone in fine engraved lines on paper."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving",
+        "paper"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "engraving-stone-midnight",
+      "file": "/assets/imagery/engraving/stone-midnight.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "A strand curves around a stone",
+      "description": "A strand curves around a stone",
+      "aspect": "627 / 358",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "A strand curves around a stone in fine engraved lines on midnight."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving",
+        "midnight"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "engraving-servers",
+      "file": "/assets/imagery/engraving/servers.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "An aisle of data center racks",
+      "description": "An aisle of data center racks",
+      "aspect": "1 / 1",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "Copperplate illustration on ivory with thin violet and gold strands. An aisle of data center racks."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "engraving-robot",
+      "file": "/assets/imagery/engraving/robot.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "A humanoid robot in profile",
+      "description": "A humanoid robot in profile",
+      "aspect": "1 / 1",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "Copperplate illustration on ivory with thin violet and gold strands. A humanoid robot in profile."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "engraving-processor",
+      "file": "/assets/imagery/engraving/processor.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "Gold filaments rising from a processor",
+      "description": "Gold filaments rising from a processor",
+      "aspect": "1 / 1",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "Copperplate illustration on ivory with thin violet and gold strands. Gold filaments rising from a processor."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "engraving-wafer",
+      "file": "/assets/imagery/engraving/wafer.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "An array of chips on a silicon wafer",
+      "description": "An array of chips on a silicon wafer",
+      "aspect": "1 / 1",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "Copperplate illustration on ivory with thin violet and gold strands. An array of chips on a silicon wafer."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "engraving-wildfire",
+      "file": "/assets/imagery/engraving/wildfire.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "Wildfire spreading through a mountain forest",
+      "description": "Wildfire spreading through a mountain forest",
+      "aspect": "1 / 1",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "Copperplate illustration on ivory with thin violet and gold strands. Wildfire spreading through a mountain forest."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "engraving-foundry",
+      "file": "/assets/imagery/engraving/foundry.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "Steam above a chip factory",
+      "description": "Steam above a chip factory",
+      "aspect": "1 / 1",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "Copperplate illustration on ivory with thin violet and gold strands. Steam above a chip factory."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "engraving-quarry",
+      "file": "/assets/imagery/engraving/quarry.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "Terraces of an open pit mine",
+      "description": "Terraces of an open pit mine",
+      "aspect": "1 / 1",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "Copperplate illustration on ivory with thin violet and gold strands. Terraces of an open pit mine."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "engraving-sapling",
+      "file": "/assets/imagery/engraving/sapling.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "A sapling in cracked earth",
+      "description": "A sapling in cracked earth",
+      "aspect": "1 / 1",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "Copperplate illustration on ivory with thin violet and gold strands. A sapling in cracked earth."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "engraving-planet",
+      "file": "/assets/imagery/engraving/planet.webp",
+      "collection": "engraving",
+      "category": "illustration",
+      "title": "Earth surrounded by a fine thread",
+      "description": "Earth surrounded by a fine thread",
+      "aspect": "1 / 1",
+      "source": {
+        "mode": "text",
+        "promptSource": "caption-fallback",
+        "prompt": "Copperplate illustration on ivory with thin violet and gold strands. Earth surrounded by a fine thread."
+      },
+      "preset": "copperplate",
+      "tags": [
+        "engraving"
+      ],
+      "status": "approved",
+      "createdAt": "2026-12-16"
     }
   ]
 }

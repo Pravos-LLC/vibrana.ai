@@ -106,3 +106,19 @@ describe('landing media manifest', () => {
     expect(() => landingMedia('nope.mp4')).toThrow(/Unknown landing media id/)
   })
 })
+
+describe('previous release compatibility', () => {
+  it('retains exactly the approved files and their original hashes outside the active catalog', () => {
+    const legacy = JSON.parse(readFileSync(path.join(ROOT, 'scripts/landing-media/previous-release.json'), 'utf8')) as typeof provenance.assets
+    const dir = path.join(PUBLIC, 'compat', '908d3a9')
+    expect(legacy).toHaveLength(20)
+    expect(walk(dir).sort()).toEqual(legacy.map(a => path.join(dir, path.basename(a.path))).sort())
+    for (const a of legacy) {
+      expect(a.approval).toBeTruthy()
+      expect(a.source).toBeTruthy()
+      expect(a.path).toContain('.' + a.sha256.slice(0, 8) + '.')
+      expect(sha(readFileSync(path.join(dir, path.basename(a.path))))).toBe(a.sha256)
+      expect(LANDING_MEDIA.find(item => item.id === a.id)?.path).not.toEqual(a.path)
+    }
+  })
+})

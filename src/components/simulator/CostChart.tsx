@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import type { Currency, SimulatorResult } from '@/src/lib/simulator/types'
 import { formatMoney, formatMoneyRange, formatRange } from '@/src/lib/simulator/format'
 import { SIM_DASH } from '@/src/simulator-content'
-import { CAPACITY_GREEN, COST_ONE_OFF, COST_RUN } from './dept'
+import { CAPACITY_GREEN, COST_ONE_OFF, COST_RUN, tint } from './dept'
 
 const c = SIM_DASH.pnl
 /** Everything above the run cost: training and setup time, outside fees, and your own build hours. */
@@ -94,12 +94,12 @@ export function CostChart({ result, currency, width }: { result: SimulatorResult
         {hasCash && <LegendSwatch color={CAPACITY_GREEN} label={c.series.cash} />}
         <li className="flex items-center gap-2">
           <svg width="18" height="6" aria-hidden>
-            <line x1="0" y1="3" x2="18" y2="3" stroke="rgba(15,15,17,0.66)" strokeDasharray="4 3" strokeWidth="1.5" />
+            <line x1="0" y1="3" x2="18" y2="3" stroke="var(--text-secondary)" strokeDasharray="4 3" strokeWidth="1.5" />
           </svg>
           {c.series.ceiling}
         </li>
         <li className="flex items-center gap-2">
-          <span className="inline-block h-2.5 w-4 rounded-sm" style={{ background: 'rgba(15,15,17,0.08)' }} aria-hidden />
+          <span className="inline-block h-2.5 w-4 rounded-sm" style={{ background: 'var(--border-subtle)' }} aria-hidden />
           {c.series.band}
         </li>
       </ul>
@@ -112,15 +112,15 @@ export function CostChart({ result, currency, width }: { result: SimulatorResult
 
           {ticks.map((tk) => (
             <g key={tk.y}>
-              <line x1={PAD.left} x2={W - PAD.right} y1={tk.y} y2={tk.y} stroke="rgba(15,15,17,0.06)" />
+              <line x1={PAD.left} x2={W - PAD.right} y1={tk.y} y2={tk.y} stroke="var(--border-subtle)" />
               <text x={PAD.left - 8} y={tk.y + 4} textAnchor="end" className="fill-ink-tertiary" style={{ fontSize: 11 }}>
                 {formatMoney(tk.value, currency, { compact: true })}
               </text>
             </g>
           ))}
 
-          <path d={bandPath(upY(cons), upY(opt))} fill="rgba(15,15,17,0.06)" />
-          <path d={bandPath(capY(opt), capY(cons))} fill="rgba(22,163,74,0.08)" />
+          <path d={bandPath(upY(cons), upY(opt))} fill="var(--border-subtle)" />
+          <path d={bandPath(capY(opt), capY(cons))} fill={tint(CAPACITY_GREEN, 0.08)} />
 
           {rows.map((r, i) => {
             const runH = r.run * scale
@@ -139,11 +139,11 @@ export function CostChart({ result, currency, width }: { result: SimulatorResult
             )
           })}
 
-          <path d={linePath(upY(central))} fill="none" stroke="rgba(15,15,17,0.5)" strokeWidth={1.5} />
+          <path d={linePath(upY(central))} fill="none" stroke="var(--text-primary)" strokeWidth={1.5} />
           <path d={linePath(capY(central))} fill="none" stroke={CAPACITY_GREEN} strokeWidth={1.5} />
-          <path d={linePath(ceilingY)} fill="none" stroke="rgba(15,15,17,0.6)" strokeWidth={1.5} strokeDasharray="5 4" />
+          <path d={linePath(ceilingY)} fill="none" stroke="var(--text-secondary)" strokeWidth={1.5} strokeDasharray="5 4" />
 
-          <line x1={PAD.left} x2={W - PAD.right} y1={axisY} y2={axisY} stroke="rgba(15,15,17,0.4)" />
+          <line x1={PAD.left} x2={W - PAD.right} y1={axisY} y2={axisY} stroke="var(--border-strong)" />
           {TICKS.map((m) => (
             <text key={m} x={xc(m)} y={H - 8} textAnchor="middle" className="fill-ink-tertiary" style={{ fontSize: 11 }}>
               {m}
@@ -164,7 +164,7 @@ export function CostChart({ result, currency, width }: { result: SimulatorResult
 
         {hv && hover !== null && (
           <div
-            className="pointer-events-none absolute top-2 z-10 w-64 rounded-xl border border-line-subtle bg-surface-base/95 p-3 shadow-[0_12px_32px_rgba(76,29,149,0.12)] backdrop-blur"
+            className="pointer-events-none absolute top-2 z-10 w-64 rounded-xl border border-line-subtle bg-surface-base/95 p-3 shadow-[0_12px_32px_rgba(25,21,41,0.12)] backdrop-blur"
             style={{ left: Math.min(W - 264, Math.max(0, xc(hover) + 12)) }}
           >
             <p className="type-xs font-semibold text-ink">{c.tooltip.month(hover)}</p>
@@ -253,7 +253,7 @@ function Row({ label, value, swatch, strong }: { label: string; value: string; s
 function Hatch({ id }: { id: string }) {
   return (
     <pattern id={id} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <rect width="6" height="6" fill="rgba(22,163,74,0.10)" />
+      <rect width="6" height="6" fill={tint(CAPACITY_GREEN, 0.10)} />
       <line x1="0" y1="0" x2="0" y2="6" stroke={CAPACITY_GREEN} strokeWidth="1.6" strokeOpacity="0.7" />
     </pattern>
   )

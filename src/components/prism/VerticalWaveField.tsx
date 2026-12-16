@@ -1,5 +1,6 @@
 'use client';
 
+import { visualStrokes } from './tokens';
 import React, { useEffect, useRef, useState } from 'react';
 import { cn } from './utils/cn';
 
@@ -22,13 +23,13 @@ import { cn } from './utils/cn';
  */
 
 type RGB = readonly [number, number, number];
-const V: RGB = [124, 58, 237];
-const B: RGB = [59, 130, 246];
-const C: RGB = [45, 212, 191];
+const V: RGB = visualStrokes.plum;
+const B: RGB = visualStrokes.rose;
+const C: RGB = visualStrokes.gold;
 // Lifted twins for dark surfaces.
-const V_D: RGB = [167, 139, 250];
-const B_D: RGB = [96, 165, 250];
-const C_D: RGB = [94, 234, 212];
+const V_D: RGB = [203, 176, 247];
+const B_D: RGB = [255, 169, 158];
+const C_D: RGB = [255, 210, 149];
 
 /** Scroll pixels per unit of wave phase. */
 const PX_PER_T = 420;

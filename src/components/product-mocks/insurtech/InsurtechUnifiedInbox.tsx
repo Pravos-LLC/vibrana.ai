@@ -95,7 +95,7 @@ export function InsurtechUnifiedInbox() {
                 key={item.title}
                 className={
                   item.active
-                    ? 'border-l-2 border-brand-cyan px-3 py-2'
+                    ? 'border-l-2 border-copper px-3 py-2'
                     : 'px-3 py-2'
                 }
               >
@@ -145,7 +145,7 @@ export function InsurtechUnifiedInbox() {
                     className="cursor-default rounded-lg border border-line-subtle bg-white px-2.5 py-2"
                   >
                     <p className="text-[10px] font-medium text-ink">{row.q}</p>
-                    <p className="text-[9px] text-brand-cyan-strong">{row.id}</p>
+                    <p className="text-[9px] text-copper">{row.id}</p>
                   </li>
                 ))}
               </ul>
@@ -171,7 +171,7 @@ export function InsurtechUnifiedInbox() {
                   can you confirm what happens if I miss that date?”
                 </p>
                 <div className="mt-3 rounded-lg border px-2 py-1.5">
-                  <p className="text-[9px] font-semibold text-brand-cyan-strong">Suggested reply</p>
+                  <p className="text-[9px] font-semibold text-copper">Suggested reply</p>
                   <p className="mt-0.5 text-[10px] text-ink">
                     14-day grace period applies; premium locked at renewal quote if paid within window.
                   </p>

@@ -19,9 +19,9 @@ export function SprintWaysIn() {
     <div>
       {/* The lead CTA */}
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl border border-line-strong bg-surface-raised p-6 shadow-[0_40px_90px_-50px_rgba(91,60,210,0.55)] sm:p-10 lg:p-14">
-          <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full opacity-40 blur-3xl" style={{ background: 'radial-gradient(closest-side, rgba(124,58,237,0.45), transparent)' }} />
-          <div aria-hidden className="pointer-events-none absolute -bottom-32 left-1/3 h-96 w-96 rounded-full opacity-30 blur-3xl" style={{ background: 'radial-gradient(closest-side, rgba(45,212,191,0.5), transparent)' }} />
+        <div className="relative overflow-hidden rounded-3xl border border-line-strong bg-surface-raised p-6 shadow-[0_40px_90px_-50px_rgba(25,17,39,0.24)] sm:p-10 lg:p-14">
+          <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full opacity-[0.12] blur-3xl" style={{ background: 'radial-gradient(closest-side, var(--visual-rose), transparent)' }} />
+          <div aria-hidden className="pointer-events-none absolute -bottom-32 left-1/3 h-96 w-96 rounded-full opacity-[0.1] blur-3xl" style={{ background: 'radial-gradient(closest-side, var(--visual-gold), transparent)' }} />
           <div className="relative grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
             <div>
               <MonoLabel className="mb-4">{brief.eyebrow}</MonoLabel>
@@ -47,7 +47,7 @@ export function SprintWaysIn() {
               <DealItem className="relative">
                 <div aria-hidden className="absolute inset-x-6 -bottom-3 h-full -rotate-3 rounded-xl border border-line bg-surface-base opacity-70" />
                 <div aria-hidden className="absolute inset-x-3 -bottom-1.5 h-full rotate-2 rounded-xl border border-line bg-surface-base opacity-85" />
-                <div className="relative overflow-hidden rounded-xl border border-line-strong bg-white shadow-[0_30px_70px_-30px_rgba(40,25,110,0.6)]">
+                <div className="relative overflow-hidden rounded-xl border border-line-strong bg-white shadow-[0_30px_70px_-30px_rgba(25,17,39,0.24)]">
                   {/* eslint-disable-next-line @next/next/no-img-element -- static sample brief, same asset as the brief's own intro page */}
                   <img src={brief.image} alt={brief.imageAlt} width={768} height={1086} className="block h-auto w-full" loading="lazy" />
                 </div>
@@ -63,7 +63,7 @@ export function SprintWaysIn() {
           <TrackedLink
             href={roi.href}
             event="sprint_roi_click"
-            className="group grid h-full grid-cols-[minmax(0,1fr)_132px] items-center gap-5 overflow-hidden rounded-2xl border border-line bg-surface-base p-5 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[0_24px_50px_-34px_rgba(60,40,160,0.5)] sm:grid-cols-[minmax(0,1fr)_180px]"
+            className="group grid h-full grid-cols-[minmax(0,1fr)_132px] items-center gap-5 overflow-hidden rounded-2xl border border-line bg-surface-base p-5 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[0_24px_50px_-34px_rgba(25,17,39,0.24)] sm:grid-cols-[minmax(0,1fr)_180px]"
           >
             <span>
               <span className="type-sm block text-ink-secondary">{roi.prompt}</span>
@@ -80,7 +80,7 @@ export function SprintWaysIn() {
           <TrackedLink
             href={SPRINT_SCORECARD_URL}
             event="sprint_scorecard_click"
-            className="group grid h-full grid-cols-[minmax(0,1fr)_132px] items-center gap-5 overflow-hidden rounded-2xl border border-line bg-surface-base p-5 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[0_24px_50px_-34px_rgba(60,40,160,0.5)] sm:grid-cols-[minmax(0,1fr)_180px]"
+            className="group grid h-full grid-cols-[minmax(0,1fr)_132px] items-center gap-5 overflow-hidden rounded-2xl border border-line bg-surface-base p-5 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[0_24px_50px_-34px_rgba(25,17,39,0.24)] sm:grid-cols-[minmax(0,1fr)_180px]"
           >
             <span>
               <span className="type-sm block text-ink-secondary">{scorecard.prompt}</span>

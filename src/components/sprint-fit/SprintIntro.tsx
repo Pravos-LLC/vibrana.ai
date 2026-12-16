@@ -53,7 +53,7 @@ export function SprintIntro({ onStart, caseStudies }: { onStart: () => void; cas
     </div>
     <section className={styles.closing}>
       <div className={styles.closingContent}><p className={styles.eyebrow}>{C.closingEyebrow}</p><h2>{C.finalTitle}</h2><p>{C.closingDescription}</p><Button type="button" onClick={onStart} showArrow>{C.start}</Button></div>
-      <div className={styles.productGallery} aria-hidden="true"><img src="/assets/imagery/homepage/ppl-workshop.webp" alt="" /><img src="/assets/sprint-fit/aios-workspace.webp" alt="" /><img src="/assets/imagery/homepage/teams-call-diptych.webp" alt="" /><img src="/assets/sprint-fit/learning-platform.webp" alt="" /></div>
+      <div className={styles.productGallery} aria-hidden="true"><img src="/assets/imagery/engraving/sprint.webp" alt="" /><img src="/assets/sprint-fit/aios-workspace.webp" alt="" /><img src="/assets/imagery/engraving/call.webp" alt="" /><img src="/assets/sprint-fit/learning-platform.webp" alt="" /></div>
     </section>
   </div>
 }

@@ -1,6 +1,7 @@
 'use client';
 import { PublicDemoImg } from '@/src/components/PublicDemoImage'
 
+import { Wordmark } from '@/src/components/identity/Wordmark'
 import React, { useId, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown } from 'lucide-react';
@@ -37,7 +38,7 @@ export function Nav({
   items,
   dropdownItems = [],
   cta,
-  logoSrc = '/assets/vibrana-v-prism-96.webp',
+  logoSrc,
   logoText = 'VIBRANA',
   logoHref = '/',
   activeHref,
@@ -55,8 +56,7 @@ export function Nav({
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
           {/* Logo */}
           <Link href={logoHref} className="nav-logo flex items-center gap-3 text-lg">
-            <PublicDemoImg src={logoSrc} alt={`${logoText} logo`} className="h-8 w-auto" />
-            {logoText}
+            {logoSrc ? <><PublicDemoImg src={logoSrc} alt={`${logoText} logo`} className="h-8 w-auto" />{logoText}</> : <Wordmark />}
           </Link>
 
           {/* Centered links (desktop) */}
@@ -123,7 +123,7 @@ export function Nav({
                                 key={d.label}
                                 href={d.href}
                                 onClick={() => setIsDropdownOpen(false)}
-                                className="transition-colors hover:bg-[rgba(124,58,237,0.06)]"
+                                className="transition-colors hover:bg-[rgba(139,99,180,0.06)]"
                               >
                                 <div className="type-sm font-display font-semibold text-primary-token">{d.label}</div>
                                 {d.sublabel && <div className="type-xs mt-0.5 text-tertiary-token">{d.sublabel}</div>}

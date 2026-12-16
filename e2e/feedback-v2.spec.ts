@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { contrast } from './contrast'
 import { SAMPLE_FEEDBACK_FORM as form } from '../src/feedback-content'
 import { SPRINT_FIT_CALL_URL } from '../src/ai-build-sprint-content'
 import teamActivity from '../src/data/team-pr-activity.json'
@@ -87,12 +88,11 @@ test('mobile keyboard navigation and Back do not auto-advance an unchanged score
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
   expect(overflow).toBe(false)
   const button = page.getByRole('button', { name: 'Continue', exact: true })
-  const contrast = await button.evaluate((element) => {
+  const [label, fill] = await button.evaluate(element => {
     const style = getComputedStyle(element)
-    return { color: style.color, background: style.getPropertyValue('--g-bg') }
+    return [style.color, style.backgroundColor]
   })
-  expect(contrast.color).toBe('rgb(245, 243, 255)')
-  expect(contrast.background).toBe('linear-gradient(135deg, #7c3aed80, #3b82f661 50%, #2dd4bf66)')
+  expect(contrast(label, fill)).toBeGreaterThanOrEqual(4.5)
 })
 
 test('thank-you screen shows John, the booking call, four report cards and the team activity graph', async ({ page }) => {

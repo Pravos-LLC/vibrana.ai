@@ -33,7 +33,7 @@ function TrendBars() {
       {weeks.map((v, i) => (
         <div
           key={i}
-          className="flex-1 rounded-t-sm bg-(image:--gradient-prism) opacity-70"
+          className="flex-1 rounded-t-sm bg-(--visual-plum)"
           style={{ height: `${(v / max) * 100}%`, opacity: 0.35 + (i / weeks.length) * 0.55 }}
         />
       ))}
@@ -44,8 +44,8 @@ function TrendBars() {
 export function ProptechBiDashboard() {
   return (
     <ProductAppShell productName="Client assistant" clientBadge="Operations" nav={NAV}>
-      <div className="h-full overflow-hidden p-4">
-        <div className="mb-3 flex items-center justify-between">
+      <div className="h-full overflow-hidden p-3">
+        <div className="mb-2 flex items-center justify-between">
           <div>
             <h2 className="text-sm font-semibold text-ink">Business intelligence</h2>
             <p className="text-[10px] text-ink-tertiary">Last 30 days · all markets</p>
@@ -59,7 +59,7 @@ export function ProptechBiDashboard() {
           {KPIS.map((k) => (
             <div
               key={k.label}
-              className="rounded-xl border border-line-subtle bg-surface-frost px-3 py-2.5"
+              className="rounded-xl border border-line-subtle bg-surface-frost px-3 py-2"
             >
               <p className="text-[9px] text-ink-tertiary">{k.label}</p>
               <p className="mt-1 text-lg font-semibold text-ink">{k.value}</p>
@@ -75,7 +75,7 @@ export function ProptechBiDashboard() {
           ))}
         </div>
 
-        <div className="mt-3 grid grid-cols-[1.4fr_1fr] gap-3">
+        <div className="mt-2 grid grid-cols-[1.4fr_1fr] gap-3">
           <div className="rounded-xl border border-line-subtle bg-white p-3">
             <div className="mb-2 flex items-center justify-between">
               <p className="text-[11px] font-semibold text-ink">Response time trend</p>
@@ -104,7 +104,7 @@ export function ProptechBiDashboard() {
                   </div>
                   <div className="h-1.5 overflow-hidden rounded-full bg-surface-overlay">
                     <div
-                      className="h-full rounded-full bg-(image:--gradient-prism)"
+                      className="h-full rounded-full bg-(--visual-rose)"
                       style={{ width: `${row.pct}%` }}
                     />
                   </div>
@@ -114,7 +114,7 @@ export function ProptechBiDashboard() {
           </div>
         </div>
 
-        <div className="mt-3 rounded-xl border border-line-subtle bg-white p-3">
+        <div className="mt-2 rounded-xl border border-line-subtle bg-white p-3">
           <p className="mb-2 text-[11px] font-semibold text-ink">Volume by market</p>
           <table className="w-full text-left text-[10px]">
             <thead>
@@ -128,14 +128,12 @@ export function ProptechBiDashboard() {
             <tbody className="text-ink-secondary">
               {MARKETS.map((m) => (
                 <tr key={m.market} className="border-t border-line-subtle">
-                  <td className="py-1.5 font-medium text-ink">{m.market}</td>
-                  <td className="py-1.5">{m.volume}</td>
-                  <td className="py-1.5">
-                    <Badge tint="neutral" size="sm">
-                      {m.lang}
-                    </Badge>
+                  <td className="py-1 font-medium text-ink">{m.market}</td>
+                  <td className="py-1">{m.volume}</td>
+                  <td className="py-1">
+                    <span className="rounded bg-surface-overlay px-1.5 font-mono">{m.lang}</span>
                   </td>
-                  <td className="py-1.5 text-brand-emerald-strong">{m.sla}</td>
+                  <td className="py-1 text-brand-emerald-strong">{m.sla}</td>
                 </tr>
               ))}
             </tbody>

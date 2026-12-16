@@ -30,26 +30,22 @@ const ROLE_BY_NAME = new Map(JOB_FUNCTIONS_DETAILED.map((f) => [f.name, f]))
 interface RibbonItem {
   roleName: string
   family: { name: string; description: string }
-  accents: [string, string]
   dot: string
   catLabel: string
   catId: string
-  seed: number
 }
 
-const ITEMS: RibbonItem[] = ROLE_CATEGORIES.flatMap((cat, ci) =>
-  cat.roles.flatMap((roleName, ri) => {
+const ITEMS: RibbonItem[] = ROLE_CATEGORIES.flatMap((cat) =>
+  cat.roles.flatMap((roleName) => {
     const family = ROLE_BY_NAME.get(roleName)
     return family
       ? [
           {
             roleName,
             family,
-            accents: cat.accents,
             dot: cat.dot,
             catLabel: cat.label,
             catId: cat.id,
-            seed: ci * 10 + ri + 1,
           },
         ]
       : []
@@ -70,15 +66,13 @@ function RibbonCard({ item, hidden }: { item: RibbonItem; hidden?: boolean }) {
     >
       <RoleImage
         src={roleImageSrc(item.roleName)}
-        alt={`${item.roleName} — abstract illustration`}
-        accents={item.accents}
-        seed={item.seed}
+        alt=""
       />
       <div className="p-6">
         <div className="flex items-center gap-2">
           <span
             className="h-2 w-2 rounded-full"
-            style={{ background: `rgb(${item.dot})` }}
+            style={{ background: item.dot }}
             aria-hidden
           />
           <span className="type-xs uppercase tracking-[0.12em] text-ink-tertiary">
@@ -168,7 +162,7 @@ export function RoleRibbon() {
           >
             <span
               className="h-2 w-2 rounded-full"
-              style={{ background: `rgb(${cat.dot})` }}
+              style={{ background: cat.dot }}
               aria-hidden
             />
             {cat.label}

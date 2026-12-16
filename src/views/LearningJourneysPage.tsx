@@ -42,7 +42,7 @@ export default function LearningJourneysPage() {
             {LEARNING_JOURNEY_PILLARS.map((pillar) => (
               <div key={pillar.title} className={`${panel} p-6`}>
                 <div className="flex items-center gap-3">
-                  <span className="rounded-full p-3" style={{ background: 'rgba(124,58,237,0.10)' }}>
+                  <span className="rounded-full p-3" style={{ background: 'rgba(139,99,180,0.10)' }}>
                     <Layers3 className="h-5 w-5 text-brand-violet" />
                   </span>
                   <h3 className="text-xl font-semibold text-ink">{pillar.title}</h3>

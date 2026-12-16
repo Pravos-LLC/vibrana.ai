@@ -96,7 +96,7 @@ const BROLL = {
 }
 
 const SCREEN = 'Screen recording of the real local app (next dev) with synthetic answers, headless Chrome via Playwright (scripts/landing-media/record). Every write endpoint stubbed; the submission is scored but never stored or emailed. Fictional company, .example email domain; no client data'
-const SCREEN_APPROVAL = 'Vibrana first-party product UI with synthetic data; recorded 2026-11-02'
+const SCREEN_APPROVAL = 'Vibrana first-party product UI with synthetic data; recorded 2026-12-16'
 
 const entries = []
 const add = (id, pub, prov) => entries.push({ id, ...pub, provenance: prov })

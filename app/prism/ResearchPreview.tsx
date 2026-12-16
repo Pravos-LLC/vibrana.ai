@@ -77,10 +77,10 @@ const MARKER_DEMO_COPY = {
 const panel = 'rounded-2xl border border-line-subtle bg-surface-frost backdrop-blur-md';
 
 const LADDER_IMG = {
-  workshop: '/assets/imagery/homepage/ppl-workshop.webp',
-  manmachine: '/assets/imagery/homepage/prism-manmachine.webp',
-  hands: '/assets/imagery/homepage/prism-hands-diverse.webp',
-  forest: '/assets/imagery/homepage/prism-forest-solar.webp',
+  workshop: '/assets/imagery/engraving/sprint.webp',
+  manmachine: '/assets/imagery/engraving/robot.webp',
+  hands: '/assets/imagery/engraving/handover.webp',
+  forest: '/assets/imagery/engraving/sapling.webp',
 } as const;
 
 /** Small heading for a single component inside a category group. */
@@ -246,7 +246,7 @@ export function ScrollMotionDemo() {
         gets plain fades.
       </CompHeading>
       <div className="grid gap-8 md:grid-cols-[1fr_1fr]">
-        <ParallaxMedia src="/assets/imagery/homepage/eng-sprint-table-b.webp" alt="" aspect="3 / 2" />
+        <ParallaxMedia src="/assets/imagery/engraving/workflow.webp" alt="" aspect="3 / 2" />
         <div className="flex gap-6">
           <ScrollLine className="h-auto" />
           <RevealGroup className="space-y-6">
@@ -536,11 +536,11 @@ export function FilmRollDemo() {
       </CompHeading>
       <FilmRoll
         frames={[
-          { src: '/assets/team/polaroid/john-ellison.webp', alt: 'John Ellison, founder' },
           { src: '/assets/team/polaroid/fatma-ghedira.webp', alt: 'Fatma Ghedira' },
-          { src: '/assets/team/polaroid/chetan-nandakumar.webp', alt: 'Chetan Nanda Kumar' },
+          { src: '/assets/team/portraits/john-ellison.webp', alt: 'John Ellison, founder' },
           { src: '/assets/team/polaroid/abe-isleem.webp', alt: 'Abe Isleem' },
           { src: '/assets/team/polaroid/stephan-ledain.webp', alt: 'Stephan Ledain' },
+          { src: '/assets/team/polaroid/chetan-nandakumar.webp', alt: 'Chetan Nanda Kumar' },
         ]}
       />
     </div>
@@ -753,7 +753,7 @@ export function PunkThumbnailDemo() {
           category="Dispatch"
           date="Thu 23 Oct"
           title="You still need judgment in the age of the machine"
-          image="/assets/imagery/homepage/prism-manmachine.webp"
+          image="/assets/imagery/engraving/robot.webp"
           href="#"
         />
       </div>

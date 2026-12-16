@@ -126,7 +126,7 @@ export function ProptechUnifiedInbox() {
               <p className="text-[10px] leading-relaxed text-ink">
                 Buenos días Elena, parking is included with this unit (space #B12). Community fees
                 are €185/month, covering maintenance and concierge.{' '}
-                <span className="text-brand-cyan-strong">[KB-142 · KB-088]</span>
+                <span className="text-copper">[KB-142 · KB-088]</span>
               </p>
             </div>
           </div>

@@ -81,8 +81,8 @@ export function SamplePreview() {
       animate={{ opacity: 1, y: 0, rotate: 0 }}
       transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
     >
-      <span className="pointer-events-none absolute -inset-8 -z-10 bg-[radial-gradient(55%_50%_at_50%_45%,rgba(124,58,237,0.12),transparent_72%)] blur-md" />
-      <div className="overflow-hidden rounded-2xl border border-line-subtle bg-surface-base shadow-[0_30px_80px_rgba(30,27,75,0.14)] ring-1 ring-black/5">
+      <span className="pointer-events-none absolute -inset-8 -z-10 bg-[radial-gradient(55%_50%_at_50%_45%,rgba(184,80,114,0.12),transparent_72%)] blur-md" />
+      <div className="overflow-hidden rounded-2xl border border-line-subtle bg-surface-base shadow-[0_30px_80px_rgba(25,21,41,0.14)] ring-1 ring-black/5">
         <div className="flex items-center gap-1.5 border-b border-line-subtle bg-surface-raised px-3.5 py-2.5">
           <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
           <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
@@ -92,7 +92,7 @@ export function SamplePreview() {
 
         <div className="p-4 md:p-5">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[linear-gradient(135deg,#7c3aed,#3b82f6)] font-display text-sm font-semibold text-white">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg [background:var(--gradient-prism-fill)] font-display text-sm font-semibold text-white">
               {SIM_INTRO.sampleName.charAt(0)}
             </span>
             <div className="min-w-0">
@@ -154,7 +154,7 @@ function Tile({ label, value, range, featured, i }: { label: string; value: Reac
   return (
     <motion.div
       className="min-w-0 rounded-xl border p-2.5"
-      style={featured ? { borderColor: tint(CAPACITY_GREEN, 0.3), background: tint(CAPACITY_GREEN, 0.05) } : { borderColor: 'rgba(0,0,0,0.08)' }}
+      style={featured ? { borderColor: tint(CAPACITY_GREEN, 0.3), background: tint(CAPACITY_GREEN, 0.05) } : { borderColor: 'var(--border-subtle)' }}
       initial={reduce ? false : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.35 + i * 0.12, ease: EASE }}

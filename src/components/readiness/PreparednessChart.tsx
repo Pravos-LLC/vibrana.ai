@@ -75,7 +75,7 @@ export function PreparednessChart({ title, subtitle, note, finding, sample, tabl
               onMouseLeave={() => setActive(null)}
               onFocus={() => setActive(b.label)}
               onBlur={() => setActive(null)}
-              className="grid grid-cols-[8.5rem_1fr] items-center gap-4 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-brand-violet/30 sm:grid-cols-[11rem_1fr]"
+              className="grid grid-cols-[8.5rem_1fr] items-center gap-4 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring sm:grid-cols-[11rem_1fr]"
             >
               <span className="text-sm leading-5 text-ink-secondary">{b.label}</span>
               <div className="relative flex h-6 items-center">

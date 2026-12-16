@@ -2,18 +2,14 @@
  * role-visuals — curriculum job-family → pill category → illustration mapping.
  *
  * The 6 categories are the validated grouping for both the learning-journey nav
- * (pills) and the per-role illustration accents. Each category owns two Prism
- * spectrum accents (rgb triples — NEW palette, guardrail-safe) used for the card
- * glow + bokeh behind each role image. Role names match JOB_FUNCTIONS_DETAILED.
+ * (pills) and the illustrations. Role names match JOB_FUNCTIONS_DETAILED.
  */
 
 export interface RoleCategory {
   id: string;
   label: string;
-  /** Primary accent rgb (for the pill dot). */
+  /** Theme color for the pill dot. */
   dot: string;
-  /** [c1, c2] rgb triples for the image glow + two-tone bokeh. */
-  accents: [string, string];
   roles: string[];
 }
 
@@ -21,65 +17,52 @@ export const ROLE_CATEGORIES: RoleCategory[] = [
   {
     id: 'ops-finance',
     label: 'Operations & Finance',
-    dot: '45,212,191',
-    accents: ['45,212,191', '74,222,128'], // cyan / emerald
+    dot: 'var(--visual-gold)',
     roles: ['Accounting', 'Finance', 'Analytics', 'Operations'],
   },
   {
     id: 'eng-data',
     label: 'Engineering & Data',
-    dot: '59,130,246',
-    accents: ['59,130,246', '45,212,191'], // blue / cyan
+    dot: 'var(--visual-plum)',
     roles: ['Engineering', 'Engineering Management', 'Machine Learning', 'IT Systems'],
   },
   {
     id: 'product-design',
     label: 'Product & Design',
-    dot: '124,58,237',
-    accents: ['124,58,237', '59,130,246'], // violet / blue
+    dot: 'var(--visual-rose)',
     roles: ['Product', 'Product Design', 'Brand'],
   },
   {
     id: 'growth-marketing',
     label: 'Growth & Marketing',
-    dot: '245,158,11',
-    accents: ['245,158,11', '239,68,68'], // amber / red
+    dot: 'var(--visual-gold)',
     roles: ['Marketing', 'Advertising', 'Growth', 'Content'],
   },
   {
     id: 'revenue-customer',
     label: 'Revenue & Customer',
-    dot: '239,68,68',
-    accents: ['239,68,68', '245,158,11'], // red / amber
+    dot: 'var(--visual-rose)',
     roles: ['Sales', 'Revenue Operations', 'Customer Support', 'Customer Success'],
   },
   {
     id: 'people-leadership',
     label: 'People & Leadership',
-    dot: '74,222,128',
-    accents: ['74,222,128', '45,212,191'], // emerald / cyan
+    dot: 'var(--visual-plum)',
     roles: ['Leadership', 'People Ops', 'Recruiting', 'Legal'],
   },
 ];
 
-const FALLBACK: [string, string] = ['124,58,237', '45,212,191'];
-
 const ROLE_TO_CATEGORY = new Map<string, RoleCategory>();
 for (const cat of ROLE_CATEGORIES) for (const r of cat.roles) ROLE_TO_CATEGORY.set(r, cat);
 
-/** "Product Design" -> "product_design" (matches public/assets/roles/<key>.webp). */
+/** "Product Design" -> "product_design" (matches public/assets/roles/engraved/<key>.webp). */
 export function roleImageKey(name: string): string {
   return name.toLowerCase().replace(/\s+/g, '_');
 }
 
 /** Public path to a role illustration. */
 export function roleImageSrc(name: string): string {
-  return `/assets/roles/${roleImageKey(name)}.webp`;
-}
-
-/** [c1, c2] accent rgb triples for a role's glow + bokeh, by category. */
-export function roleAccents(name: string): [string, string] {
-  return ROLE_TO_CATEGORY.get(name)?.accents ?? FALLBACK;
+  return `/assets/roles/engraved/${roleImageKey(name)}.webp`;
 }
 
 export function roleCategoryId(name: string): string {

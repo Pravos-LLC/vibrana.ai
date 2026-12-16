@@ -8,8 +8,8 @@ import { offerPrice } from './OfferGallery'
 
 const r = SIM_DASH.roadmap
 const EASE = [0.22, 1, 0.36, 1] as const
-/** Phase colors walk the prism spectrum, so time reads left to right. */
-const PHASE = ['#7c3aed', '#5b4ff0', '#3b82f6', '#0ea5a4']
+/** Phase colors progress from ink to gold, so time reads left to right. */
+const PHASE = ['var(--visual-ink)', 'var(--visual-plum)', 'var(--visual-rose)', 'var(--visual-gold)']
 
 /**
  * The sequence as a roadmap: a 24-month rail with each phase's span drawn to
@@ -47,7 +47,7 @@ export function Roadmap({ result, currency }: { result: SimulatorResult; currenc
 
       <ol className="relative mt-2 grid gap-4 md:mt-6 md:grid-cols-4 md:gap-3">
         {/* Mobile: a vertical spine instead of the rail. */}
-        <span aria-hidden className="absolute bottom-4 left-[11px] top-4 w-px bg-[linear-gradient(180deg,#7c3aed,#3b82f6,#0ea5a4)] opacity-40 md:hidden" />
+        <span aria-hidden className="absolute bottom-4 left-[11px] top-4 w-px bg-[linear-gradient(180deg,var(--visual-ink),var(--visual-plum),var(--visual-rose),var(--visual-gold))] opacity-40 md:hidden" />
         {r.phases.map((p, i) => (
           <motion.li
             key={p.title}
@@ -60,7 +60,7 @@ export function Roadmap({ result, currency }: { result: SimulatorResult; currenc
             <span aria-hidden className="absolute left-0 top-1 flex h-6 w-6 items-center justify-center rounded-full border-2 bg-surface-base md:hidden" style={{ borderColor: PHASE[i] }}>
               <span className="h-2 w-2 rounded-full" style={{ background: PHASE[i] }} />
             </span>
-            <div className="h-full rounded-2xl border border-line-subtle bg-surface-base p-4 transition-shadow hover:shadow-[0_10px_30px_rgba(76,29,149,0.08)] md:p-5">
+            <div className="h-full rounded-2xl border border-line-subtle bg-surface-base p-4 transition-shadow hover:shadow-[0_10px_30px_rgba(25,21,41,0.08)] md:p-5">
               <p className="type-xs font-semibold tabular-nums" style={{ color: PHASE[i] }}>
                 {r.months(p.start, p.end)}
               </p>

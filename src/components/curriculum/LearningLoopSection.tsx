@@ -19,15 +19,15 @@ const CARD = 'rounded-2xl border border-line-subtle bg-surface-frost backdrop-bl
 
 const ACCENT_TEXT: Record<LoopAccent, string> = {
   violet: 'text-brand-violet-strong',
-  blue: 'text-brand-blue-strong',
-  cyan: 'text-brand-cyan-strong',
-  emerald: 'text-brand-emerald-strong',
+  blue: 'text-copper',
+  cyan: 'text-copper',
+  emerald: 'text-brand-violet-strong',
 }
 const ACCENT_DOT: Record<LoopAccent, string> = {
-  violet: 'bg-brand-violet',
-  blue: 'bg-brand-blue',
-  cyan: 'bg-brand-cyan',
-  emerald: 'bg-brand-emerald',
+  violet: 'bg-[var(--visual-plum)]',
+  blue: 'bg-[var(--visual-rose)]',
+  cyan: 'bg-[var(--visual-gold)]',
+  emerald: 'bg-[var(--visual-ink)]',
 }
 
 /** Per-node dwell time. The full loop = nodes × this, and the orbiting dot is

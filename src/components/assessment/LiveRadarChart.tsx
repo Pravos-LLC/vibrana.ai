@@ -11,7 +11,7 @@ import {
 } from 'recharts';
 import { DimensionScore, Archetype } from '@/src/types/assessment';
 import { gsap, prefersReducedMotion } from '@/src/lib/gsap';
-import { DIMENSION_COLORS, PRISM_VIOLET } from '@/src/lib/assessment/dimension-colors';
+import { DIMENSION_COLORS, ARCHETYPE_COLORS } from '@/src/lib/assessment/dimension-colors';
 
 interface LiveRadarChartProps {
   dimensionScores: DimensionScore[];
@@ -65,11 +65,10 @@ export default function LiveRadarChart({
     fullName: d.dimension,
     score: d.score,
     fullMark: 100,
-    color: DIMENSION_COLORS[index] || PRISM_VIOLET,
+    color: DIMENSION_COLORS[index] || 'var(--visual-plum)',
   }));
 
-  // Get archetype color or default purple
-  const fillColor = predictedArchetype?.color || PRISM_VIOLET;
+  const fillColor = predictedArchetype ? ARCHETYPE_COLORS[predictedArchetype.name] : 'var(--visual-plum)';
 
   // Current dimension's full name for highlighting
   const currentDimensionTitle = currentDimensionId
@@ -111,7 +110,7 @@ export default function LiveRadarChart({
             <div className="text-center">
               <div className="w-8 h-8 mx-auto mb-2 relative">
                 <div className="absolute inset-0 rounded-full border-2 border-line-subtle" />
-                <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-violet-500 animate-spin" />
+                <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-copper animate-spin" />
               </div>
               <p className="text-xs text-ink-secondary">{L.analyzing}</p>
             </div>
@@ -122,25 +121,25 @@ export default function LiveRadarChart({
           <RadarChart cx="50%" cy="50%" outerRadius="75%" data={data}>
             <defs>
               <linearGradient id="liveRadarGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#7c3aed" stopOpacity={0.8} />
-                <stop offset="50%" stopColor="#2dd4bf" stopOpacity={0.7} />
-                <stop offset="100%" stopColor="#7c3aed" stopOpacity={0.8} />
+                <stop offset="0%" stopColor="var(--visual-plum)" />
+                <stop offset="50%" stopColor="var(--visual-rose)" />
+                <stop offset="100%" stopColor="var(--visual-gold)" />
               </linearGradient>
             </defs>
-            <PolarGrid stroke="#e4e4e7" strokeOpacity={0.8} />
+            <PolarGrid stroke="var(--border-strong)" strokeOpacity={0.8} />
             <PolarAngleAxis
               dataKey="subject"
               tick={({ payload, x, y, textAnchor }) => {
                 const isActive = currentDimensionTitle &&
                   DIMENSION_SHORT_NAMES[currentDimensionTitle] === payload.value;
                 const index = data.findIndex(d => d.subject === payload.value);
-                const dimColor = index >= 0 ? data[index].color : '#94a3b8';
+                const dimColor = index >= 0 ? data[index].color : 'var(--text-secondary)';
                 return (
                   <text
                     x={x}
                     y={y}
                     textAnchor={textAnchor}
-                    fill={isActive ? dimColor : '#94a3b8'}
+                    fill={isActive ? dimColor : 'var(--text-secondary)'}
                     fontSize={11}
                     fontWeight={isActive ? 600 : 400}
                     className="transition-all duration-300"
@@ -176,7 +175,7 @@ export default function LiveRadarChart({
         <div className="flex items-center gap-1.5">
           <div
             className="w-3 h-3 rounded-sm"
-            style={{ backgroundColor: `${fillColor}50` }}
+            style={{ backgroundColor: `color-mix(in srgb, ${fillColor} 40%, transparent)` }}
           />
           <span className="text-ink-secondary">{L.yourScore}</span>
         </div>

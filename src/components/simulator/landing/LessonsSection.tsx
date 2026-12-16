@@ -1,7 +1,8 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
+import { useHydratedReducedMotion } from '@/src/components/prism/motion/useHydratedReducedMotion'
 import { CountUp } from '@/src/components/prism/motion/CountUp'
 import { Button } from '@/src/components/prism/Button'
 import { Eyebrow } from '@/src/components/prism/Eyebrow'
@@ -28,7 +29,7 @@ function focusForm() {
 
 /** Small helpers so each illustration reads as drawing instructions, not motion boilerplate. */
 function useDraw() {
-  const reduce = useReducedMotion()
+  const reduce = useHydratedReducedMotion()
   const line = (delay: number, duration = 0.8) => ({
     initial: reduce ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 },
     whileInView: { pathLength: 1, opacity: 1 },
@@ -81,7 +82,7 @@ function PeopleArt() {
           {...line(0.2 + i * 0.15)}
         />
       ))}
-      <motion.path d={`M${pts[1][0]} ${pts[1][1]} L${pts[3][0]} ${pts[3][1]}`} strokeWidth="3" strokeLinecap="round" className="stroke-brand-violet" fill="none" {...line(1, 1)} />
+      <motion.path d={`M${pts[1][0]} ${pts[1][1]} L${pts[3][0]} ${pts[3][1]}`} strokeWidth="3" strokeLinecap="round" className="stroke-[var(--visual-rose)]" fill="none" {...line(1, 1)} />
       {pts.map(([x, y], i) => (
         <motion.g key={i} {...pop(i * 0.12)}>
           <circle cx={x} cy={y} r="17" className="fill-surface-base stroke-ink-tertiary" strokeWidth="2" />
@@ -104,9 +105,9 @@ function WorkflowArt() {
         <motion.rect key={x} x={x} y="30" width="34" height="24" rx="5" className="fill-surface-base stroke-ink-tertiary" strokeWidth="2" {...pop(0.1 + i * 0.1)} />
       ))}
       <motion.g {...pop(0.8)}>
-        <rect x="170" y="2" width="38" height="18" rx="9" className="fill-surface-overlay stroke-brand-violet" strokeWidth="2" strokeDasharray="3 3" />
+        <rect x="170" y="2" width="38" height="18" rx="9" className="fill-surface-overlay stroke-[var(--visual-plum)]" strokeWidth="2" strokeDasharray="3 3" />
       </motion.g>
-      <motion.path d="M189 20 V30" strokeWidth="2" strokeDasharray="2 3" className="stroke-brand-violet" fill="none" {...line(0.9, 0.4)} />
+      <motion.path d="M189 20 V30" strokeWidth="2" strokeDasharray="2 3" className="stroke-[var(--visual-plum)]" fill="none" {...line(0.9, 0.4)} />
       <motion.path d="M14 100 H226" strokeWidth="1.5" strokeDasharray="1 5" strokeLinecap="round" className="stroke-line-strong" fill="none" {...line(1.1, 0.5)} />
       <motion.path d="M24 130 H216" strokeWidth="2" className="stroke-line-strong" fill="none" {...line(1.3, 0.9)} />
       {[24, 100, 176].map((x, i) => (
@@ -117,7 +118,7 @@ function WorkflowArt() {
           width="40"
           height="28"
           rx="6"
-          className={i === 1 ? 'fill-brand-violet stroke-brand-violet' : 'fill-surface-base stroke-ink-tertiary'}
+          className={i === 1 ? 'fill-[var(--visual-plum)] stroke-[var(--visual-plum)]' : 'fill-surface-base stroke-ink-tertiary'}
           strokeWidth="2"
           {...pop(1.3 + i * 0.15)}
         />
@@ -138,10 +139,10 @@ function TrainingArt() {
     <svg {...SVG_PROPS}>
       <motion.path d="M14 140 H146" strokeWidth="2" className="stroke-line-strong" fill="none" {...line(0, 0.6)} />
       {bars.map((b, i) => (
-        <motion.rect key={b.x} x={b.x} y={140 - b.h} width="30" height={b.h} rx="5" className={i === 1 ? 'fill-brand-violet' : 'fill-ink-tertiary'} {...grow(0.2 + i * 0.2)} />
+        <motion.rect key={b.x} x={b.x} y={140 - b.h} width="30" height={b.h} rx="5" className={i === 1 ? 'fill-[var(--visual-gold)]' : 'fill-ink-tertiary'} {...grow(0.2 + i * 0.2)} />
       ))}
-      <motion.path d="M214 96 A30 30 0 1 1 184 66" strokeWidth="3" strokeLinecap="round" className="stroke-brand-violet" fill="none" {...line(0.9, 1.2)} />
-      <motion.path d="M176 58 L186 66 L176 74" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="stroke-brand-violet" fill="none" {...line(2, 0.4)} />
+      <motion.path d="M214 96 A30 30 0 1 1 184 66" strokeWidth="3" strokeLinecap="round" className="stroke-[var(--visual-gold)]" fill="none" {...line(0.9, 1.2)} />
+      <motion.path d="M176 58 L186 66 L176 74" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="stroke-[var(--visual-gold)]" fill="none" {...line(2, 0.4)} />
       <motion.circle cx="184" cy="96" r="5" className="fill-ink-secondary" {...pop(1.1)} />
     </svg>
   )
@@ -157,9 +158,9 @@ function GovernanceArt() {
       <motion.path d="M90 24 H130" strokeWidth="4" strokeLinecap="round" className="stroke-ink" fill="none" {...line(0.5, 0.4)} />
       <motion.path d="M14 80 H96" strokeWidth="3" strokeLinecap="round" className="stroke-ink-tertiary" fill="none" {...line(0.9, 0.6)} />
       {fan.map((y, i) => (
-        <motion.path key={y} d={`M124 80 C160 80 170 ${y} 222 ${y}`} strokeWidth="3" strokeLinecap="round" className="stroke-brand-violet" fill="none" {...line(1.4 + i * 0.12, 0.9)} />
+        <motion.path key={y} d={`M124 80 C160 80 170 ${y} 222 ${y}`} strokeWidth="3" strokeLinecap="round" className="stroke-[var(--visual-rose)]" fill="none" {...line(1.4 + i * 0.12, 0.9)} />
       ))}
-      <motion.circle cx="110" cy="80" r="6" className="fill-brand-violet" {...pop(1.2)} />
+      <motion.circle cx="110" cy="80" r="6" className="fill-[var(--visual-rose)]" {...pop(1.2)} />
     </svg>
   )
 }
@@ -172,10 +173,12 @@ const ART: Record<string, () => ReactNode> = {
 }
 
 function Lesson({ item, n }: { item: (typeof SIM_LESSONS.items)[number]; n: number }) {
-  const reduce = useReducedMotion()
+  const reduce = useHydratedReducedMotion()
   const Art = ART[item.id]
   return (
     <motion.li
+      // Mount the animated entrance after hydration only when motion is allowed.
+      key={reduce ? 'static' : 'animated'}
       className="grid gap-6 border-t border-line-subtle py-10 first:border-t-0 first:pt-0 sm:grid-cols-[13rem_1fr] sm:gap-8"
       initial={reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -202,7 +205,7 @@ function Lesson({ item, n }: { item: (typeof SIM_LESSONS.items)[number]; n: numb
 }
 
 function WhyBlock({ onRun }: { onRun: () => void }) {
-  const reduce = useReducedMotion()
+  const reduce = useHydratedReducedMotion()
   const W = SIM_WHY
   return (
     <motion.div

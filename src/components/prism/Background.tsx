@@ -51,9 +51,9 @@ import { useHydratedReducedMotion } from '@/src/components/prism/motion/useHydra
  *    pages from paying for the layers they can't see.
  */
 const PRISM = {
-  violet: '#7c3aed',
-  blue: '#3b82f6',
-  cyan: '#2dd4bf',
+  violet: 'var(--visual-plum)',
+  blue: 'var(--visual-rose)',
+  cyan: 'var(--visual-gold)',
 } as const;
 
 export type BackgroundVariant = 'plain' | 'quiet' | 'rich' | 'dense';
@@ -234,9 +234,9 @@ function pageBokeh(count: number, opacityMin: number, opacityRange: number) {
   if (count <= 0) return null;
   const r = prng(4211);
   const pairs: [string, string][] = [
-    ['124,58,237', '59,130,246'], // violet -> blue
-    ['59,130,246', '45,212,191'], // blue -> cyan
-    ['45,212,191', '124,58,237'], // cyan -> violet
+    ['139,99,180', '197,99,114'], // violet -> blue
+    ['197,99,114', '218,150,80'], // blue -> cyan
+    ['218,150,80', '139,99,180'], // cyan -> violet
   ];
   return Array.from({ length: count }, (_, i) => {
     const [c1, c2] = pairs[i % pairs.length];
@@ -387,7 +387,7 @@ export function Background({
               left: '11%',
               top: '16%',
               opacity: glow1,
-              background: `radial-gradient(circle, rgba(124, 58, 237, ${glowAlpha(preset.glowBase, preset.glowScrollBoost)}) 0%, transparent 68%)`,
+              background: `radial-gradient(circle, rgba(139, 99, 180, ${glowAlpha(preset.glowBase, preset.glowScrollBoost)}) 0%, transparent 68%)`,
             }}
           />
           <motion.div
@@ -398,7 +398,7 @@ export function Background({
               right: '17%',
               bottom: '18%',
               opacity: glow2,
-              background: `radial-gradient(circle, rgba(45, 212, 191, ${glowAlpha(preset.glowBase, preset.glowScrollBoost)}) 0%, transparent 68%)`,
+              background: `radial-gradient(circle, rgba(218, 150, 80, ${glowAlpha(preset.glowBase, preset.glowScrollBoost)}) 0%, transparent 68%)`,
             }}
           />
           <motion.div
@@ -409,7 +409,7 @@ export function Background({
               right: '10%',
               top: '11%',
               opacity: glow3,
-              background: `radial-gradient(circle, rgba(59, 130, 246, ${glowAlpha(preset.glowBase * 0.6, preset.glowScrollBoost * 0.6)}) 0%, transparent 68%)`,
+              background: `radial-gradient(circle, rgba(197, 99, 114, ${glowAlpha(preset.glowBase * 0.6, preset.glowScrollBoost * 0.6)}) 0%, transparent 68%)`,
             }}
           />
 

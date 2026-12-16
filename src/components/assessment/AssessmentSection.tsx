@@ -101,10 +101,10 @@ export function AssessmentSection({ headingAs: Heading = 'h2' }: AssessmentSecti
         {/* Assessment Tool Grid with Gradient Border */}
         <div className="assessment-reveal relative">
           {/* Gradient border effect */}
-          <div className="absolute -inset-px bg-linear-to-r/srgb from-violet-500/40 via-blue-500/40 to-cyan-500/40 rounded-2xl blur-xs opacity-60" />
+          <div className="absolute -inset-px bg-linear-to-r/srgb from-brand-violet/20 via-copper/20 to-copper/5 rounded-2xl blur-xs opacity-60" />
 
           {/* Main content container */}
-          <div className="relative bg-surface-card backdrop-blur-xs rounded-2xl p-8 md:p-12 overflow-hidden">
+          <div className="relative bg-surface-raised rounded-2xl p-8 md:p-12 overflow-hidden">
             <div className="flex flex-col lg:flex-row gap-12 items-start">
               {/* Left side - What You'll Learn (fades out when started) */}
               <div
@@ -123,7 +123,7 @@ export function AssessmentSection({ headingAs: Heading = 'h2' }: AssessmentSecti
                 <ul className="space-y-3 mb-8">
                   {c.org.learnItems.map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <span className="shrink-0 w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center mt-0.5">
+                      <span className="shrink-0 w-5 h-5 rounded-full bg-copper/10 flex items-center justify-center mt-0.5">
                         <svg className="w-3 h-3 text-brand-violet-strong" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                         </svg>

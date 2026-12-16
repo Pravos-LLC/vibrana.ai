@@ -23,131 +23,24 @@ export const ABOUT_HERO = {
   ctaSecondary: { label: 'See our approach', href: '#approach' },
 }
 
-export interface AboutHeroImage {
-  /** Path under /public. */
-  src: string
-  alt: string
-  /** Drives which tile component renders it — RoleImage (illustration) vs AboutHeroPhotoTile (photo). */
-  kind: 'illustration' | 'photo'
-  theme: 'machine' | 'crisis'
-  provenance: 'placeholder-role-art' | 'ai-generated' | 'unsplash-sourced' | 'nasa-public-domain' | 'wikimedia-public-domain'
-  /** [c1, c2] rgb triples — only meaningful for kind: 'illustration' (RoleImage). */
-  accents?: [string, string]
-  /** Only meaningful for kind: 'illustration' (RoleImage's bokeh seed). */
-  seed?: number
+// These plates illustrate the two sides of the existing About proposition.
+function plate(name: string, alt: string) {
+  return { src: `/assets/imagery/engraving/${name}.webp`, alt, kind: 'photo' as const }
 }
 
-const HERO_MACHINE_ACCENTS: [string, string] = ['59,130,246', '45,212,191'] // blue / cyan
-const HERO_CRISIS_ACCENTS: [string, string] = ['245,158,11', '239,68,68'] // amber / red
-
-// The hero's image pool — machine/AI imagery vs planetary-crisis imagery.
-// Real photography (AI-generated + Unsplash-sourced + one NASA public-domain
-// Earth photo) first; abstract role-art illustrations stay at the end as a
-// fallback so the pool is never empty even if a real asset goes missing.
-export const ABOUT_HERO_IMAGES: { machine: AboutHeroImage[]; crisis: AboutHeroImage[] } = {
+export const ABOUT_HERO_IMAGES = {
   machine: [
-    {
-      src: '/assets/imagery/about/machine-datacenter-01.webp',
-      alt: 'Dim data-center hall, long rows of server racks, glowing blue/cyan cable runs down a receding aisle',
-      kind: 'photo', theme: 'machine', provenance: 'ai-generated', accents: HERO_MACHINE_ACCENTS,
-    },
-    {
-      src: '/assets/imagery/about/machine-bci-01.webp',
-      alt: 'Macro photo of a chronic multi-wire neural electrode array, fine gold-wire threads fanning out from a green PCB connector, evoking a brain-computer interface implant',
-      kind: 'photo', theme: 'machine', provenance: 'wikimedia-public-domain', accents: HERO_MACHINE_ACCENTS,
-    },
-    {
-      src: '/assets/imagery/about/machine-robot-02.webp',
-      alt: 'Unbranded silver industrial robotic arm in a dim factory bay under a single spotlight',
-      kind: 'photo', theme: 'machine', provenance: 'ai-generated', accents: HERO_MACHINE_ACCENTS,
-    },
-    {
-      src: '/assets/imagery/about/machine-processor-chip-01.webp',
-      alt: 'Macro close-up of a processor die and PCB, orange circuit traces on a dark background',
-      kind: 'photo', theme: 'machine', provenance: 'unsplash-sourced', accents: HERO_MACHINE_ACCENTS,
-    },
-    {
-      src: '/assets/imagery/about/machine-chips-01.webp',
-      alt: 'Macro close-up of a semiconductor wafer and chip array, gold circuitry catching light',
-      kind: 'photo', theme: 'machine', provenance: 'ai-generated', accents: HERO_MACHINE_ACCENTS,
-    },
-    {
-      src: '/assets/imagery/about/machine-circuit-board-01.webp',
-      alt: 'Macro black circuit board with visible chips and traces',
-      kind: 'photo', theme: 'machine', provenance: 'unsplash-sourced', accents: HERO_MACHINE_ACCENTS,
-    },
-    {
-      src: '/assets/imagery/about/machine-dataviz-01.webp',
-      alt: 'Dark control room with a wall of screens showing data-visualization and network graphs',
-      kind: 'photo', theme: 'machine', provenance: 'ai-generated', accents: HERO_MACHINE_ACCENTS,
-    },
-    {
-      src: '/assets/imagery/about/machine-humanoid-01.webp',
-      alt: 'Sleek modern humanoid robot, white/grey full-body figure standing against a plain backdrop, portrait orientation',
-      kind: 'photo', theme: 'machine', provenance: 'wikimedia-public-domain', accents: HERO_MACHINE_ACCENTS,
-    },
-    {
-      src: '/assets/roles/machine_learning.webp',
-      alt: 'Abstract illustration standing in for AI/machine-learning systems',
-      kind: 'illustration', theme: 'machine', provenance: 'placeholder-role-art',
-      accents: HERO_MACHINE_ACCENTS, seed: 11,
-    },
+    plate('servers', 'An aisle of data center racks'),
+    plate('robot', 'A humanoid robot in profile'),
+    plate('processor', 'Gold filaments rising from a processor'),
+    plate('wafer', 'An array of chips on a silicon wafer'),
   ],
   crisis: [
-    {
-      src: '/assets/imagery/about/crisis-wildfire-01.webp',
-      alt: 'Forest wildfire at dusk, orange flames and thick smoke over a dark treeline silhouette',
-      kind: 'photo', theme: 'crisis', provenance: 'ai-generated', accents: HERO_CRISIS_ACCENTS,
-    },
-    {
-      src: '/assets/imagery/about/crisis-mining-pit-aerial-01.webp',
-      alt: 'Aerial view of a large open rock quarry/mining pit with roads carved into terraces',
-      kind: 'photo', theme: 'crisis', provenance: 'unsplash-sourced', accents: HERO_CRISIS_ACCENTS,
-    },
-    {
-      src: '/assets/imagery/about/crisis-drought-01.webp',
-      alt: 'Aerial shot of a dried, cracked lakebed with deep drought fissures and a thin remaining water trickle',
-      kind: 'photo', theme: 'crisis', provenance: 'ai-generated', accents: HERO_CRISIS_ACCENTS,
-    },
-    {
-      src: '/assets/imagery/about/crisis-wildfire-smoke-01.webp',
-      alt: 'Massive wildfire at night, orange blaze and dense smoke plume behind transmission towers',
-      kind: 'photo', theme: 'crisis', provenance: 'unsplash-sourced', accents: HERO_CRISIS_ACCENTS,
-    },
-    {
-      src: '/assets/imagery/about/crisis-mining-pit-01.webp',
-      alt: 'Aerial view of a vast open-pit rare-earth mineral mine, terraced ochre earth, haze in the distance',
-      kind: 'photo', theme: 'crisis', provenance: 'ai-generated', accents: HERO_CRISIS_ACCENTS,
-    },
-    {
-      src: '/assets/imagery/about/crisis-drought-cracked-earth-01.webp',
-      alt: 'Cracked, dry drought-stricken earth with sparse green grass and a rock',
-      kind: 'photo', theme: 'crisis', provenance: 'unsplash-sourced', accents: HERO_CRISIS_ACCENTS,
-    },
-    {
-      src: '/assets/imagery/about/crisis-fab-plant-01.webp',
-      alt: 'Exterior of a large silicon chip fabrication plant at dusk, steam rising from vents',
-      kind: 'photo', theme: 'crisis', provenance: 'ai-generated', accents: HERO_CRISIS_ACCENTS,
-    },
-    {
-      src: '/assets/imagery/about/crisis-chip-fab-cleanroom-01.webp',
-      alt: 'Workers in protective gear inside an industrial cleanroom manufacturing facility',
-      kind: 'photo', theme: 'crisis', provenance: 'unsplash-sourced', accents: HERO_CRISIS_ACCENTS,
-    },
-    // NASA "Blue Marble 2012" — real, public-domain full-disc Earth photo
-    // (images.nasa.gov, nasa_id GSFC_20171208_Archive_e001386). NASA imagery
-    // is not copyrighted.
-    {
-      src: '/assets/imagery/about/crisis-earth-nasa-01.webp',
-      alt: 'NASA Blue Marble photograph of Earth’s full disc from space, North and Central America visible',
-      kind: 'photo', theme: 'crisis', provenance: 'nasa-public-domain', accents: HERO_CRISIS_ACCENTS,
-    },
-    {
-      src: '/assets/roles/operations.webp',
-      alt: 'Abstract illustration standing in for planetary/environmental crisis',
-      kind: 'illustration', theme: 'crisis', provenance: 'placeholder-role-art',
-      accents: HERO_CRISIS_ACCENTS, seed: 23,
-    },
+    plate('wildfire', 'Wildfire spreading through a mountain forest'),
+    plate('foundry', 'Steam above a chip factory'),
+    plate('quarry', 'Terraces of an open pit mine'),
+    plate('sapling', 'A sapling in cracked earth'),
+    plate('planet', 'Earth surrounded by a fine thread'),
   ],
 }
 
@@ -220,12 +113,22 @@ export const ABOUT_TEAM: { eyebrow: string; title: string; members: TeamMember[]
   title: 'The people who do the work.',
   members: [
     {
+      name: 'Fatma Ghedira',
+      role: 'Co-founder · People & Change',
+      credentials: ['Org psychology', 'Google · Snapchat · WEF'],
+      bio: "Leads the human side of transformation: the habits, hand-offs, and org design work that decide whether AI actually sticks. An organizational psychologist (master's degrees in social & organizational and forensic psychology), she has worked with Google, Snapchat, and the World Economic Forum.",
+      photo: '/assets/team/portraits/fatma-ghedira.webp',
+      polaroidPhoto: '/assets/team/polaroid/fatma-ghedira.webp',
+      polaroidAngle: 3.5,
+      links: [{ label: 'Website', href: 'https://cooncircles.com' }],
+    },
+    {
       name: 'John Ellison',
       role: 'Founder',
       credentials: ['16 years building', 'BJ Fogg certified teacher'],
       bio: "16 years turning vision into working software, including two exits (Peak Democracy to OpenGov; Goodery) and co-founding ReFi DAO. Trained directly under Dr. BJ Fogg through his Behavior Design Teacher Team Training Program and is on his official certified teaching team. Now helps companies put AI to work in how they actually operate.",
-      photo: '/assets/team/john-ellison.webp',
-      polaroidPhoto: '/assets/team/polaroid/john-ellison.webp',
+      photo: '/assets/team/portraits/john-ellison.webp',
+      polaroidPhoto: '/assets/team/portraits/john-ellison.webp',
       polaroidAngle: -4.5,
       links: [
         { label: 'LinkedIn', href: 'https://www.linkedin.com/in/johnellison/' },
@@ -233,31 +136,11 @@ export const ABOUT_TEAM: { eyebrow: string; title: string; members: TeamMember[]
       ],
     },
     {
-      name: 'Fatma Ghedira',
-      role: 'Co-founder · People & Change',
-      credentials: ['Org psychology', 'Google · Snapchat · WEF'],
-      bio: "Leads the human side of transformation: the habits, hand-offs, and org design work that decide whether AI actually sticks. An organizational psychologist (master's degrees in social & organizational and forensic psychology), she has worked with Google, Snapchat, and the World Economic Forum.",
-      photo: '/assets/team/fatma-ghedira.webp',
-      polaroidPhoto: '/assets/team/polaroid/fatma-ghedira.webp',
-      polaroidAngle: 3.5,
-      links: [{ label: 'Website', href: 'https://cooncircles.com' }],
-    },
-    {
-      name: 'Chetan Nandakumar',
-      role: 'Principal · AI & Machine Learning',
-      credentials: ['AI PhD, UC Berkeley', 'Founder & CEO, Rio'],
-      bio: "An AI PhD (UC Berkeley) with 10+ years launching AI products, now founder and CEO of Rio. Builds the machine-learning core of our work, including the Insights Engine behind AIOS.",
-      photo: '/assets/team/chetan-nandakumar.webp',
-      polaroidPhoto: '/assets/team/polaroid/chetan-nandakumar.webp',
-      polaroidAngle: -1.5,
-      links: [{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/cnandakumar' }],
-    },
-    {
       name: 'Abe Isleem',
       role: 'Principal · AI Engineering',
       credentials: ['8+ years AI eng', 'Formerly Microsoft'],
       bio: "A senior AI engineer with 8+ years in the field, formerly at Microsoft. An end-to-end builder across LLMs, RAG, and agent systems, and the lead technical hand who ships production systems on our engagements.",
-      photo: '/assets/team/abe-isleem.webp',
+      photo: '/assets/team/portraits/abe-isleem.webp',
       // Provisional, John expects a new source photo from Abe directly.
       polaroidPhoto: '/assets/team/polaroid/abe-isleem.webp',
       polaroidAngle: 2,
@@ -265,16 +148,26 @@ export const ABOUT_TEAM: { eyebrow: string; title: string; members: TeamMember[]
     },
     {
       name: 'Stephan Ledain',
-      role: 'Principal · AI Adoption',
+      role: 'Principal · Governance & Adoption',
       credentials: ['EU AI Act specialist', 'Founder, AdaptAI'],
       bio: "An executive coach and organizational psychologist, founder of AdaptAI. Leads our governance and compliance work, including the EU AI Act, and paces adoption so your people's questions are heard and answered before anything changes.",
-      photo: '/assets/team/stephan-ledain.webp',
+      photo: '/assets/team/portraits/stephan-ledain.webp',
       polaroidPhoto: '/assets/team/polaroid/stephan-ledain.webp',
       polaroidAngle: 4.5,
       links: [
         { label: 'LinkedIn', href: 'https://www.linkedin.com/in/stephanledain' },
         { label: 'Website', href: 'https://www.stephanledain.com' },
       ],
+    },
+    {
+      name: 'Chetan Nandakumar',
+      role: 'Principal · AI & Machine Learning',
+      credentials: ['AI PhD, UC Berkeley', 'Founder & CEO, Rio'],
+      bio: "An AI PhD (UC Berkeley) with 10+ years launching AI products, now founder and CEO of Rio. Builds the machine-learning core of our work, including the Insights Engine behind AIOS.",
+      photo: '/assets/team/portraits/chetan-nandakumar.webp',
+      polaroidPhoto: '/assets/team/polaroid/chetan-nandakumar.webp',
+      polaroidAngle: -1.5,
+      links: [{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/cnandakumar' }],
     },
   ],
 }
@@ -298,11 +191,11 @@ export const ABOUT_JOIN_US = {
 // research/homepage-visual-exploration/13-life-on-film-language.md.
 export const ABOUT_FILM_ROLL = {
   frames: [
-    { src: '/assets/team/polaroid/john-ellison.webp', alt: 'John Ellison, founder' },
     { src: '/assets/team/polaroid/fatma-ghedira.webp', alt: 'Fatma Ghedira, co-founder' },
-    { src: '/assets/team/polaroid/chetan-nandakumar.webp', alt: 'Chetan Nandakumar, principal' },
+    { src: '/assets/team/portraits/john-ellison.webp', alt: 'John Ellison, founder' },
     { src: '/assets/team/polaroid/abe-isleem.webp', alt: 'Abe Isleem, principal' },
     { src: '/assets/team/polaroid/stephan-ledain.webp', alt: 'Stephan Ledain, principal' },
+    { src: '/assets/team/polaroid/chetan-nandakumar.webp', alt: 'Chetan Nandakumar, principal' },
   ],
 }
 

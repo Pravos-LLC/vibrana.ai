@@ -90,10 +90,10 @@ export function SprintTimeline({ after }: { after?: React.ReactNode }) {
                   onClick={() => pick(i)}
                   className={cn(
                     'label-mono tabular relative rounded-md border py-2 text-center transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.96]',
-                    on ? 'border-transparent text-white' : inPhase ? 'border-line-strong bg-surface-raised text-ink' : 'border-line-subtle text-ink-tertiary hover:border-line hover:text-ink',
+                    on ? 'border-transparent text-surface-base' : inPhase ? 'border-line-strong bg-surface-raised text-ink' : 'border-line-subtle text-ink-tertiary hover:border-line hover:text-ink',
                   )}
                 >
-                  {on ? <motion.span layoutId="sprint-day-pill" className="absolute inset-0 -z-0 rounded-md" style={{ background: PRISM_STROKE }} transition={{ type: 'spring', stiffness: 380, damping: 34 }} /> : null}
+                  {on ? <motion.span layoutId="sprint-day-pill" className="absolute inset-0 -z-0 rounded-md bg-copper" transition={{ type: 'spring', stiffness: 380, damping: 34 }} /> : null}
                   <span className="relative z-10">{railLabel(i + 1)}</span>
                 </button>
               )
@@ -113,7 +113,7 @@ export function SprintTimeline({ after }: { after?: React.ReactNode }) {
                     onClick={() => pick(FIRST_DAY[i])}
                     className={cn(
                       'group relative w-full overflow-hidden rounded-2xl border p-5 text-left transition-[border-color,background-color,box-shadow] duration-300',
-                      on ? 'border-line-strong bg-surface-base shadow-[0_18px_44px_-28px_rgba(91,60,210,0.45)]' : 'border-line-subtle hover:border-line hover:bg-surface-base/60',
+                      on ? 'border-line-strong bg-surface-base shadow-[0_18px_44px_-28px_rgba(25,17,39,0.24)]' : 'border-line-subtle hover:border-line hover:bg-surface-base/60',
                     )}
                   >
                     <span aria-hidden className="absolute inset-y-0 left-0 w-[3px] origin-top transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]" style={{ background: PRISM_STROKE, transform: `scaleY(${on ? 1 : 0})` }} />
@@ -132,7 +132,7 @@ export function SprintTimeline({ after }: { after?: React.ReactNode }) {
           </RevealStack>
 
           <Reveal delay={0.15} variant="block" className="lg:sticky lg:top-28">
-            <div className="relative overflow-hidden rounded-2xl border border-line bg-surface-overlay shadow-[0_30px_70px_-40px_rgba(30,20,90,0.55)]">
+            <div className="relative overflow-hidden rounded-2xl border border-line bg-surface-overlay shadow-[0_30px_70px_-40px_rgba(25,17,39,0.24)]">
               <div className="relative aspect-[16/10]">
                 <AnimatePresence initial={false}>
                   <motion.div

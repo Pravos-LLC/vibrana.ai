@@ -104,8 +104,8 @@
 
 /* The travelling "signal" that orbits the loop along the ring path. */
 .signal {
-  fill: var(--n, var(--violet));
-  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--violet) 70%, transparent));
+  fill: var(--n, var(--visual-plum));
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--visual-plum) 70%, transparent));
   offset-rotate: 0deg;
   animation: fw-orbit 14s linear infinite;
 }

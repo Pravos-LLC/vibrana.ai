@@ -12,7 +12,7 @@ import {
   Section,
   SectionHeader,
 } from '@/src/components/prism'
-import { roleAccents, roleImageSrc } from '@/src/role-visuals'
+import { roleImageSrc } from '@/src/role-visuals'
 import {
   LEARN_ROLE_PAGE as COPY,
   learnRoleHref,
@@ -42,7 +42,7 @@ export default function LearnRolePage({ role }: { role: LearnRole }) {
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <RevealGroup>
             <RevealItem>
-              <Eyebrow gradient="prism">{COPY.eyebrow(role)}</Eyebrow>
+              <Eyebrow>{COPY.eyebrow(role)}</Eyebrow>
             </RevealItem>
             <RevealItem>
               <h1 className="mt-6 max-w-2xl type-2xl font-display font-semibold leading-tight tracking-tight text-ink">
@@ -68,9 +68,7 @@ export default function LearnRolePage({ role }: { role: LearnRole }) {
           <div className="overflow-hidden rounded-2xl border border-line-subtle bg-surface-frost">
             <RoleImage
               src={roleImageSrc(role.name)}
-              alt={`${role.name} curriculum, abstract illustration`}
-              accents={roleAccents(role.name)}
-              seed={role.slug.length + 3}
+              alt=""
             />
           </div>
         </div>
@@ -127,7 +125,7 @@ export default function LearnRolePage({ role }: { role: LearnRole }) {
             <RevealItem key={r.slug}>
               <Link
                 href={learnRoleHref(r.name)}
-                className="card card-glow-hover group flex h-full items-center justify-between gap-3 p-5 outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-violet-strong,#7c3aed)]"
+                className="card card-glow-hover group flex h-full items-center justify-between gap-3 p-5 outline-none focus-visible:ring-2 focus-visible:ring-brand-violet-strong"
               >
                 <span className="text-[15px] font-medium text-ink">{r.name}</span>
                 <ArrowRight className="h-4 w-4 shrink-0 text-ink-tertiary transition-transform group-hover:translate-x-0.5" aria-hidden />
@@ -139,7 +137,7 @@ export default function LearnRolePage({ role }: { role: LearnRole }) {
 
       {/* CTA */}
       <Section rhythm="large">
-        <Card variant="feature" tint="prism" className="p-8 text-center md:p-14">
+        <Card variant="feature" className="p-8 text-center md:p-14">
           <Eyebrow>{COPY.cta.eyebrow}</Eyebrow>
           <Heading level={2} className="mx-auto mt-4 max-w-2xl">
             {COPY.cta.title(role)}

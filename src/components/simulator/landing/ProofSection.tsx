@@ -3,7 +3,8 @@ import { PublicDemoImg } from '@/src/components/PublicDemoImage'
 
 /* eslint-disable @next/next/no-img-element -- small static brand marks at fixed heights */
 import { useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
+import { useHydratedReducedMotion } from '@/src/components/prism/motion/useHydratedReducedMotion'
 import { ExternalLink } from 'lucide-react'
 import { Eyebrow, Section, SectionHeader } from '@/src/components/prism'
 import { RedactedLogo } from '@/src/components/proof/AnonymizedMark'
@@ -59,7 +60,7 @@ function DeliveredRow() {
  * The "delivered at" rows are a separate claim and keep their own label underneath.
  */
 export function ProofSection() {
-  const reduce = useReducedMotion()
+  const reduce = useHydratedReducedMotion()
   const [active, setActive] = useState(0)
   const current = ENTRIES[active]
 
@@ -101,7 +102,7 @@ export function ProofSection() {
               <span
                 aria-hidden
                 className={cn(
-                  'absolute inset-x-6 bottom-0 h-0.5 origin-left rounded-full bg-brand-violet transition-transform duration-500',
+                  'absolute inset-x-6 bottom-0 h-0.5 origin-left rounded-full bg-brand-violet-strong transition-transform duration-500',
                   on ? 'scale-x-100' : 'scale-x-0',
                 )}
                 style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { DIMENSION_COLOR_OBJECTS } from '@/src/lib/assessment/dimension-colors';
+import { DIMENSION_COLORS } from '@/src/lib/assessment/dimension-colors';
 import { ASSESSMENT_COPY as c } from './assessment-copy';
 
 interface Question {
@@ -30,8 +30,6 @@ interface FlowAssessmentProps {
   startAtEnd?: boolean;
 }
 
-// Prism spectrum across 6 dimensions — single source in dimension-colors.ts
-const DIMENSION_COLORS = DIMENSION_COLOR_OBJECTS;
 
 
 
@@ -255,7 +253,7 @@ export default function FlowAssessment({
         <div className="text-center">
           <div className="w-16 h-16 mx-auto mb-6 relative">
             <div className="absolute inset-0 rounded-full border-4 border-line-subtle" />
-            <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-purple-500 animate-spin" />
+            <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-copper animate-spin" />
           </div>
           <h2 className="text-xl font-semibold text-ink mb-2">{c.shared.analyzingResponses}</h2>
           <p className="type-sm text-ink-secondary max-w-sm mx-auto">
@@ -273,7 +271,7 @@ export default function FlowAssessment({
         <div className="flex justify-between items-center mb-2">
           <span
             className="type-xs font-medium uppercase tracking-wider transition-colors duration-300"
-            style={{ color: currentColor.color }}
+            style={{ color: currentColor }}
           >
             {currentInfo ? currentInfo.dimension.title : c.shared.assessmentComplete}
           </span>
@@ -297,15 +295,15 @@ export default function FlowAssessment({
                   isActive ? 'ring-1 ring-offset-1 ring-offset-transparent' : ''
                 }`}
                 style={{
-                  backgroundColor: 'rgba(255,255,255,0.1)',
-                  ['--tw-ring-color' as string]: isActive ? color.color : 'transparent'
+                  backgroundColor: 'var(--border-subtle)',
+                  ['--tw-ring-color' as string]: isActive ? color : 'transparent'
                 }}
               >
                 <div
                   className="h-full transition-all duration-500 ease-out"
                   style={{
                     width: `${dimProgress}%`,
-                    backgroundColor: color.color
+                    backgroundColor: color
                   }}
                 />
               </div>
@@ -346,13 +344,13 @@ export default function FlowAssessment({
                         flex items-center gap-3 group min-h-[56px]
                         ${isSelected
                           ? 'ring-1'
-                          : 'bg-white/2 border-line-subtle hover:bg-white/4 hover:border-line'
+                          : 'bg-surface-raised border-line-subtle hover:bg-surface-overlay hover:border-line'
                         }
                       `}
                       style={isSelected ? {
-                        backgroundColor: `${currentColor.color}20`,
-                        borderColor: `${currentColor.color}80`,
-                        boxShadow: `0 0 0 1px ${currentColor.color}30`
+                        backgroundColor: `color-mix(in srgb, ${currentColor} 10%, transparent)`,
+                        borderColor: `color-mix(in srgb, ${currentColor} 80%, transparent)`,
+                        boxShadow: `0 0 0 1px color-mix(in srgb, ${currentColor} 20%, transparent)`
                       } : {}}
                     >
                       <span
@@ -361,11 +359,11 @@ export default function FlowAssessment({
                           transition-colors shrink-0
                         `}
                         style={isSelected ? {
-                          backgroundColor: currentColor.color,
-                          color: 'white'
+                          backgroundColor: currentColor,
+                          color: 'var(--surface-base)'
                         } : {
-                          backgroundColor: 'rgba(124,58,237,0.10)',
-                          color: 'var(--text-tertiary)'
+                          backgroundColor: 'var(--surface-card-hover)',
+                          color: 'var(--text-secondary)'
                         }}
                       >
                         {idx + 1}
@@ -376,7 +374,7 @@ export default function FlowAssessment({
                       {isSelected && (
                         <svg
                           className="w-5 h-5 shrink-0"
-                          style={{ color: currentColor.color }}
+                          style={{ color: currentColor }}
                           fill="none"
                           viewBox="0 0 24 24"
                           stroke="currentColor"
@@ -420,7 +418,7 @@ export default function FlowAssessment({
             <button
               onClick={advance}
               className="type-sm hover:opacity-80 active:opacity-70 transition-colors flex items-center gap-2 py-2 px-3 -mr-3 rounded-lg"
-              style={{ color: currentColor.color }}
+              style={{ color: currentColor }}
             >
               {c.shared.next}
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

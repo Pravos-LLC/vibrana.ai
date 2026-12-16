@@ -79,11 +79,11 @@ const PAGES: { route: string; load: () => Promise<{ default: () => React.ReactEl
   {
     route: '/',
     load: () => import('@/app/page'),
-    // Repeated phase images remain allowlisted when the same story renders in multiple sections.
+    // These three illustrations appear once in each of the mobile and desktop phase layouts.
     known: [
-      'duplicate /assets/imagery/homepage/phase-embed.webp x2',
-      'duplicate /assets/imagery/sprint/sprint-track-people.webp x2',
-      'duplicate /assets/imagery/sprint/sprint-track-workflow.webp x2',
+      'duplicate /assets/imagery/engraving/handover.webp x2',
+      'duplicate /assets/imagery/engraving/review.webp x2',
+      'duplicate /assets/imagery/engraving/keyboard.webp x2',
       ...LOGO_MARQUEE,
     ],
   },
@@ -104,4 +104,24 @@ describe('offer pages: one asset per slot, no placeholders', () => {
       // The first import of a page compiles its whole module graph; the home page is the largest.
     }, 60_000)
   }
+})
+
+describe('Vibrana website identity', () => {
+  it('keeps the enterprise offer, proof, contributors and real AIOS media together', async () => {
+    const Page = (await import('@/app/page')).default
+    const html = renderPage(<Page />)
+    const text = html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
+    expect(text).toContain('We help enterprises become AI-native organizations.')
+    expect(html).toContain('/case-studies/european-proptech-rag')
+    expect(html).toContain('/brand/aios/workspace-brain-loop.svg')
+    expect(html).toContain('/brand/aios-mark.svg')
+    expect(html).toContain('aios-workspace')
+    expect(html).toContain('aios-team-brain')
+    const names = ['Fatma Ghedira', 'John Ellison', 'Abe Isleem', 'Stephan Ledain', 'Chetan Nandakumar']
+    const team = html.split('class="identity-team"')[1].split('</a>')[0]
+    const offsets = names.map(name => team.indexOf(name))
+    expect(offsets[0]).toBeGreaterThan(-1)
+    expect(offsets).toEqual([...offsets].sort((a, b) => a - b))
+    expect(text).toContain('Governance &amp; Adoption')
+  }, 60_000)
 })

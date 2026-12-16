@@ -46,7 +46,7 @@ export function DepartmentBreakdown({ result, currency }: { result: SimulatorRes
               </span>
               <span className="order-last col-span-2 md:order-none md:col-span-1">
                 <span className="relative block h-5">
-                  <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-[rgba(15,15,17,0.08)]" />
+                  <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-line-subtle" />
                   <motion.span
                     className="absolute top-1/2 h-2 -translate-y-1/2 rounded-full"
                     style={{ left: `${lo}%`, background: tint(color, 0.28), transformOrigin: 'left center' }}

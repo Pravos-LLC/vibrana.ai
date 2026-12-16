@@ -8,6 +8,7 @@
  * mark. Every team (and the AI Ops team) has a line to it, and knowledge flows
  * both ways along those lines. Optional agent nodes sit on the lines.
  */
+import { visualColors } from '@/src/components/prism/tokens';
 import { hoursSavedShare } from '@/src/lib/simulator/engine';
 import { FUNCTIONS, type FunctionId, type SimulatorResult } from '@/src/lib/simulator/types';
 import { CAPACITY_GREEN, NODE_COLOR, tint, type NodeId } from './dept';
@@ -17,8 +18,8 @@ const RING = { cx: 380, cy: 300, rx: 290, ry: 196 } as const;
 export const BRAIN = { x: RING.cx, y: RING.cy, r: 46 } as const;
 export const GROWTH = { x: 922, y: 300 } as const;
 
-export const DOT_IDLE = 'rgba(15,15,17,0.14)';
-export const HALO = { fill: tint(CAPACITY_GREEN, 0.08), stroke: tint(CAPACITY_GREEN, 0.5), text: '#15803d' };
+export const DOT_IDLE = 'rgba(25,21,41,0.18)';
+export const HALO = { fill: tint(CAPACITY_GREEN, 0.08), stroke: tint(CAPACITY_GREEN, 0.5), text: 'var(--text-secondary)' };
 
 /** The brain goes live through months 6 to 12 (the roadmap's third phase). */
 export const BRAIN_START = 6;
@@ -287,10 +288,10 @@ export function sceneSvg(result: SimulatorResult, monthIn: number, opts: { dark?
   const layout = buildLayout(result);
   const s = frameState(result, layout, monthIn);
   const idle = opts.dark ? 'rgba(255,255,255,0.22)' : DOT_IDLE;
-  const line = opts.dark ? '#c4b5fd' : '#6d28d9';
+  const line = opts.dark ? '#cbb0f7' : visualColors.plum;
   const parts: string[] = [];
   parts.push(
-    `<defs><radialGradient id="b" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7c3aed" stop-opacity="${round2(0.25 + 0.2 * s.brain)}"/><stop offset="60%" stop-color="#3b82f6" stop-opacity="${round2(0.1 + 0.08 * s.brain)}"/><stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient></defs>`,
+    `<defs><radialGradient id="b" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="${line}" stop-opacity="${round2(0.25 + 0.2 * s.brain)}"/><stop offset="60%" stop-color="${opts.dark ? '#ffa99e' : visualColors.rose}" stop-opacity="${round2(0.1 + 0.08 * s.brain)}"/><stop offset="100%" stop-color="${opts.dark ? '#ffd295' : visualColors.gold}" stop-opacity="0"/></radialGradient></defs>`,
   );
   layout.clusters.forEach((c, k) => {
     const st = s.spokes[k];
@@ -304,7 +305,7 @@ export function sceneSvg(result: SimulatorResult, monthIn: number, opts: { dark?
     }
   }
   parts.push(`<circle cx="${BRAIN.x}" cy="${BRAIN.y}" r="${BRAIN.r + 52}" fill="url(#b)"/>`);
-  parts.push(`<circle cx="${BRAIN.x}" cy="${BRAIN.y}" r="${BRAIN.r}" fill="${opts.dark ? '#14141c' : '#ffffff'}" stroke="#7c3aed" stroke-opacity="0.55" stroke-width="1.6"/>`);
+  parts.push(`<circle cx="${BRAIN.x}" cy="${BRAIN.y}" r="${BRAIN.r}" fill="${opts.dark ? '#1b1729' : '#fffdf9'}" stroke="${line}" stroke-opacity="0.55" stroke-width="1.6"/>`);
   if (opts.mark) parts.push(`<image href="${opts.mark}" x="${BRAIN.x - 27}" y="${BRAIN.y - 27}" width="54" height="54"/>`);
   if (opts.agents) {
     layout.agentSlots.forEach((slots, k) => {

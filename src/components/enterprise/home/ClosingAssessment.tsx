@@ -58,7 +58,7 @@ export function ClosingAssessment({ eyebrow, title, body, primaryCta, secondaryC
         className="pointer-events-none absolute inset-y-0 left-0 w-[160%] will-change-transform"
         style={{
           x: gradX,
-          backgroundImage: 'linear-gradient(120deg, rgba(124,58,237,0.13) 0%, rgba(59,130,246,0.10) 45%, rgba(45,212,191,0.14) 100%)',
+          backgroundImage: 'linear-gradient(120deg, rgba(139,99,180,0.13) 0%, rgba(197,99,114,0.10) 45%, rgba(218,150,80,0.14) 100%)',
         }}
       />
       {/* film grain so the gradient reads as light, not a flat fill */}

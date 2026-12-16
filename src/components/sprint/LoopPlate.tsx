@@ -11,7 +11,7 @@ import { landingVideo } from '@/src/landing-media'
  * under reduced motion or Save-Data. Supporting motion, never a hero.
  */
 /** `aspect` sets an inline ratio; omit it to size the plate with classes. */
-export function LoopPlate({ stem, className, aspect }: { stem: string; className?: string; aspect?: string }) {
+export function LoopPlate({ stem, className, aspect, grade }: { stem: string; className?: string; aspect?: string; grade?: string }) {
   const media = landingVideo(stem)
   const ref = useRef<HTMLVideoElement>(null)
   const [inView, setInView] = useState(false)
@@ -48,6 +48,7 @@ export function LoopPlate({ stem, className, aspect }: { stem: string; className
       <video
         ref={ref}
         className="absolute inset-0 h-full w-full object-cover"
+        style={{ filter: grade }}
         poster={near ? media.poster.path : undefined}
         muted
         playsInline

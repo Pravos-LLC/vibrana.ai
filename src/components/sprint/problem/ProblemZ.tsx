@@ -43,9 +43,9 @@ function GradDefs({ id, x1, x2 }: { id: string; x1: number; x2: number }) {
   return (
     <defs>
       <linearGradient id={id} gradientUnits="userSpaceOnUse" x1={x1} y1="0" x2={x2} y2="0">
-        <stop offset="0" stopColor="#7c3aed" />
-        <stop offset="0.55" stopColor="#3b82f6" />
-        <stop offset="1" stopColor="#2dd4bf" />
+        <stop offset="0" stopColor="var(--visual-plum)" />
+        <stop offset="0.55" stopColor="var(--visual-rose)" />
+        <stop offset="1" stopColor="var(--visual-gold)" />
       </linearGradient>
     </defs>
   )
@@ -54,7 +54,7 @@ function GradDefs({ id, x1, x2 }: { id: string; x1: number; x2: number }) {
 function Chevron({ className, style, down }: { className?: string; style?: { opacity: MotionValue<number> | number }; down?: boolean }) {
   return (
     <motion.svg aria-hidden viewBox="0 0 16 16" className={className} style={style} fill="none">
-      <path d={down ? 'M3 5.5 L8 11 L13 5.5' : 'M5.5 3 L11 8 L5.5 13'} stroke="#2dd4bf" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={down ? 'M3 5.5 L8 11 L13 5.5' : 'M5.5 3 L11 8 L5.5 13'} stroke="var(--visual-gold)" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
     </motion.svg>
   )
 }
@@ -90,7 +90,7 @@ function Row({ text, visual, last, still }: { text: string; visual: ReactNode; l
           <motion.div aria-hidden className="pointer-events-none absolute left-0 top-full mt-7 hidden h-4 w-[calc(100%+1.75rem)] md:block" style={still ? undefined : { opacity: sweepFade }}>
             <svg viewBox="0 0 400 16" preserveAspectRatio="none" className="h-full w-full overflow-visible">
               <GradDefs id={id} x1={0} x2={400} />
-              <motion.path d="M2 8 H392" fill="none" stroke={STROKE.replace('__ID__', id)} strokeWidth={2.5} strokeLinecap="round" vectorEffect="non-scaling-stroke" style={still ? undefined : { pathLength: sweep }} />
+              <motion.path d="M2 8 H392" fill="none" stroke={STROKE.replace('__ID__', id)} strokeWidth={2.5} strokeLinecap="round" style={still ? undefined : { pathLength: sweep }} />
             </svg>
             <Chevron className="absolute -right-1 top-0 h-4 w-4" style={still ? undefined : { opacity: tip }} />
           </motion.div>
@@ -115,7 +115,7 @@ function Connector({ still }: { still: boolean }) {
     <motion.div ref={ref} aria-hidden className="relative -my-2 h-24 md:-my-4 md:h-36" style={still ? undefined : { opacity: fade }}>
       <svg viewBox="0 0 1000 100" preserveAspectRatio="none" className="h-full w-full overflow-visible">
         <GradDefs id={id} x1={800} x2={30} />
-        <motion.path d="M800 0 C 800 70, 30 30, 30 98" fill="none" stroke={STROKE.replace('__ID__', id)} strokeWidth={2.5} strokeLinecap="round" vectorEffect="non-scaling-stroke" style={still ? undefined : { pathLength: draw }} />
+        <motion.path d="M800 0 C 800 70, 30 30, 30 98" fill="none" stroke={STROKE.replace('__ID__', id)} strokeWidth={2.5} strokeLinecap="round" style={still ? undefined : { pathLength: draw }} />
       </svg>
       <Chevron down className="absolute bottom-0 left-[3%] h-4 w-4 -translate-x-1/2" style={still ? undefined : { opacity: tip }} />
     </motion.div>
@@ -134,12 +134,12 @@ function Landing({ still }: { still: boolean }) {
       <svg viewBox="0 0 16 100" preserveAspectRatio="none" className="h-full w-full overflow-visible">
         <defs>
           <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">
-            <stop offset="0" stopColor="#7c3aed" />
-            <stop offset="0.55" stopColor="#3b82f6" />
-            <stop offset="1" stopColor="#2dd4bf" />
+            <stop offset="0" stopColor="var(--visual-plum)" />
+            <stop offset="0.55" stopColor="var(--visual-rose)" />
+            <stop offset="1" stopColor="var(--visual-gold)" />
           </linearGradient>
         </defs>
-        <motion.path d="M8 0 V96" fill="none" stroke={STROKE.replace('__ID__', id)} strokeWidth={2.5} strokeLinecap="round" vectorEffect="non-scaling-stroke" style={still ? undefined : { pathLength: draw }} />
+        <motion.path d="M8 0 V96" fill="none" stroke={STROKE.replace('__ID__', id)} strokeWidth={2.5} strokeLinecap="round" style={still ? undefined : { pathLength: draw }} />
       </svg>
       <Chevron down className="absolute bottom-0 left-0 h-4 w-4" style={still ? undefined : { opacity: tip }} />
     </div>

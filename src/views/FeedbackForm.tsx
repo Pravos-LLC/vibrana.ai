@@ -419,7 +419,7 @@ export function FeedbackForm({ form, backdropStart = 0 }: Props) {
         )}
         <span className={`${form.clientName !== UI.brand ? 'ml-5 ' : ''}flex items-center gap-3 font-display text-base font-semibold tracking-wide text-ink`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/vibrana-v-prism-96.webp" alt="" className="h-7 w-auto" />
+          <img src="/brand/vibrana-mark.svg" alt="" className="h-7 w-auto" />
           {UI.brand}
         </span>
       </div>
@@ -466,7 +466,7 @@ export function FeedbackForm({ form, backdropStart = 0 }: Props) {
               </div>
               <aside className="fb-booking">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/assets/team/john-ellison.webp" width={100} height={100} alt={SPRINT_FLOW.johnAlt} />
+                <img src="/assets/team/portraits/john-ellison.webp" width={100} height={100} alt={SPRINT_FLOW.johnAlt} />
                 <div className="fb-booking-text">
                   <h2>{SPRINT_FLOW.john}</h2>
                   <p className="fb-booking-role">{SPRINT_FLOW.johnRole}</p>

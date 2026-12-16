@@ -1,4 +1,5 @@
 'use client'
+import { ProjectTeam } from '@/src/components/identity/TeamStrip'
 import { PublicDemoImg } from '@/src/components/PublicDemoImage'
 
 import React from 'react'
@@ -141,6 +142,7 @@ export default function CaseStudyPage({
               ))}
             </div>
             <p className="mt-5 text-base leading-7 text-ink-secondary">{study.engagement}</p>
+            {study.slug === 'european-proptech-rag' && <ProjectTeam />}
           </div>
         </ArticleWrap>
 
@@ -297,7 +299,7 @@ function SizzleReel({
           <span className="absolute inset-0 flex items-center justify-center">
             <span
               className="flex h-16 w-16 items-center justify-center rounded-full ring-1 ring-white/60 backdrop-blur-md transition-transform group-hover:scale-110"
-              style={{ background: 'linear-gradient(135deg, rgba(124,58,237,0.38), rgba(45,212,191,0.34))', boxShadow: '0 8px 28px rgba(49,46,129,0.28), inset 0 1px 0 rgba(255,255,255,0.5)' }}
+              style={{ background: 'linear-gradient(135deg, rgba(139,99,180,0.38), rgba(218,150,80,0.34))', boxShadow: '0 8px 28px rgba(49,46,129,0.28), inset 0 1px 0 rgba(255,255,255,0.5)' }}
             >
               <Play className="h-7 w-7 translate-x-0.5 fill-white text-white drop-shadow" />
             </span>

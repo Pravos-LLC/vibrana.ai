@@ -7,8 +7,8 @@ import { MonoLabel } from './ui'
 
 /**
  * "Real builds. Real outcomes." (plan B3): one product at a time, at full size, behind a labeled
- * toggle. Insurtech is a browser console on the violet end, compact; real estate is a desktop
- * app on the teal end, comfortable. Each metric sits in a ProofMetric cell beside its product.
+ * toggle. Insurtech is a compact browser console; real estate is a desktop
+ * app with an open reading pane. Each metric sits in a ProofMetric cell beside its product.
  */
 type Card = (typeof SPRINT_WORK.cards)[number]
 

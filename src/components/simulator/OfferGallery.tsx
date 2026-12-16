@@ -1,8 +1,9 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type TouchEvent } from 'react'
 import Image from '@/src/components/PublicDemoImage'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
+import { useHydratedReducedMotion } from '@/src/components/prism/motion/useHydratedReducedMotion'
 import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react'
 import type { Currency, OfferCard } from '@/src/lib/simulator/types'
 import { formatMoney, formatMoneyRange } from '@/src/lib/simulator/format'
@@ -37,6 +38,14 @@ function photoFor(name: string): string | null {
   return m?.photo ?? null
 }
 
+// Touch lists include fingers elsewhere on the page. The initial target stays
+// fixed for each finger even when it slides beyond the edge of the gallery.
+function hasGalleryContact(event: TouchEvent<HTMLDivElement>) {
+  return Array.from(event.touches).some(touch =>
+    touch.target instanceof Node && event.currentTarget.contains(touch.target),
+  )
+}
+
 /** Pixels a second the gallery drifts. Slow enough to read a card as it passes. */
 const DRIFT_PX_PER_SECOND = 22
 
@@ -60,27 +69,31 @@ export function OfferGallery({
   media?: boolean
 }) {
   const track = useRef<HTMLUListElement>(null)
-  const reduce = useReducedMotion()
+  const reduce = useHydratedReducedMotion()
   const [paused, setPaused] = useState(false)
-  const holds = useRef({ hover: false, focus: false, touch: false, manual: false, visible: false })
-  const hold = useRef<number | null>(null)
+  const holds = useRef({ hover: false, focus: false, contact: false, manual: false, visible: false })
+  const resumeAfter = useRef(0)
 
   const scroll = (dir: 1 | -1) => {
     const el = track.current
     if (!el) return
     el.scrollBy({ left: dir * Math.min(el.clientWidth * 0.8, 680), behavior: reduce ? 'auto' : 'smooth' })
   }
-  const set = (key: 'hover' | 'focus' | 'touch', on: boolean) => {
+  const set = (key: 'hover' | 'focus' | 'contact', on: boolean) => {
     holds.current[key] = on
   }
-  const releaseTouchSoon = () => {
-    if (hold.current) window.clearTimeout(hold.current)
-    hold.current = window.setTimeout(() => set('touch', false), 3500)
+  // The browser may take over a swipe and keep scrolling after touchcancel.
+  // Preserve the same momentum grace period on either kind of release.
+  const releaseContact = (event: TouchEvent<HTMLDivElement>) => {
+    if (hasGalleryContact(event)) return
+    set('contact', false)
+    resumeAfter.current = performance.now() + 3500
   }
 
   useEffect(() => {
     const el = track.current
-    if (!el || reduce) return
+    if (!el) return
+    if (reduce) return
     const io = new IntersectionObserver(([entry]) => {
       holds.current.visible = entry.isIntersecting
     })
@@ -93,7 +106,7 @@ export function OfferGallery({
       const dt = last ? Math.min(64, t - last) : 16
       last = t
       const h = holds.current
-      const still = h.hover || h.focus || h.touch || h.manual || !h.visible
+      const still = h.hover || h.focus || h.contact || t < resumeAfter.current || h.manual || !h.visible
       if (still) {
         pos = el.scrollLeft
       } else {
@@ -109,7 +122,6 @@ export function OfferGallery({
     return () => {
       cancelAnimationFrame(raf)
       io.disconnect()
-      if (hold.current) window.clearTimeout(hold.current)
     }
   }, [reduce])
 
@@ -124,23 +136,22 @@ export function OfferGallery({
       onFocusCapture={() => set('focus', true)}
       onBlurCapture={() => set('focus', false)}
       onTouchStart={() => {
-        set('touch', true)
-        releaseTouchSoon()
+        set('contact', true)
       }}
-      onTouchEnd={releaseTouchSoon}
+      onTouchEnd={releaseContact}
+      onTouchCancel={releaseContact}
     >
       <div className="flex items-center justify-end gap-2">
-        {!reduce && (
-          <button
-            type="button"
-            onClick={() => setPaused((v) => !v)}
-            aria-label={paused ? h.play : h.pause}
-            aria-pressed={paused}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-[border-color,transform] hover:border-brand-violet active:scale-95"
-          >
-            {paused ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={() => { if (!reduce) setPaused((v) => !v) }}
+          aria-disabled={reduce}
+          aria-label={paused ? h.play : h.pause}
+          aria-pressed={paused}
+          className="aria-disabled:cursor-default aria-disabled:opacity-60 inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-[border-color,transform] hover:border-brand-violet active:scale-95"
+        >
+          {paused ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}
+        </button>
         <button type="button" onClick={() => scroll(-1)} aria-label={h.prev} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-[border-color,transform] hover:border-brand-violet active:scale-95">
           <ArrowLeft className="h-4 w-4" aria-hidden />
         </button>
@@ -169,7 +180,7 @@ export function OfferGallery({
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: Math.min(i, 4) * 0.06, ease: EASE }}
             >
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line-subtle bg-surface-base transition-shadow hover:shadow-[0_14px_40px_rgba(76,29,149,0.10)]">
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line-subtle bg-surface-base transition-shadow hover:shadow-[0_14px_40px_rgba(75,42,62,0.10)]">
                 {media && <div className="relative aspect-[16/9] overflow-hidden bg-surface-overlay">
                   {img && (
                     <Image

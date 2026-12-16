@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { useHydratedReducedMotion } from './motion/useHydratedReducedMotion';
 import { cn } from './utils/cn';
 
 /**
@@ -81,18 +82,18 @@ const LETTER_POOL = 'abcdefghijklmnopqrstuvwxyz';
 
 // ---- timeline (ms) — shared across all words, only length-dependent spans vary ----
 const T_RESOLVE_START = 700;
-const STAGGER = 95;
+const STAGGER = 52;
 const FLICKER_WINDOW = 950;
 const RESOLVE_TAIL = 350;
-const HOLD_DURATION = 2200;
-const DISSOLVE_STAGGER = 70;
+const HOLD_DURATION = 3000;
+const DISSOLVE_STAGGER = 26;
 const DISSOLVE_DURATION = 650;
-const TAIL_GAP = 900;
+const TAIL_GAP = 250;
 const TICK_MS = 95;
 
-// Noise alpha — pushed whiter/fainter than the study (was 0.14 + hash*0.34).
-const NOISE_ALPHA_MIN = 0.035;
-const NOISE_ALPHA_RANGE = 0.095;
+// Enough contrast for the field to remain visible behind the resolved words.
+const NOISE_ALPHA_MIN = 0.09;
+const NOISE_ALPHA_RANGE = 0.18;
 
 // Pointer "magnify" lens.
 const LENS_RADIUS_PX = 150;
@@ -144,29 +145,6 @@ function letterChar(seed: number, t: number): string {
   return LETTER_POOL[Math.floor(v * LETTER_POOL.length)];
 }
 
-function lerp(a: number, b: number, p: number) {
-  return a + (b - a) * p;
-}
-
-function prismColor(p: number): [number, number, number] {
-  const vC = [124, 58, 237];
-  const bC = [59, 130, 246];
-  const cC = [45, 212, 191];
-  let r: number, g: number, b: number;
-  if (p < 0.5) {
-    const q = p / 0.5;
-    r = lerp(vC[0], bC[0], q);
-    g = lerp(vC[1], bC[1], q);
-    b = lerp(vC[2], bC[2], q);
-  } else {
-    const q = (p - 0.5) / 0.5;
-    r = lerp(bC[0], cC[0], q);
-    g = lerp(bC[1], cC[1], q);
-    b = lerp(bC[2], cC[2], q);
-  }
-  return [Math.round(r), Math.round(g), Math.round(b)];
-}
-
 interface CellSeed {
   seed: number;
   row: number;
@@ -182,6 +160,7 @@ export interface AsciiFieldProps {
 }
 
 export function AsciiField({ className, words = WORDS_QUESTIONS, variant = 'contained' }: AsciiFieldProps) {
+  const reduced = useHydratedReducedMotion();
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -189,14 +168,24 @@ export function AsciiField({ className, words = WORDS_QUESTIONS, variant = 'cont
     const stageEl = stageRef.current;
     const canvas = canvasRef.current;
     if (!stageEl || !canvas) return;
-    const ctx = canvas.getContext('2d');
+    if (!words.length) return;
+    let ctx: CanvasRenderingContext2D | null;
+    try {
+      ctx = canvas.getContext('2d');
+    } catch {
+      return;
+    }
     if (!ctx) return;
 
-    const reduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
+    let ink: string;
+    let accents: string[];
+    const syncColors = () => {
+      const styles = getComputedStyle(stageEl);
+      ink = styles.getPropertyValue('--visual-ink').trim();
+      accents = ['plum', 'rose', 'gold'].map(name => styles.getPropertyValue('--visual-' + name).trim());
+    };
+    syncColors();
+    let fontSize = FONT_SIZE;
     const { timings, total: TOTAL_LENGTH } = buildWordTimings(words);
 
     let cols = 0;
@@ -220,10 +209,12 @@ export function AsciiField({ className, words = WORDS_QUESTIONS, variant = 'cont
     const pointer = { x: -9999, y: -9999 };
 
     function measureFont() {
-      ctx!.font = `${FONT_SIZE}px ${FONT_FAMILY}`;
+      const longest = Math.max(...words.map(word => word.length));
+      fontSize = Math.min(FONT_SIZE, cssW / ((longest + 4) * 0.62));
+      ctx!.font = `${fontSize}px ${FONT_FAMILY}`;
       const m = ctx!.measureText('M');
-      chW = Math.max(6, m.width);
-      chH = Math.max(10, FONT_SIZE * LINE_HEIGHT_RATIO);
+      chW = m.width;
+      chH = Math.max(10, fontSize * LINE_HEIGHT_RATIO);
     }
 
     function buildGrid() {
@@ -286,8 +277,9 @@ export function AsciiField({ className, words = WORDS_QUESTIONS, variant = 'cont
       }
 
       let char: string;
-      let color: string;
-      let fontPx = FONT_SIZE;
+      let color = ink;
+      let opacity = 1;
+      let fontPx = fontSize;
 
       if (!isTarget) {
         const cellTick = Math.floor((t + cellSeed.seed * 53) / TICK_MS);
@@ -296,8 +288,8 @@ export function AsciiField({ className, words = WORDS_QUESTIONS, variant = 'cont
         char = showLetter ? letterChar(cellSeed.seed, t) : NOISE_POOL[Math.floor(hash(cellSeed.seed, cellTick) * NOISE_POOL.length)];
         const baseAlpha = NOISE_ALPHA_MIN + hash(cellSeed.seed + 1000, cellTick) * NOISE_ALPHA_RANGE;
         const alpha = Math.min(0.62, baseAlpha + lensBoost * LENS_MAX_ALPHA_BOOST);
-        color = `rgba(15,15,17,${alpha.toFixed(3)})`;
-        if (lensBoost > 0.02) fontPx = FONT_SIZE * (1 + lensBoost * (LENS_MAX_SCALE - 1));
+        opacity = alpha;
+        if (lensBoost > 0.02) fontPx = fontSize * (1 + lensBoost * (LENS_MAX_SCALE - 1));
       } else {
         const i = cellSeed.col - targetStart;
         const targetChar = timing.word[i];
@@ -306,48 +298,32 @@ export function AsciiField({ className, words = WORDS_QUESTIONS, variant = 'cont
         const dissolveStart = T_RESOLVE_START + (n - 1) * STAGGER + RESOLVE_TAIL + HOLD_DURATION;
         const dissolveAt = dissolveStart + i * DISSOLVE_STAGGER;
         const dissolveEnd = dissolveAt + DISSOLVE_DURATION;
-        const col = prismColor(n <= 1 ? 0 : i / (n - 1));
-        const colorStr = `${col[0]},${col[1]},${col[2]}`;
-
-        if (localT < flickerAt) {
-          char = noiseChar(cellSeed.seed, t);
-          const a1 = NOISE_ALPHA_MIN + hash(cellSeed.seed + 1000, Math.floor((t + cellSeed.seed * 53) / TICK_MS)) * NOISE_ALPHA_RANGE;
-          color = `rgba(15,15,17,${a1.toFixed(3)})`;
-        } else if (localT < resolveAt) {
-          const progress = (localT - flickerAt) / FLICKER_WINDOW;
-          const tick = Math.floor(t / TICK_MS);
-          const show = hash(cellSeed.seed + 55, tick) < progress;
-          char = show ? targetChar : noiseChar(cellSeed.seed, t);
-          const a2 = 0.08 + progress * 0.6;
-          color = show ? `rgba(${colorStr},${a2.toFixed(2)})` : `rgba(15,15,17,${(NOISE_ALPHA_MIN + progress * 0.06).toFixed(3)})`;
-        } else if (localT < dissolveAt) {
-          char = targetChar;
-          color = `rgba(${colorStr},0.94)`;
-        } else if (localT < dissolveEnd) {
-          const dprog = (localT - dissolveAt) / DISSOLVE_DURATION;
-          const tick2 = Math.floor(t / TICK_MS);
-          const show2 = hash(cellSeed.seed + 55, tick2) < 1 - dprog;
-          char = show2 ? targetChar : noiseChar(cellSeed.seed, t);
-          const a3 = 0.94 - dprog * 0.7;
-          color = show2 ? `rgba(${colorStr},${Math.max(0.2, a3).toFixed(2)})` : `rgba(15,15,17,${(NOISE_ALPHA_MIN + (1 - dprog) * 0.06).toFixed(3)})`;
-        } else {
-          char = noiseChar(cellSeed.seed, t);
-          const a4 = NOISE_ALPHA_MIN + hash(cellSeed.seed + 1000, Math.floor((t + cellSeed.seed * 53) / TICK_MS)) * NOISE_ALPHA_RANGE;
-          color = `rgba(15,15,17,${a4.toFixed(3)})`;
+        const index = Math.min(2, Math.floor((i * 3) / n));
+        const base = NOISE_ALPHA_MIN + hash(cellSeed.seed, Math.floor(t / TICK_MS)) * NOISE_ALPHA_RANGE;
+        char = noiseChar(cellSeed.seed, t);
+        opacity = base;
+        if (localT >= flickerAt && localT < dissolveEnd) {
+          const progress = Math.min(1, (localT - flickerAt) / FLICKER_WINDOW, (dissolveEnd - localT) / DISSOLVE_DURATION);
+          if (progress > hash(cellSeed.seed + 55, Math.floor(t / TICK_MS))) {
+            char = targetChar;
+            color = accents[index];
+            opacity = base + (1 - base) * progress;
+          }
         }
       }
 
-      if (fontPx !== FONT_SIZE) ctx!.font = `${fontPx.toFixed(1)}px ${FONT_FAMILY}`;
+      ctx!.globalAlpha = opacity;
+      if (fontPx !== fontSize) ctx!.font = `${fontPx.toFixed(1)}px ${FONT_FAMILY}`;
       ctx!.fillStyle = color;
       ctx!.fillText(char, cx, cy);
-      if (fontPx !== FONT_SIZE) ctx!.font = `${FONT_SIZE}px ${FONT_FAMILY}`;
+      if (fontPx !== fontSize) ctx!.font = `${fontSize}px ${FONT_FAMILY}`;
     }
 
     function drawFrame(t: number, timing: WordTiming, localT: number) {
       ctx!.clearRect(0, 0, cssW, cssH);
       ctx!.textAlign = 'center';
       ctx!.textBaseline = 'middle';
-      ctx!.font = `${FONT_SIZE}px ${FONT_FAMILY}`;
+      ctx!.font = `${fontSize}px ${FONT_FAMILY}`;
       for (const cellSeed of cellSeeds) drawCell(cellSeed, t, timing, localT);
     }
 
@@ -358,11 +334,8 @@ export function AsciiField({ className, words = WORDS_QUESTIONS, variant = 'cont
     }
 
     function frame(now: number) {
-      if (!visible) {
-        rafId = requestAnimationFrame(frame);
-        return;
-      }
-      if (startTime === null) startTime = now;
+      if (!visible) return;
+      if (startTime === null) startTime = now - (T_RESOLVE_START + timings[0].n * STAGGER);
       const t = (now - startTime) % TOTAL_LENGTH;
       const { timing, localT } = activeWordAt(t);
       drawFrame(t, timing, localT);
@@ -383,18 +356,19 @@ export function AsciiField({ className, words = WORDS_QUESTIONS, variant = 'cont
       if (resizeTimer) clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         buildGrid();
-        if (reduced) {
-          renderStatic();
-        } else {
-          startTime = null;
-        }
+        renderStatic();
+        startTime = null;
       }, 150);
     }
 
     buildGrid();
-    if (reduced) {
-      renderStatic();
-    } else {
+    renderStatic();
+    const theme = new MutationObserver(() => {
+      syncColors();
+      if (reduced) renderStatic();
+    });
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    if (!reduced) {
       rafId = requestAnimationFrame(frame);
       stageEl.addEventListener('pointermove', onPointerMove);
       stageEl.addEventListener('pointerleave', onPointerLeave);
@@ -406,7 +380,14 @@ export function AsciiField({ className, words = WORDS_QUESTIONS, variant = 'cont
 
     const io = new IntersectionObserver(
       ([entry]) => {
+        if (visible === entry.isIntersecting) return;
         visible = entry.isIntersecting;
+        if (!reduced && visible) {
+          startTime = null;
+          rafId = requestAnimationFrame(frame);
+        } else if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+        }
       },
       { threshold: 0 },
     );
@@ -420,9 +401,9 @@ export function AsciiField({ className, words = WORDS_QUESTIONS, variant = 'cont
       stageEl.removeEventListener('pointerleave', onPointerLeave);
       ro?.disconnect();
       io.disconnect();
+      theme.disconnect();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [words]);
+  }, [words, reduced]);
 
   return (
     <section

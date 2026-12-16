@@ -8,10 +8,10 @@ import type { LoopAccent } from '@/src/curriculum-loop-content'
  */
 
 const ACCENT_VAR: Record<LoopAccent, string> = {
-  violet: 'var(--violet)',
-  blue: 'var(--blue)',
-  cyan: 'var(--cyan)',
-  emerald: 'var(--emerald)',
+  violet: 'var(--visual-plum)',
+  blue: 'var(--visual-rose)',
+  cyan: 'var(--visual-gold)',
+  emerald: 'var(--visual-ink)',
 }
 
 type GlyphKind = 'review' | 'capture' | 'agent'
@@ -115,8 +115,8 @@ export function FamilyAgentGlyph({ spokes }: { spokes: readonly string[] }) {
           <path d="M0,1 L9,5 L0,9" fill="var(--text-tertiary)" />
         </marker>
         <radialGradient id="fa-halo" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="var(--violet)" stopOpacity="0.16" />
-          <stop offset="70%" stopColor="var(--violet)" stopOpacity="0" />
+          <stop offset="0%" stopColor="var(--visual-plum)" stopOpacity="0.16" />
+          <stop offset="70%" stopColor="var(--visual-plum)" stopOpacity="0" />
         </radialGradient>
       </defs>
 
@@ -152,7 +152,7 @@ export function FamilyAgentGlyph({ spokes }: { spokes: readonly string[] }) {
       {/* outer signal nodes + labels */}
       {outer.map((o, i) => (
         <g key={`o-${i}`}>
-          <circle cx={o.x} cy={o.y} r={5} fill="var(--blue)" />
+          <circle cx={o.x} cy={o.y} r={5} fill="var(--visual-rose)" />
           <text
             x={o.x}
             y={o.y + (o.y < cy ? -14 : 22)}
@@ -177,10 +177,10 @@ export function FamilyAgentGlyph({ spokes }: { spokes: readonly string[] }) {
         height={52}
         rx={14}
         fill="var(--surface-inset)"
-        stroke="var(--violet)"
+        stroke="var(--visual-plum)"
         strokeWidth="1.75"
       />
-      <circle cx={cx} cy={cy} r={7} fill="var(--violet)" />
+      <circle cx={cx} cy={cy} r={7} fill="var(--visual-plum)" />
     </svg>
   )
 }

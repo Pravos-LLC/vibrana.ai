@@ -1,5 +1,6 @@
 'use client';
 
+import { ARCHETYPE_COLORS } from '@/src/lib/assessment/dimension-colors';
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { AssessmentResult } from '@/src/types/assessment';
@@ -311,7 +312,7 @@ export default function AITransformationPage({ onAssessmentStart }: AssessmentFo
             {/* RIGHT: Results Summary */}
             <div className="results-reveal bg-surface-card backdrop-blur-xs border border-line-subtle rounded-xl p-6 md:p-8">
               {/* Personalized Intro */}
-              <div className="mb-6 p-4 bg-linear-to-br/srgb from-amber-500/10 to-emerald-500/10 rounded-lg border border-emerald-500/20">
+              <div className="mb-6 p-4 bg-linear-to-br/srgb from-copper/10 to-brand-violet/5 rounded-lg border border-copper/20">
                 <p className="text-sm text-ink-secondary leading-relaxed">
                   Your answers put <span className="text-ink font-medium">{companyData.name}</span> at {report.overallScore}/100 overall. This is a summary of what you told us, not a measured or predicted readiness.
                 </p>
@@ -321,7 +322,7 @@ export default function AITransformationPage({ onAssessmentStart }: AssessmentFo
               <p className="type-xs text-ink-secondary uppercase tracking-wider mb-2">{c.shared.yourArchetype}</p>
               <h2
                 className="heading-subsection mb-3"
-                style={{ color: report.archetype.color }}
+                style={{ color: ARCHETYPE_COLORS[report.archetype.name] }}
               >
                 {report.archetype.name}
               </h2>
@@ -341,13 +342,13 @@ export default function AITransformationPage({ onAssessmentStart }: AssessmentFo
                 {/* Vision Score */}
                 <div className="flex-1 min-w-[100px] p-4 rounded-xl bg-surface-card border border-line-subtle">
                   <p className="type-xs text-ink-tertiary mb-1">{c.orgResult.vision}</p>
-                  <span className="text-2xl font-semibold text-blue-400">{report.axisScores.vision}</span>
+                  <span className="text-2xl font-semibold text-brand-blue-strong">{report.axisScores.vision}</span>
                 </div>
 
                 {/* Ops Score */}
                 <div className="flex-1 min-w-[100px] p-4 rounded-xl bg-surface-card border border-line-subtle">
                   <p className="type-xs text-ink-tertiary mb-1">{c.orgResult.ops}</p>
-                  <span className="text-2xl font-semibold text-violet-400">{report.axisScores.ops}</span>
+                  <span className="text-2xl font-semibold text-copper">{report.axisScores.ops}</span>
                 </div>
               </div>
 
@@ -383,11 +384,11 @@ export default function AITransformationPage({ onAssessmentStart }: AssessmentFo
           <div className="lg:hidden mt-6 grid grid-cols-2 gap-4 results-reveal">
             <div className="p-4 rounded-xl bg-surface-card border border-line-subtle text-center">
               <p className="type-xs text-ink-tertiary mb-1">Vision</p>
-              <span className="text-2xl font-semibold text-blue-400">{report.axisScores.vision}</span>
+              <span className="text-2xl font-semibold text-brand-blue-strong">{report.axisScores.vision}</span>
             </div>
             <div className="p-4 rounded-xl bg-surface-card border border-line-subtle text-center">
               <p className="type-xs text-ink-tertiary mb-1">Ops</p>
-              <span className="text-2xl font-semibold text-violet-400">{report.axisScores.ops}</span>
+              <span className="text-2xl font-semibold text-copper">{report.axisScores.ops}</span>
             </div>
           </div>
         </div>
@@ -429,7 +430,7 @@ export default function AITransformationPage({ onAssessmentStart }: AssessmentFo
           <input
             id="assessment-email"
             type="email"
-            className="w-full px-3.5 py-2.5 bg-surface-card border border-line-subtle rounded-lg text-ink type-sm transition-colors focus:outline-hidden focus:border-emerald-500/50 focus:bg-white/8 placeholder:text-ink-tertiary disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full px-3.5 py-2.5 bg-surface-card border border-line-subtle rounded-lg text-ink type-sm transition-colors focus:outline-hidden focus:border-copper focus:bg-white/8 placeholder:text-ink-tertiary disabled:opacity-50 disabled:cursor-not-allowed"
             value={companyData.email}
             onChange={(e) => setCompanyData((prev) => ({ ...prev, email: e.target.value }))}
             placeholder="you@yourcompany.com"
@@ -479,7 +480,7 @@ export default function AITransformationPage({ onAssessmentStart }: AssessmentFo
             <label htmlFor="assessment-team-size" className="form-label block type-sm font-medium text-ink mb-2">{c.shared.teamSize} *</label>
             <select
               id="assessment-team-size"
-              className="w-full px-3.5 py-2.5 bg-surface-card border border-line-subtle rounded-lg text-ink type-sm transition-colors focus:outline-hidden focus:border-emerald-500/50 focus:bg-white/8 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full px-3.5 py-2.5 bg-surface-card border border-line-subtle rounded-lg text-ink type-sm transition-colors focus:outline-hidden focus:border-copper focus:bg-white/8 disabled:opacity-50 disabled:cursor-not-allowed"
               value={companyData.teamSize}
               onChange={(e) => setCompanyData((prev) => ({ ...prev, teamSize: e.target.value }))}
               disabled={isAnalyzing}
@@ -498,7 +499,7 @@ export default function AITransformationPage({ onAssessmentStart }: AssessmentFo
             <label htmlFor="assessment-revenue" className="form-label block type-sm font-medium text-ink mb-2">{c.shared.annualRevenue} *</label>
             <select
               id="assessment-revenue"
-              className="w-full px-3.5 py-2.5 bg-surface-card border border-line-subtle rounded-lg text-ink type-sm transition-colors focus:outline-hidden focus:border-emerald-500/50 focus:bg-white/8 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full px-3.5 py-2.5 bg-surface-card border border-line-subtle rounded-lg text-ink type-sm transition-colors focus:outline-hidden focus:border-copper focus:bg-white/8 disabled:opacity-50 disabled:cursor-not-allowed"
               value={companyData.revenueBand}
               onChange={(e) => setCompanyData((prev) => ({ ...prev, revenueBand: e.target.value }))}
               disabled={isAnalyzing}
@@ -553,12 +554,12 @@ export default function AITransformationPage({ onAssessmentStart }: AssessmentFo
                 <div className="flex items-center gap-2">
                   <div
                     className="w-2 h-2 rounded-full"
-                    style={{ backgroundColor: predictedArchetype.color }}
+                    style={{ backgroundColor: ARCHETYPE_COLORS[predictedArchetype.name] }}
                   />
                   <span className="text-xs text-ink-secondary">Emerging as</span>
                   <span
                     className="text-sm font-medium"
-                    style={{ color: predictedArchetype.color }}
+                    style={{ color: ARCHETYPE_COLORS[predictedArchetype.name] }}
                   >
                     {predictedArchetype.name}
                   </span>

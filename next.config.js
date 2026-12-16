@@ -45,6 +45,15 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ['framer-motion', 'lucide-react'],
   },
+  async rewrites() {
+    // Keep original bytes for open tabs with cached video ranges, and let the
+    // image optimizer resolve retired stills internally without a redirect.
+    const previous = require('./scripts/landing-media/previous-release.json')
+    return previous.map(({ path: source }) => ({
+      source,
+      destination: '/compat/908d3a9/' + path.posix.basename(source),
+    }))
+  },
   async redirects() {
     return [
       // Short link for the AI Transformation Simulator (VIB-430).

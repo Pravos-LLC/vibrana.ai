@@ -78,7 +78,7 @@ export function EUResults({ profile, company, entry, today: pinned }: { profile:
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-md border border-line px-2.5 py-1 text-xs font-medium text-ink-secondary transition-[color,transform] duration-150 ease-out hover:text-ink active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-violet print:hidden"
+              className="inline-flex items-center gap-1.5 rounded-md border border-line px-2.5 py-1 text-xs font-medium text-ink-secondary transition-[color,transform] duration-150 ease-out hover:text-ink active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring print:hidden"
             >
               <Printer className="h-3.5 w-3.5" aria-hidden />
               {R.labels.print}

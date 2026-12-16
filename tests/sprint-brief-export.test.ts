@@ -53,7 +53,7 @@ describe('saved sprint brief exports', () => {
     brief.narrative.summary = brief.company.description
     const html = renderSprintBriefHtml(brief, { mark: 'data:image/png;base64,YWJj', displayFont: 'data:font/ttf;base64,YWJj' })
     expect(html).toContain('src="data:image/png;base64,YWJj"')
-    expect(html).toContain("font-family:Bricolage;src:url('data:font/ttf;base64,YWJj')")
+    expect(html).toContain("font-family:HankenDisplay;src:url('data:font/ttf;base64,YWJj')")
     expect(html.split(brief.company.description)).toHaveLength(2)
   })
   it('omits unprovided metrics and distinguishes zero and additional effort', () => {
@@ -101,12 +101,12 @@ describe('saved sprint brief exports', () => {
 describe('brief export asset boundaries', () => {
   const origin = 'https://www.vibrana.ai'
   it('ships the canonical raster mark, portrait and all export font assets', () => {
-    for (const file of ['assets/vibrana-v-prism-export.png', 'assets/team/john-ellison.webp', 'fonts/sprint-brief/Bricolage-600.ttf', 'fonts/sprint-brief/Hanken-400.ttf', 'fonts/sprint-brief/Hanken-600.ttf']) {
+    for (const file of ['assets/vibrana-mark.png', 'assets/team/portraits/john-ellison.webp', 'fonts/sprint-brief/Hanken-400.ttf', 'fonts/sprint-brief/Hanken-600.ttf']) {
       expect(existsSync(resolve(process.cwd(), 'public', file)), file).toBe(true)
     }
   })
   it('allows local approved assets and our public cached-logo path only', () => {
-    expect(isBriefAssetUrl('/assets/team/john-ellison.webp', origin)).toBe(true)
+    expect(isBriefAssetUrl('/assets/team/portraits/john-ellison.webp', origin)).toBe(true)
     expect(isBriefAssetUrl('/fonts/sprint-brief/Hanken-400.ttf', origin)).toBe(true)
     expect(isBriefAssetUrl('https://rhqnhvgmcnovokckhdps.supabase.co/storage/v1/object/public/simulator-screens/logos/site.png', origin)).toBe(true)
     expect(isBriefAssetUrl('https://tracker.example/logo.png', origin)).toBe(false)
@@ -124,7 +124,13 @@ describe('brief export asset boundaries', () => {
       const assets = await loadBriefAssets(brief, origin)
       expect(assets.mark).toBeUndefined()
       expect(assets.companyLogo).toBeUndefined()
-      expect(fetcher).toHaveBeenCalledTimes(5)
+      // The same Hanken 600 file serves display and semibold. Load it once.
+      expect(fetcher.mock.calls.map(([url]) => String(url)).sort()).toEqual([
+        origin + '/assets/team/portraits/john-ellison.webp',
+        origin + '/assets/vibrana-mark.png',
+        origin + '/fonts/sprint-brief/Hanken-400.ttf',
+        origin + '/fonts/sprint-brief/Hanken-600.ttf',
+      ])
     } finally { vi.unstubAllGlobals() }
   })
   it('embeds bounded raster assets and accepts safe display links only', async () => {

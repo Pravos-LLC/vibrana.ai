@@ -1,5 +1,6 @@
 'use client';
 
+import { visualStrokes } from './tokens';
 import React, { useEffect, useRef, useState } from 'react';
 import { cn } from './utils/cn';
 
@@ -25,9 +26,9 @@ import { cn } from './utils/cn';
  */
 
 type RGB = readonly [number, number, number];
-const V: RGB = [124, 58, 237];
-const B: RGB = [59, 130, 246];
-const C: RGB = [45, 212, 191];
+const V: RGB = visualStrokes.plum;
+const B: RGB = visualStrokes.rose;
+const C: RGB = visualStrokes.gold;
 
 interface Preset {
   ribbons: number;

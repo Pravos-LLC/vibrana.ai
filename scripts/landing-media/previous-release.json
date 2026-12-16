@@ -1,0 +1,142 @@
+[
+  {
+    "id": "readiness/readiness-assessment-16x9.mp4",
+    "path": "/assets/landing/readiness/readiness-assessment-16x9.43f1ec17.mp4",
+    "sha256": "43f1ec17b94c77ce1bdbf33f3e989ef39f86347a0c27f421d423f48bc0681b3a",
+    "source": "Screen recording of the real local app (next dev) with synthetic answers, headless Chrome via Playwright (scripts/landing-media/record). Every write endpoint stubbed; the submission is scored but never stored or emailed. Fictional company, .example email domain; no client data",
+    "approval": "Vibrana first-party product UI with synthetic data; recorded 2026-11-02"
+  },
+  {
+    "id": "readiness/readiness-assessment-16x9.webm",
+    "path": "/assets/landing/readiness/readiness-assessment-16x9.b2cc07e1.webm",
+    "sha256": "b2cc07e1595e709818308fc79961405925afdb9173a7b8555ed91ecddb83e7b3",
+    "source": "Screen recording of the real local app (next dev) with synthetic answers, headless Chrome via Playwright (scripts/landing-media/record). Every write endpoint stubbed; the submission is scored but never stored or emailed. Fictional company, .example email domain; no client data",
+    "approval": "Vibrana first-party product UI with synthetic data; recorded 2026-11-02"
+  },
+  {
+    "id": "readiness/readiness-assessment-16x9-poster.webp",
+    "path": "/assets/landing/readiness/readiness-assessment-16x9-poster.383607e6.webp",
+    "sha256": "383607e6f5b486ac38650d24de0ce8b68ffa4fcffe1899781cb441238b9105e8",
+    "source": "Screen recording of the real local app (next dev) with synthetic answers, headless Chrome via Playwright (scripts/landing-media/record). Every write endpoint stubbed; the submission is scored but never stored or emailed. Fictional company, .example email domain; no client data",
+    "approval": "Vibrana first-party product UI with synthetic data; recorded 2026-11-02"
+  },
+  {
+    "id": "readiness/readiness-assessment-9x16.mp4",
+    "path": "/assets/landing/readiness/readiness-assessment-9x16.ad185a63.mp4",
+    "sha256": "ad185a63b83da49b62f54d86617dec3fc8f8027a36c67306f8eb806c5f516fc1",
+    "source": "Screen recording of the real local app (next dev) with synthetic answers, headless Chrome via Playwright (scripts/landing-media/record). Every write endpoint stubbed; the submission is scored but never stored or emailed. Fictional company, .example email domain; no client data",
+    "approval": "Vibrana first-party product UI with synthetic data; recorded 2026-11-02"
+  },
+  {
+    "id": "readiness/readiness-assessment-9x16.webm",
+    "path": "/assets/landing/readiness/readiness-assessment-9x16.f9fb921d.webm",
+    "sha256": "f9fb921dd41e67a64760c196eb47a325edbd324d1b260201362c6625c335770b",
+    "source": "Screen recording of the real local app (next dev) with synthetic answers, headless Chrome via Playwright (scripts/landing-media/record). Every write endpoint stubbed; the submission is scored but never stored or emailed. Fictional company, .example email domain; no client data",
+    "approval": "Vibrana first-party product UI with synthetic data; recorded 2026-11-02"
+  },
+  {
+    "id": "readiness/readiness-assessment-9x16-poster.webp",
+    "path": "/assets/landing/readiness/readiness-assessment-9x16-poster.8606a920.webp",
+    "sha256": "8606a92018f2936992cb2a999facf966268612720ccff44a26a29e812d80a1d9",
+    "source": "Screen recording of the real local app (next dev) with synthetic answers, headless Chrome via Playwright (scripts/landing-media/record). Every write endpoint stubbed; the submission is scored but never stored or emailed. Fictional company, .example email domain; no client data",
+    "approval": "Vibrana first-party product UI with synthetic data; recorded 2026-11-02"
+  },
+  {
+    "id": "transformation/transformation-pathway-16x9.mp4",
+    "path": "/assets/landing/transformation/transformation-pathway-16x9.e4673c1d.mp4",
+    "sha256": "e4673c1d5a2d0997510312aac64fb1f623134ccf4b748edb96aa3215b71f3009",
+    "source": "Screen recording of the real local app (next dev) with synthetic answers, headless Chrome via Playwright (scripts/landing-media/record). Every write endpoint stubbed; the submission is scored but never stored or emailed. Fictional company, .example email domain; no client data",
+    "approval": "Vibrana first-party product UI with synthetic data; recorded 2026-11-02"
+  },
+  {
+    "id": "transformation/transformation-pathway-16x9.webm",
+    "path": "/assets/landing/transformation/transformation-pathway-16x9.3d4c2224.webm",
+    "sha256": "3d4c22248d3a20942626d631aebf2572eac5d0a0082d8c0fe4e881c1bdbd8e03",
+    "source": "Screen recording of the real local app (next dev) with synthetic answers, headless Chrome via Playwright (scripts/landing-media/record). Every write endpoint stubbed; the submission is scored but never stored or emailed. Fictional company, .example email domain; no client data",
+    "approval": "Vibrana first-party product UI with synthetic data; recorded 2026-11-02"
+  },
+  {
+    "id": "transformation/transformation-pathway-16x9-poster.webp",
+    "path": "/assets/landing/transformation/transformation-pathway-16x9-poster.d1abe865.webp",
+    "sha256": "d1abe8657fe391091e4c63b115af3f2611671f24936236312039652b62d449ab",
+    "source": "Screen recording of the real local app (next dev) with synthetic answers, headless Chrome via Playwright (scripts/landing-media/record). Every write endpoint stubbed; the submission is scored but never stored or emailed. Fictional company, .example email domain; no client data",
+    "approval": "Vibrana first-party product UI with synthetic data; recorded 2026-11-02"
+  },
+  {
+    "id": "transformation/transformation-pathway-9x16.mp4",
+    "path": "/assets/landing/transformation/transformation-pathway-9x16.f0bb1291.mp4",
+    "sha256": "f0bb1291c608c621062d2c8a7e4f4fdd38ea0eb2b13fc7df9de4d4bf72bcb148",
+    "source": "Screen recording of the real local app (next dev) with synthetic answers, headless Chrome via Playwright (scripts/landing-media/record). Every write endpoint stubbed; the submission is scored but never stored or emailed. Fictional company, .example email domain; no client data",
+    "approval": "Vibrana first-party product UI with synthetic data; recorded 2026-11-02"
+  },
+  {
+    "id": "transformation/transformation-pathway-9x16.webm",
+    "path": "/assets/landing/transformation/transformation-pathway-9x16.16205f17.webm",
+    "sha256": "16205f1722c7be1886dce73f8b9203dbb32f5c25de9600da6b8af6e6714ad94e",
+    "source": "Screen recording of the real local app (next dev) with synthetic answers, headless Chrome via Playwright (scripts/landing-media/record). Every write endpoint stubbed; the submission is scored but never stored or emailed. Fictional company, .example email domain; no client data",
+    "approval": "Vibrana first-party product UI with synthetic data; recorded 2026-11-02"
+  },
+  {
+    "id": "transformation/transformation-pathway-9x16-poster.webp",
+    "path": "/assets/landing/transformation/transformation-pathway-9x16-poster.5a57ea50.webp",
+    "sha256": "5a57ea50de7c12cf6c6a1db34011d6cc413329f435ec9676e1a005cb74b4d622",
+    "source": "Screen recording of the real local app (next dev) with synthetic answers, headless Chrome via Playwright (scripts/landing-media/record). Every write endpoint stubbed; the submission is scored but never stored or emailed. Fictional company, .example email domain; no client data",
+    "approval": "Vibrana first-party product UI with synthetic data; recorded 2026-11-02"
+  },
+  {
+    "id": "eu-ai-act/eu-assessment-16x9.mp4",
+    "path": "/assets/landing/eu-ai-act/eu-assessment-16x9.e78bfe0b.mp4",
+    "sha256": "e78bfe0b6a675f0d45b2405c03dfe28a802374a7e8f8b8b19daeed00ee0e2d28",
+    "source": "Screen recording of the real local app (next dev) with synthetic answers, headless Chrome via Playwright (scripts/landing-media/record). Every write endpoint stubbed; the submission is scored but never stored or emailed. Fictional company, .example email domain; no client data",
+    "approval": "Vibrana first-party product UI with synthetic data; recorded 2026-11-02"
+  },
+  {
+    "id": "eu-ai-act/eu-assessment-16x9.webm",
+    "path": "/assets/landing/eu-ai-act/eu-assessment-16x9.da05e82b.webm",
+    "sha256": "da05e82b23da1d287337d83148a36ce16962e79afd33e0bfe4e9752899e902a9",
+    "source": "Screen recording of the real local app (next dev) with synthetic answers, headless Chrome via Playwright (scripts/landing-media/record). Every write endpoint stubbed; the submission is scored but never stored or emailed. Fictional company, .example email domain; no client data",
+    "approval": "Vibrana first-party product UI with synthetic data; recorded 2026-11-02"
+  },
+  {
+    "id": "eu-ai-act/eu-assessment-16x9-poster.webp",
+    "path": "/assets/landing/eu-ai-act/eu-assessment-16x9-poster.da420e13.webp",
+    "sha256": "da420e131e03ea89c642a9bd3866324c471180b80a9fbe056d4006a1b7fcc251",
+    "source": "Screen recording of the real local app (next dev) with synthetic answers, headless Chrome via Playwright (scripts/landing-media/record). Every write endpoint stubbed; the submission is scored but never stored or emailed. Fictional company, .example email domain; no client data",
+    "approval": "Vibrana first-party product UI with synthetic data; recorded 2026-11-02"
+  },
+  {
+    "id": "eu-ai-act/eu-assessment-9x16.mp4",
+    "path": "/assets/landing/eu-ai-act/eu-assessment-9x16.be82f2ee.mp4",
+    "sha256": "be82f2ee5413d769e5fd684859702563adb4445654317a126cfe88b060a09ffd",
+    "source": "Screen recording of the real local app (next dev) with synthetic answers, headless Chrome via Playwright (scripts/landing-media/record). Every write endpoint stubbed; the submission is scored but never stored or emailed. Fictional company, .example email domain; no client data",
+    "approval": "Vibrana first-party product UI with synthetic data; recorded 2026-11-02"
+  },
+  {
+    "id": "eu-ai-act/eu-assessment-9x16.webm",
+    "path": "/assets/landing/eu-ai-act/eu-assessment-9x16.524064a6.webm",
+    "sha256": "524064a6cfbfb0303e0c922adb70fb00b805edab20f77e3f3bbfb900beeca019",
+    "source": "Screen recording of the real local app (next dev) with synthetic answers, headless Chrome via Playwright (scripts/landing-media/record). Every write endpoint stubbed; the submission is scored but never stored or emailed. Fictional company, .example email domain; no client data",
+    "approval": "Vibrana first-party product UI with synthetic data; recorded 2026-11-02"
+  },
+  {
+    "id": "eu-ai-act/eu-assessment-9x16-poster.webp",
+    "path": "/assets/landing/eu-ai-act/eu-assessment-9x16-poster.37f21648.webp",
+    "sha256": "37f216486cc2b53ce401453fc747bc86d16491865ff4869a3bda3cfb837d7ced",
+    "source": "Screen recording of the real local app (next dev) with synthetic answers, headless Chrome via Playwright (scripts/landing-media/record). Every write endpoint stubbed; the submission is scored but never stored or emailed. Fictional company, .example email domain; no client data",
+    "approval": "Vibrana first-party product UI with synthetic data; recorded 2026-11-02"
+  },
+  {
+    "id": "readiness/readiness-question.webp",
+    "path": "/assets/landing/readiness/readiness-question.4fd0aca6.webp",
+    "sha256": "4fd0aca64e07993d0d768794edcf5d6f2dabdb95a11ab17c72d9061cab7f80d7",
+    "source": "Screenshot of the real assessment question screen, local app, synthetic answers, 1280x800 at 1.25x",
+    "approval": "Vibrana first-party product UI with synthetic data; recorded 2026-11-02"
+  },
+  {
+    "id": "readiness/readiness-profile.webp",
+    "path": "/assets/landing/readiness/readiness-profile.222c5573.webp",
+    "sha256": "222c55734dcfc07be6e39875f31f55d3355ab6de2c46cd0a1a4f764f4187b8da",
+    "source": "Screenshot of the real readiness report, local app, synthetic answers, 1280x800 at 1.25x",
+    "approval": "Vibrana first-party product UI with synthetic data; recorded 2026-11-02"
+  }
+]

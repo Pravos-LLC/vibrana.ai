@@ -88,7 +88,7 @@ export function ChapterRail({ chapters, label = 'Chapters', top = 96, skipLabel 
                     layoutId={`${uid}-marker`}
                     aria-hidden
                     className="absolute -left-px top-1.5 bottom-1.5 w-[2px] rounded-full"
-                    style={{ background: PRISM_STROKE.replace('90deg', '180deg') }}
+                    style={{ background: 'linear-gradient(180deg, var(--visual-plum), var(--visual-rose), var(--visual-gold))' }}
                     transition={reduce ? { duration: 0 } : { duration: 0.32, ease: EASE_OUT }}
                   />
                 ) : null}

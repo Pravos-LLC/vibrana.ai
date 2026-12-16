@@ -42,7 +42,7 @@ export interface ScrollFillTextProps {
 const FILL_STYLE: Record<NonNullable<ScrollFillTextProps['fill']>, React.CSSProperties> = {
   ink: { color: 'var(--ink, #141414)' },
   prism: {
-    backgroundImage: 'linear-gradient(100deg, #7c3aed, #3b82f6 55%, #2dd4bf)',
+    backgroundImage: 'var(--visual-gradient)',
     WebkitBackgroundClip: 'text',
     backgroundClip: 'text',
     color: 'transparent',

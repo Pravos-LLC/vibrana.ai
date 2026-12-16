@@ -24,10 +24,10 @@ import { sceneSvg } from '../org-layout'
 export const CARD_SIZE = { width: 1200, height: 630 } as const
 
 const ROOT = process.cwd()
-const WHITE = 'rgba(255,255,255,0.96)'
-const WHITE2 = 'rgba(255,255,255,0.72)'
-const WHITE3 = 'rgba(255,255,255,0.55)'
-const GREEN = '#4ade80'
+const WHITE = '#fff8ed'
+const WHITE2 = '#dcd3e1'
+const WHITE3 = '#c1bbd1'
+const GREEN = '#add6b9'
 
 async function font(file: string) {
   return readFile(join(ROOT, 'src/og/fonts', file))
@@ -63,10 +63,9 @@ export async function renderSimulatorCard(run: StoredRun, opts: { download?: boo
 
   const aiosMark = `data:image/svg+xml;base64,${(await readFile(join(ROOT, 'public/brand/aios-mark.svg'))).toString('base64')}`
 
-  const [bricolage, hanken, markBuf, scene, shot, logo] = await Promise.all([
-    font('BricolageGrotesque-SemiBold.ttf'),
+  const [hanken, markBuf, scene, shot, logo] = await Promise.all([
     font('HankenGrotesk-Medium.ttf'),
-    sharp(join(ROOT, 'public/assets/vibrana-v-prism.png')).resize(64, 64).png().toBuffer(),
+    sharp(join(ROOT, 'public/assets/vibrana-mark.png')).resize(64, 64).png().toBuffer(),
     sharp(Buffer.from(sceneSvg(result, 24, { dark: true, mark: aiosMark }))).resize(1000, 600).png().toBuffer(),
     remotePng(profile?.screenshotUrl, { width: 1200, height: 630, fit: 'cover' }, true),
     remotePng(profile?.logoUrl, { width: 64, height: 64, fit: 'contain' }),
@@ -79,7 +78,7 @@ export async function renderSimulatorCard(run: StoredRun, opts: { download?: boo
     <div style={{ display: 'flex', flexDirection: 'column', marginTop: 20 }}>
       <div style={{ fontSize: 17, color: WHITE3 }}>{label}</div>
       <div style={{ display: 'flex', alignItems: 'baseline', marginTop: 2 }}>
-        <div style={{ fontFamily: 'Bricolage Grotesque', fontSize: 42, color: accent ?? WHITE, letterSpacing: '-0.01em' }}>{valueText}</div>
+        <div style={{ fontFamily: 'Hanken Grotesk', fontSize: 42, color: accent ?? WHITE, letterSpacing: '-0.01em' }}>{valueText}</div>
         {unit ? <div style={{ fontSize: 18, color: WHITE2, marginLeft: 10 }}>{unit}</div> : null}
       </div>
     </div>
@@ -93,8 +92,8 @@ export async function renderSimulatorCard(run: StoredRun, opts: { download?: boo
           height: '100%',
           display: 'flex',
           position: 'relative',
-          backgroundColor: '#14112b',
-          backgroundImage: 'radial-gradient(circle at 78% 30%, rgba(124,58,237,0.45), rgba(20,17,43,0) 55%), radial-gradient(circle at 95% 95%, rgba(45,212,191,0.25), rgba(20,17,43,0) 45%)',
+          backgroundColor: '#100e1b',
+          backgroundImage: 'radial-gradient(circle at 78% 30%, rgba(103,66,130,0.45), rgba(16,14,27,0) 55%), radial-gradient(circle at 95% 95%, rgba(183,101,54,0.25), rgba(16,14,27,0) 45%)',
           fontFamily: 'Hanken Grotesk',
         }}
       >
@@ -110,7 +109,7 @@ export async function renderSimulatorCard(run: StoredRun, opts: { download?: boo
             left: 0,
             width: 1200,
             height: 630,
-            backgroundImage: 'linear-gradient(90deg, rgba(14,12,32,0.94) 0%, rgba(14,12,32,0.82) 46%, rgba(30,27,75,0.55) 100%)',
+            backgroundImage: 'linear-gradient(90deg, rgba(16,14,27,0.94) 0%, rgba(16,14,27,0.82) 46%, rgba(25,21,41,0.55) 100%)',
           }}
         />
         <div style={{ display: 'flex', width: '100%', height: '100%', padding: '46px 56px', position: 'relative' }}>
@@ -130,7 +129,7 @@ export async function renderSimulatorCard(run: StoredRun, opts: { download?: boo
                 <PublicDemoImg src={mark} width={40} height={40} alt="" />
                 <div style={{ marginLeft: 12, fontSize: 18, letterSpacing: '0.12em', textTransform: 'uppercase', color: WHITE2 }}>{SIM_CARD.eyebrow}</div>
               </div>
-              <div style={{ fontFamily: 'Bricolage Grotesque', fontSize: 34, color: WHITE, marginTop: 26, lineHeight: 1.15 }}>
+              <div style={{ fontFamily: 'Hanken Grotesk', fontSize: 34, color: WHITE, marginTop: 26, lineHeight: 1.15 }}>
                 {SIM_CARD.sizeLine(SIM_SECTOR_LABELS[result.inputs.sector], sizeBand(result.inputs.headcount), name)}
               </div>
               {stat(SIM_CARD.value, formatMoneyRange(value, currency), SIM_CARD.valueUnit, GREEN)}
@@ -152,7 +151,6 @@ export async function renderSimulatorCard(run: StoredRun, opts: { download?: boo
     {
       ...CARD_SIZE,
       fonts: [
-        { name: 'Bricolage Grotesque', data: bricolage, weight: 600, style: 'normal' },
         { name: 'Hanken Grotesk', data: hanken, weight: 500, style: 'normal' },
       ],
       headers: opts.download

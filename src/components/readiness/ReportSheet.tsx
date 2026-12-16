@@ -108,7 +108,7 @@ function ProfileGlyph({ sample, className }: { sample: SampleReport; className?:
         const [x, y] = xy(i, 1)
         return <line key={i} x1={c} y1={c} x2={x} y2={y} stroke="var(--border-subtle)" strokeWidth={0.6} />
       })}
-      <polygon points={pts(sample.dimensions.map((d) => d.score / 100))} fill="rgba(124, 58, 237, 0.10)" stroke="var(--color-brand-violet)" strokeWidth={1.4} strokeLinejoin="round" />
+      <polygon points={pts(sample.dimensions.map((d) => d.score / 100))} fill="rgba(139, 99, 180, 0.10)" stroke="var(--color-brand-violet)" strokeWidth={1.4} strokeLinejoin="round" />
       {sample.dimensions.map((d, i) => {
         const [x, y] = xy(i, d.score / 100)
         return <circle key={d.dimension} cx={x} cy={y} r={d.lowest ? 3 : 2} fill={d.lowest ? 'var(--color-brand-violet)' : 'var(--text-tertiary)'} />

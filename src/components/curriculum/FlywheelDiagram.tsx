@@ -32,10 +32,10 @@ export interface FlywheelDiagramProps {
 }
 
 const ACCENT_VAR: Record<LoopAccent, string> = {
-  violet: 'var(--violet)',
-  blue: 'var(--blue)',
-  cyan: 'var(--cyan)',
-  emerald: 'var(--emerald)',
+  violet: 'var(--visual-plum)',
+  blue: 'var(--visual-rose)',
+  cyan: 'var(--visual-gold)',
+  emerald: 'var(--visual-ink)',
 }
 
 // Geometry — deterministic, so SSR and client render identically.

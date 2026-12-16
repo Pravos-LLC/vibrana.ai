@@ -32,7 +32,7 @@ export default function SplashPage() {
         className="relative z-10 flex flex-col items-center"
       >
         <motion.img
-          src={"/assets/vibrana-v-prism-96.webp"}
+          src={"/brand/vibrana-mark.svg"}
           alt="Vibrana Logo"
           className="h-24 w-24 object-contain md:h-32 md:w-32"
           initial={{ opacity: 0, scale: 0.8 }}

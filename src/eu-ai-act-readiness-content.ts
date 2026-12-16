@@ -163,8 +163,8 @@ export const EU_COVERAGE = {
     items: [
       { label: 'Hiring', media: { kind: 'video', src: 'eu-hiring-cv' }, body: 'Targeting job ads, filtering applications, evaluating candidates.', findings: ['eu-ai-act-annex-iii-4-a-recruitment-high-risk-current'] },
       { label: 'Managing people', media: { kind: 'video', src: 'eu-team-meeting' }, body: 'Promotion or termination decisions, allocating tasks by behavior or traits, monitoring performance.', findings: ['eu-ai-act-annex-iii-4-b-worker-management-high-risk'] },
-      { label: 'Credit and insurance', media: { kind: 'image', src: 'eu-credit-ledger', alt: 'A vintage adding machine with a curl of paper tape on a bank counter at dusk' }, body: 'Scoring the creditworthiness of individuals, pricing life or health insurance.', findings: ['eu-ai-act-annex-iii-5-b-creditworthiness-high-risk', 'eu-ai-act-annex-iii-5-c-life-health-insurance-high-risk'] },
-      { label: 'Education and training', media: { kind: 'image', src: 'eu-education-reading-room', alt: 'Antique books and a school globe on a library table at dusk' }, body: 'Evaluating learning outcomes in educational or vocational training institutions.', findings: ['eu-ai-act-annex-iii-3-education-high-risk'] },
+      { label: 'Credit and insurance', media: { kind: 'image', src: 'engraving-ledger', alt: 'A closed ledger and pen' }, body: 'Scoring the creditworthiness of individuals, pricing life or health insurance.', findings: ['eu-ai-act-annex-iii-5-b-creditworthiness-high-risk', 'eu-ai-act-annex-iii-5-c-life-health-insurance-high-risk'] },
+      { label: 'Education and training', media: { kind: 'image', src: 'engraving-lesson', alt: 'Two colleagues watching a lesson' }, body: 'Evaluating learning outcomes in educational or vocational training institutions.', findings: ['eu-ai-act-annex-iii-3-education-high-risk'] },
     ],
     caveat: 'A system in these areas is not high-risk if it poses no significant risk of harm, including by not materially influencing the outcome of a decision. One that profiles people always is.',
     caveatFindings: ['eu-ai-act-art-6-3-annex-iii-derogation', 'eu-ai-act-art-6-3-profiling-always-high-risk'],
@@ -323,7 +323,7 @@ export const EU_CLOCK = {
     },
   ],
   takeaway: 'For a deployer, the practical step is the same either way: keep a written record of what you checked, and when.',
-  image: { id: 'eu-pocket-watch-brussels', alt: '' },
+  image: { id: 'engraving-time', alt: '' },
   chart: {
     title: 'How the draft would move the AI Office’s clock',
     infringement: 'Infringement',

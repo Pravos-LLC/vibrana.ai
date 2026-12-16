@@ -36,7 +36,7 @@ export interface PunkThumbnailProps {
 
 const TONES: Record<PunkTone, { ground: string; ink: string }> = {
   violet: { ground: 'var(--violet-tint, #8b5cf6)', ink: '#160b2e' },
-  cyan: { ground: 'var(--cyan, #2dd4bf)', ink: '#062b26' },
+  cyan: { ground: 'var(--visual-gold)', ink: 'var(--surface-base)' },
   amber: { ground: 'var(--amber, #f59e0b)', ink: '#2a1a02' },
 };
 

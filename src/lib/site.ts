@@ -23,6 +23,6 @@ export const ORGANIZATION_JSON_LD = {
   url: SITE_URL,
   email: LEGAL_ENTITY.contactEmail,
   address: { '@type': 'PostalAddress', ...LEGAL_ENTITY.postalAddressParts },
-  logo: `${SITE_URL}/assets/vibrana-v-prism.png`,
+  logo: `${SITE_URL}/assets/vibrana-mark.png`,
   founder: { '@type': 'Person', name: 'John Ellison', url: 'https://john-ellison.com' },
 }

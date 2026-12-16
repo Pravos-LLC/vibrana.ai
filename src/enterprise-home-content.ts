@@ -36,18 +36,18 @@ export const FEATURED_CASE_STUDY_IMAGE: HomeImage = {
 // (so reordering or editing the prose never mismatches an image).
 export const ENGAGEMENT_MEDIA: Record<string, HomeImage & { ctaHref?: string }> = {
   'AI Build Sprint': {
-    id: 'eng-sprint-table',
-    alt: 'A small cross-functional team around a wooden table, a web app on the wall screen',
+    id: 'engraving-sprint',
+    alt: 'A team discussing a build at a laptop',
     ctaHref: '/ai-build-sprint',
   },
   'Company-Wide Transformation': {
-    id: 'eng-transformation-call',
-    alt: 'A laptop showing a company all-hands video call, one colleague per tile',
+    id: 'engraving-call',
+    alt: 'Colleagues joining a company video call',
     ctaHref: '/ai-transformation',
   },
   'Agentic Learning Journeys': {
-    id: 'eng-journeys-laptop',
-    alt: 'Two colleagues, seen from behind, working through a learning module on a laptop',
+    id: 'engraving-lesson',
+    alt: 'Two colleagues learning together',
     ctaHref: '/learn',
   },
 }
@@ -60,10 +60,10 @@ export const ENGAGEMENT_CTA = {
 
 // One image per phase of the 12-week arc, in TRANSFORMATION_PHASES order.
 export const PHASE_MEDIA: HomeImage[] = [
-  { id: 'eng-sprint-table-a', alt: 'A team mapping how its work flows, one colleague walking the others through it on the wall screen' },
-  { id: 'sprint-track-workflow', alt: 'Hands at a keyboard building an automated workflow' },
-  { id: 'sprint-track-people', alt: 'Colleagues learning together around a table' },
-  { id: 'phase-embed', alt: 'A notebook handed across a table beside an open laptop' },
+  { id: 'engraving-workflow', alt: 'A team mapping a workflow at a whiteboard' },
+  { id: 'engraving-keyboard', alt: 'Hands at a keyboard' },
+  { id: 'engraving-review', alt: 'A hand tracing a strand through a magnifying glass' },
+  { id: 'engraving-handover', alt: 'One person passing a notebook to another' },
 ]
 
 // The 20 roles the homepage grid shows (the full 23 live on /learn). Chosen for
@@ -103,10 +103,10 @@ const aiosShot = (name: 'aios-workspace' | 'aios-team-brain') => {
 
 export const AIOS_SCREENSHOTS = [aiosShot('aios-workspace'), aiosShot('aios-team-brain')]
 
-// Closing card: the readiness report on a tablet over a desk photo.
+// Closing card: the readiness report on a tablet over a ledger engraving.
 const READINESS_PROFILE = landingMedia('readiness/readiness-profile.webp')
 export const CLOSING_MOCK = {
-  sceneId: 'scene-desk-wood',
+  sceneId: 'engraving-ledger',
   screenshot: {
     src: READINESS_PROFILE.path,
     alt: READINESS_PROFILE.alt,

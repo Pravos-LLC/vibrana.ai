@@ -131,8 +131,8 @@ export function RoiCalculator() {
                     type="button"
                     aria-pressed={on}
                     onClick={() => toggle(id)}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(124,58,237,0.35)] active:scale-[0.98] ${
-                      on ? 'border-[rgba(124,58,237,0.45)] bg-[rgba(124,58,237,0.08)] text-ink' : 'border-line-default text-ink-secondary hover:border-line-strong hover:text-ink'
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98] ${
+                      on ? 'border-brand-violet-strong bg-brand-violet-strong/10 text-ink' : 'border-line-default text-ink-secondary hover:border-line-strong hover:text-ink'
                     }`}
                   >
                     {on ? <Check className="h-3.5 w-3.5 text-brand-violet-strong" aria-hidden /> : <Plus className="h-3.5 w-3.5" aria-hidden />}
@@ -169,8 +169,8 @@ export function RoiCalculator() {
 
       {/* Result: sticky on desktop, after the inputs on mobile */}
       <aside id="roi-result" aria-labelledby="roi-result-heading" className="min-w-0 scroll-mt-24 lg:sticky lg:top-24 lg:self-start">
-        <div className={`${panel} overflow-hidden shadow-[0_2px_24px_rgba(124,58,237,0.07)]`}>
-          <div className="h-1 bg-[linear-gradient(90deg,#7c3aed,#3b82f6,#2dd4bf)]" aria-hidden />
+        <div className={`${panel} overflow-hidden shadow-[0_2px_24px_rgba(25,21,41,0.07)]`}>
+          <div className="h-1 [background:var(--visual-gradient)]" aria-hidden />
           <div className="p-5 md:p-6" aria-live="polite">
             <h2 id="roi-result-heading" className="type-lg font-display font-semibold text-ink">{ROI_RESULT.heading}</h2>
             {!hasValue ? (
@@ -311,7 +311,7 @@ function WorkflowCard({ row, currency, onChange, onRemove }: { row: Row; currenc
         <button
           type="button"
           onClick={onRemove}
-          className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-ink-secondary hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(124,58,237,0.35)]"
+          className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-ink-secondary hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label={`${ROI_FIELDS.remove}: ${copy.name}`}
         >
           <X className="h-3.5 w-3.5" aria-hidden />

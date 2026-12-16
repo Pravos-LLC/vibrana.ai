@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { contrast } from './contrast'
 import { EU_HERO, EU_REPORT_PREVIEW, EU_TIMELINE } from '../src/eu-ai-act-readiness-content'
 
 // /eu-ai-act-readiness (Regulatory Instrument): never scrolls sideways, and the three things the
@@ -22,6 +23,21 @@ async function walk(page: Page) {
 }
 
 for (const theme of ['light', 'dark'] as const) {
+  test(`report status labels remain legible on their own backgrounds in ${theme}`, async ({ page, context, baseURL }) => {
+    await context.addCookies([{ name: 'vibrana-theme', value: theme, url: baseURL! }])
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(URL)
+    await expect(page.locator('[data-obligation-status="met"]').first()).toBeVisible()
+    const labels = await page.locator('[data-obligation-status]').evaluateAll(elements => elements.map(el => {
+      const style = getComputedStyle(el)
+      return { name: el.textContent, text: style.color, fill: style.backgroundColor }
+    }))
+    for (const label of labels) {
+      expect(contrast(label.text, label.fill), label.name ?? '').toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
   for (const width of WIDTHS) {
     test(`no horizontal scroll at ${width}px, ${theme}`, async ({ page, context, baseURL }) => {
       if (theme === 'dark') await context.addCookies([{ name: 'vibrana-theme', value: 'dark', url: baseURL! }])

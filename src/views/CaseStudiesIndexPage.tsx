@@ -135,7 +135,9 @@ export default function CaseStudiesIndexPage({
                   className={`${panel} group flex h-full flex-col overflow-hidden transition-colors hover:border-line-strong`}
                 >
                   <div className="relative aspect-[2/1] w-full overflow-hidden bg-surface-raised">
-                    <CaseStudyCover slug={cs.slug} />
+                    {cs.slug === 'european-proptech-rag' ? (
+                      <PublicDemoImg src="/assets/imagery/homepage/ppl-john-fatma-session.webp" alt="John Ellison and Fatma Ghedira working together" loading="lazy" className="h-full w-full object-cover" />
+                    ) : <CaseStudyCover slug={cs.slug} />}
                     {cs.logo && (
                       <div className="absolute inset-0 flex items-center justify-center">
                         <PublicDemoImg

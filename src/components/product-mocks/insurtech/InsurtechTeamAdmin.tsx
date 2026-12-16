@@ -84,8 +84,8 @@ function MiniBar({ value, color }: { value: number; color: string }) {
 export function InsurtechTeamAdmin() {
   return (
     <ProductAppShell productName="Assist" clientBadge="Team performance" nav={NAV}>
-      <div className="h-full overflow-hidden p-4">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <div className="h-full overflow-hidden p-3">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-sm font-semibold text-ink">Call centre performance</h2>
             <p className="text-[10px] text-ink-tertiary">Rolling 7 days · 100% calls scored</p>
@@ -100,7 +100,7 @@ export function InsurtechTeamAdmin() {
           </div>
         </div>
 
-        <div className="mb-3 grid grid-cols-3 gap-2">
+        <div className="mb-2 grid grid-cols-3 gap-2">
           {[
             { label: 'Calls reviewed', value: '684', icon: Headphones },
             { label: 'Coaching notes', value: '47', icon: Star },
@@ -123,7 +123,7 @@ export function InsurtechTeamAdmin() {
           {TEAM.map((member) => (
             <article
               key={member.name}
-              className="rounded-xl border border-line-subtle bg-white p-3 shadow-xs"
+              className="rounded-xl border border-line-subtle bg-white p-2 shadow-xs"
             >
               <div className="flex items-start gap-2.5">
                 <ProductAvatar initials={member.initials} tint={member.tint} size="md" />
@@ -136,26 +136,26 @@ export function InsurtechTeamAdmin() {
                 </Badge>
               </div>
 
-              <div className="mt-3 space-y-2">
+              <div className="mt-2 space-y-1">
                 <div>
                   <div className="mb-0.5 flex justify-between text-[9px]">
                     <span className="text-ink-tertiary">Quality</span>
                     <span className="font-medium text-ink">{member.qa}%</span>
                   </div>
-                  <MiniBar value={member.qa} color="var(--violet)" />
+                  <MiniBar value={member.qa} color="var(--visual-plum)" />
                 </div>
                 <div>
                   <div className="mb-0.5 flex justify-between text-[9px]">
                     <span className="text-ink-tertiary">Compliance</span>
                     <span className="font-medium text-ink">{member.compliance}%</span>
                   </div>
-                  <MiniBar value={member.compliance} color="var(--cyan)" />
+                  <MiniBar value={member.compliance} color="var(--visual-gold)" />
                 </div>
               </div>
 
-              <p className="mt-2 text-[9px] text-ink-tertiary">{member.calls} calls · this period</p>
+              <p className="mt-1 text-[9px] text-ink-tertiary">{member.calls} calls · this period</p>
 
-              <div className="mt-2 rounded-lg border border-line-subtle px-2 py-1.5">
+              <div className="mt-1 rounded-lg border border-line-subtle px-2 py-1">
                 <p className="text-[9px] font-semibold uppercase tracking-wider text-brand-violet-strong">
                   Coaching note
                 </p>

@@ -17,6 +17,7 @@ import { cn } from '../utils/cn'
  */
 export interface ParallaxMediaProps {
   src: string
+  srcDark?: string
   alt: string
   /** CSS aspect-ratio, e.g. "4 / 3". Omit to fill the parent (give it a height). */
   aspect?: string
@@ -31,6 +32,7 @@ export interface ParallaxMediaProps {
 
 export function ParallaxMedia({
   src,
+  srcDark,
   alt,
   aspect,
   sizes = '(max-width: 1024px) 92vw, 50vw',
@@ -59,7 +61,10 @@ export function ParallaxMedia({
       style={{ aspectRatio: aspect, clipPath }}
     >
       <motion.div className="absolute inset-[-8%]" style={{ y }}>
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={cn('object-cover', imageClassName)} />
+        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={cn('object-cover', srcDark && 'dark:hidden', imageClassName)} />
+        {srcDark && (
+          <Image src={srcDark} alt={alt} fill sizes={sizes} className={cn('hidden object-cover dark:block', imageClassName)} />
+        )}
       </motion.div>
       {children}
     </motion.div>

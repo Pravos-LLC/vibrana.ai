@@ -24,13 +24,13 @@ export function MacBookFrame({ children, url, className, label }: MacBookFramePr
         className="pointer-events-none absolute -inset-8 -z-10"
         style={{
           background:
-            'radial-gradient(62% 58% at 50% 42%, rgba(124,58,237,0.12), transparent 74%)',
+            'radial-gradient(62% 58% at 50% 42%, color-mix(in srgb, var(--visual-rose) 12%, transparent), transparent 74%)',
           filter: 'blur(10px)',
         }}
       />
       <div className="overflow-hidden rounded-[1.25rem] border border-line-subtle bg-[#1a1a1c] p-[10px] shadow-2xl ring-1 ring-black/10">
         {/* screen bezel */}
-        <div className="overflow-hidden rounded-[0.65rem] border border-black/20 bg-surface-base">
+        <div data-theme="light" className="mock-screen overflow-hidden rounded-[0.65rem] border border-black/20 bg-surface-base">
           {/* menu bar */}
           <div className="flex items-center gap-2 border-b border-line-subtle bg-surface-frost px-3 py-2 backdrop-blur-md">
             <span className="flex gap-1.5" aria-hidden>

@@ -31,26 +31,28 @@ function Row({
   return (
     <div>
       <Eyebrow>{label}</Eyebrow>
-      <div className="logo-marquee mt-5" tabIndex={0} aria-label={label} style={{ ['--marquee-duration' as string]: `${seconds}s` }}>
-        <ul className="logo-marquee-track">
-          {Array.from({ length: COPIES }).flatMap((_, copy) =>
-            logos.map(({ name, src, height, anonymized }) => (
-              <li key={`${copy}-${name}`} className="logo-marquee-item" aria-hidden={copy > 0 || undefined}>
-                {anonymized ? (
-                  <RedactedLogo descriptor={NDA_SLOT_LABEL} />
-                ) : (
-                  // eslint-disable-next-line @next/next/no-img-element -- small SVG wordmarks; next/image adds nothing here
-                  <PublicDemoImg
-                    src={src}
-                    alt={copy === 0 ? name : ''}
-                    className={cn('proof-logo transition-opacity', tone === 'strong' ? 'opacity-75 hover:opacity-100' : 'opacity-60 hover:opacity-90')}
-                    style={{ height: `${height}px`, width: 'auto' }}
-                  />
-                )}
-              </li>
-            )),
-          )}
-        </ul>
+      <div className="logo-marquee mt-5" tabIndex={0} role="region" aria-label={label} style={{ ['--marquee-duration' as string]: `${seconds}s` }}>
+        <div className="logo-marquee-fade">
+          <ul className="logo-marquee-track">
+            {Array.from({ length: COPIES }).flatMap((_, copy) =>
+              logos.map(({ name, src, height, anonymized }) => (
+                <li key={`${copy}-${name}`} className="logo-marquee-item" aria-hidden={copy > 0 || undefined}>
+                  {anonymized ? (
+                    <RedactedLogo descriptor={NDA_SLOT_LABEL} />
+                  ) : (
+                    // eslint-disable-next-line @next/next/no-img-element -- small SVG wordmarks; next/image adds nothing here
+                    <PublicDemoImg
+                      src={src}
+                      alt={copy === 0 ? name : ''}
+                      className={cn('proof-logo transition-opacity', tone === 'strong' ? 'opacity-75 hover:opacity-100' : 'opacity-60 hover:opacity-90')}
+                      style={{ height: `${height}px`, width: 'auto' }}
+                    />
+                  )}
+                </li>
+              )),
+            )}
+          </ul>
+        </div>
       </div>
       {note && <p className="mx-auto mt-4 max-w-md text-ink-tertiary" style={{ fontSize: 12, lineHeight: "18px" }}>{note}</p>}
     </div>

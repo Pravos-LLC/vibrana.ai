@@ -74,10 +74,10 @@ export function CurriculumGrid({ eyebrow, title, body, cta, roles }: CurriculumG
       </RevealGroup>
 
       <motion.div
-        className="rounded-3xl p-px shadow-[0_12px_48px_rgba(124,58,237,0.10)]"
+        className="rounded-3xl p-px shadow-[0_12px_48px_rgba(139,99,180,0.10)]"
         style={{
           backgroundImage:
-            'linear-gradient(110deg, rgba(124,58,237,0.6), rgba(59,130,246,0.4) 30%, rgba(45,212,191,0.6) 50%, rgba(59,130,246,0.4) 70%, rgba(124,58,237,0.6))',
+            'linear-gradient(110deg, rgba(139,99,180,0.6), rgba(197,99,114,0.4) 30%, rgba(218,150,80,0.6) 50%, rgba(197,99,114,0.4) 70%, rgba(139,99,180,0.6))',
           backgroundSize: '220% 100%',
           backgroundPositionX: groutX,
         }}
@@ -106,7 +106,7 @@ export function CurriculumGrid({ eyebrow, title, body, cta, roles }: CurriculumG
                 <Link
                   href={learnRoleHref(role)}
                   aria-label={`${role} curriculum`}
-                  className="cg-inner flex h-28 flex-col justify-between p-5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand-violet-strong,#7c3aed)]"
+                  className="cg-inner flex h-28 flex-col justify-between p-5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--visual-plum)]"
                 >
                   <span className="cg-icon flex h-9 w-9 items-center justify-center rounded-xl">
                     <Icon className="h-[18px] w-[18px] text-brand-violet-strong" aria-hidden />

@@ -106,7 +106,7 @@ export function GapChart({ title, subtitle, legend, tableToggle, chartToggle, co
                       onMouseLeave={() => setActive(null)}
                       onFocus={() => setActive(r.label)}
                       onBlur={() => setActive(null)}
-                      className="grid gap-2 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-brand-violet/30 md:grid-cols-[minmax(0,15rem)_1fr] md:items-center md:gap-6"
+                      className="grid gap-2 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring md:grid-cols-[minmax(0,15rem)_1fr] md:items-center md:gap-6"
                     >
                       <div className={`text-sm leading-5 transition-colors ${on ? 'text-ink' : 'text-ink-secondary'}`}>{r.label}</div>
                       <div className="relative mx-9 h-10">
@@ -117,7 +117,7 @@ export function GapChart({ title, subtitle, legend, tableToggle, chartToggle, co
                         <span
                           aria-hidden
                           className="absolute top-1/2 h-[2px] -translate-y-1/2 rounded-full"
-                          style={{ left: `${r.rest}%`, width: `${r.leaders - r.rest}%`, background: on ? 'rgba(124,58,237,0.45)' : 'rgba(124,58,237,0.22)' }}
+                          style={{ left: `${r.rest}%`, width: `${r.leaders - r.rest}%`, background: on ? 'rgba(139,99,180,0.45)' : 'rgba(139,99,180,0.22)' }}
                         />
                         <span
                           aria-hidden

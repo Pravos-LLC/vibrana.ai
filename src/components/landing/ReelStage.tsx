@@ -192,12 +192,13 @@ export function ReelStage({
     else togglePlay()
   }
 
+  const titleFilter = clip.id === 'factory' || clip.id === 'simulator-sizzle' ? 'url(#reel-accents)' : undefined
   const width = `min(78vw, 100%, ${cardWidth}px)`
 
   return (
     <section ref={stageRef} aria-label={title} className={cn('relative isolate', className)}>
       {backdrop === 'glow' ? (
-        <div aria-hidden className="pointer-events-none absolute -inset-x-[18%] -inset-y-[10%] -z-10">
+        <div aria-hidden style={{ filter: titleFilter }} className="pointer-events-none absolute -inset-x-[18%] -inset-y-[10%] -z-10">
           <div
             className="absolute inset-0 bg-cover bg-center opacity-[0.22] blur-[90px] saturate-125"
             style={{
@@ -209,7 +210,7 @@ export function ReelStage({
         </div>
       ) : (
         /* Backdrop: the same picture, enlarged and blurred. CSS background so it reads as one slot. */
-        <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden rounded-[28px] bg-surface-overlay">
+        <div aria-hidden style={{ filter: titleFilter }} className="absolute inset-0 -z-10 overflow-hidden rounded-[28px] bg-surface-overlay">
           <div
             className="absolute inset-[-12%] scale-110 bg-cover bg-center opacity-60 blur-2xl saturate-150 transition-opacity duration-300"
             style={{ backgroundImage: `url(${clip.poster})`, opacity: playing ? 0 : undefined }}
@@ -235,6 +236,7 @@ export function ReelStage({
             key={clip.id}
             ref={videoRef}
             className="absolute inset-0 h-full w-full cursor-pointer object-cover"
+            style={{ filter: titleFilter }}
             poster={clip.poster}
             muted={muted}
             playsInline

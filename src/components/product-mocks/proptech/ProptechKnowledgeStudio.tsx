@@ -69,7 +69,7 @@ function KnowledgeGraph({ assemble = 1 }: { assemble?: number }) {
             y1={na.y}
             x2={nb.x}
             y2={nb.y}
-            stroke="rgba(124,58,237,0.22)"
+            stroke="color-mix(in srgb, var(--visual-plum) 35%, transparent)"
             strokeWidth={0.6}
             pathLength={1}
             strokeDasharray={drawn < 1 ? 1 : undefined}
@@ -93,17 +93,17 @@ function KnowledgeGraph({ assemble = 1 }: { assemble?: number }) {
               n.id === 'canonical'
                 ? 'url(#graphGrad)'
                 : n.id === 'rag'
-                  ? 'rgba(45,212,191,0.35)'
-                  : 'rgba(124,58,237,0.18)'
+                  ? 'color-mix(in srgb, var(--visual-gold) 30%, transparent)'
+                  : 'color-mix(in srgb, var(--visual-plum) 12%, transparent)'
             }
-            stroke={n.id === 'canonical' ? 'var(--violet)' : 'rgba(124,58,237,0.35)'}
+            stroke={n.id === 'canonical' ? 'var(--visual-plum)' : 'color-mix(in srgb, var(--visual-plum) 45%, transparent)'}
             strokeWidth={0.5}
           />
           <text
             x={n.x}
             y={n.y + n.size / 2 + 4}
             textAnchor="middle"
-            className="fill-[rgba(15,15,17,0.55)]"
+            className="fill-ink-secondary"
             style={{ fontSize: 3.2, fontFamily: 'system-ui' }}
           >
             {n.label}
@@ -113,8 +113,8 @@ function KnowledgeGraph({ assemble = 1 }: { assemble?: number }) {
       })}
       <defs>
         <linearGradient id="graphGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#7c3aed" stopOpacity={0.5} />
-          <stop offset="100%" stopColor="#2dd4bf" stopOpacity={0.45} />
+          <stop offset="0%" stopColor="var(--visual-plum)" stopOpacity={0.5} />
+          <stop offset="100%" stopColor="var(--visual-rose)" stopOpacity={0.45} />
         </linearGradient>
       </defs>
     </svg>
@@ -140,7 +140,7 @@ export function ProptechKnowledgeStudio({ graphProgress = 1 }: ProptechKnowledge
               261 canonical
             </Badge>
           </div>
-          <div className="relative flex-1 bg-[radial-gradient(circle_at_30%_20%,rgba(124,58,237,0.06),transparent_55%)] p-4">
+          <div className="relative min-h-0 flex-1 bg-surface-card p-3">
             <KnowledgeGraph assemble={clamp(graphProgress)} />
           </div>
           <div className="grid grid-cols-3 gap-2 border-t border-line-subtle bg-surface-frost px-3 py-2">
@@ -160,7 +160,7 @@ export function ProptechKnowledgeStudio({ graphProgress = 1 }: ProptechKnowledge
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="border-b border-line-subtle px-3 py-2">
             <div className="flex items-center gap-2">
-              <Database className="h-3.5 w-3.5 text-brand-cyan-strong" />
+              <Database className="h-3.5 w-3.5 text-copper" />
               <span className="text-[11px] font-semibold text-ink">Training & canonical answers</span>
             </div>
           </div>
