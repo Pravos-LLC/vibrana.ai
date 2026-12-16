@@ -5,7 +5,7 @@
       <path d="M 0 0 L 10 5 L 0 10 Z" fill="#7c3aed"/>
     </marker>
     <marker id="ml" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#84cc16"/>
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#447710"/>
     </marker>
   </defs>
   <rect x="1" y="1" width="878" height="458" rx="12" fill="#ffffff" stroke="#a8a29e" stroke-opacity="0.5" stroke-width="1.5"/>
@@ -18,11 +18,11 @@
       <path d="M 216 230 H 478" marker-end="url(#mv)"/>
       <path d="M 216 350 C 330 328, 400 274, 484 246" marker-end="url(#mv)"/>
     </g>
-    <text x="350" y="220" font-size="13" fill="#57534e">team</text>
+    <text x="350" y="220" font-size="21" fill="#57534e">team</text>
 
     <!-- ============ client-tier outflow ============ -->
-    <path d="M 652 230 H 754" fill="none" stroke="#84cc16" stroke-width="2" stroke-linecap="round" marker-end="url(#ml)"/>
-    <text x="686" y="216" font-size="13" fill="#57534e">client</text>
+    <path d="M 652 230 H 754" fill="none" stroke="#447710" stroke-width="2" stroke-linecap="round" marker-end="url(#ml)"/>
+    <text x="671" y="216" font-size="21" fill="#57534e">client</text>
 
     <!-- ============ workspaces (left), each with its own gated loop ============ -->
     <!-- workspace 1 -->
@@ -31,8 +31,8 @@
       <circle cx="34" cy="40" r="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
       <path d="M 22 62 a 12 12 0 0 1 24 0" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round"/>
       <path d="M 120.9 35.8 A 18 18 0 1 0 120.9 48.2" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
-      <path d="M 122 34 L 130 42 L 122 50 L 114 42 Z" fill="#ffffff" stroke="#84cc16" stroke-width="2" stroke-linejoin="round"/>
-      <circle cx="122" cy="42" r="2.5" fill="#84cc16"/>
+      <path d="M 122 34 L 130 42 L 122 50 L 114 42 Z" fill="#ffffff" stroke="#447710" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="122" cy="42" r="2.5" fill="#447710"/>
       <path d="M 29.5 72 v -3.5 a 3.5 3.5 0 0 1 7 0 v 3.5" fill="none" stroke="#57534e" stroke-width="1.5"/>
       <rect x="26" y="72" width="14" height="10" rx="2" fill="#ffffff" stroke="#57534e" stroke-width="1.5"/>
     </g>
@@ -42,11 +42,11 @@
       <circle cx="34" cy="40" r="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
       <path d="M 22 62 a 12 12 0 0 1 24 0" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round"/>
       <path d="M 120.9 35.8 A 18 18 0 1 0 120.9 48.2" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
-      <path d="M 122 34 L 130 42 L 122 50 L 114 42 Z" fill="#ffffff" stroke="#84cc16" stroke-width="2" stroke-linejoin="round"/>
-      <circle cx="122" cy="42" r="2.5" fill="#84cc16"/>
+      <path d="M 122 34 L 130 42 L 122 50 L 114 42 Z" fill="#ffffff" stroke="#447710" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="122" cy="42" r="2.5" fill="#447710"/>
       <path d="M 29.5 72 v -3.5 a 3.5 3.5 0 0 1 7 0 v 3.5" fill="none" stroke="#57534e" stroke-width="1.5"/>
       <rect x="26" y="72" width="14" height="10" rx="2" fill="#ffffff" stroke="#57534e" stroke-width="1.5"/>
-      <text x="48" y="81" font-size="13" fill="#57534e">private</text>
+      <text x="48" y="81" font-size="21" fill="#57534e">private</text>
     </g>
     <!-- workspace 3 -->
     <g transform="translate(56,300)">
@@ -54,8 +54,8 @@
       <circle cx="34" cy="40" r="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
       <path d="M 22 62 a 12 12 0 0 1 24 0" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round"/>
       <path d="M 120.9 35.8 A 18 18 0 1 0 120.9 48.2" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
-      <path d="M 122 34 L 130 42 L 122 50 L 114 42 Z" fill="#ffffff" stroke="#84cc16" stroke-width="2" stroke-linejoin="round"/>
-      <circle cx="122" cy="42" r="2.5" fill="#84cc16"/>
+      <path d="M 122 34 L 130 42 L 122 50 L 114 42 Z" fill="#ffffff" stroke="#447710" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="122" cy="42" r="2.5" fill="#447710"/>
       <path d="M 29.5 72 v -3.5 a 3.5 3.5 0 0 1 7 0 v 3.5" fill="none" stroke="#57534e" stroke-width="1.5"/>
       <rect x="26" y="72" width="14" height="10" rx="2" fill="#ffffff" stroke="#57534e" stroke-width="1.5"/>
     </g>
@@ -68,16 +68,16 @@
       <path d="M 0 -22 L -20 8 M 0 -22 L 20 8 M -20 8 L 0 20 M 20 8 L 0 20" fill="none" stroke="#a8a29e" stroke-width="1.25" stroke-opacity="0.7"/>
       <circle cx="0" cy="-22" r="3.5" fill="#7c3aed"/>
       <circle cx="-20" cy="8" r="3.5" fill="#7c3aed"/>
-      <circle cx="20" cy="8" r="3.5" fill="#84cc16"/>
+      <circle cx="20" cy="8" r="3.5" fill="#447710"/>
       <circle cx="0" cy="20" r="3.5" fill="#7c3aed"/>
-      <text x="0" y="112" font-size="15" font-weight="600" fill="#0a0a0a" text-anchor="middle">team brain</text>
+      <text x="0" y="122" font-size="22" font-weight="600" fill="#0a0a0a" text-anchor="middle">team brain</text>
     </g>
 
     <!-- ============ client (right) ============ -->
     <g transform="translate(802,230)">
-      <circle cx="0" cy="0" r="24" fill="#ffffff" stroke="#84cc16" stroke-width="2"/>
-      <circle cx="0" cy="-7" r="7" fill="none" stroke="#84cc16" stroke-width="1.5"/>
-      <path d="M -10 10 a 10 10 0 0 1 20 0" fill="none" stroke="#84cc16" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="24" fill="#ffffff" stroke="#447710" stroke-width="2"/>
+      <circle cx="0" cy="-7" r="7" fill="none" stroke="#447710" stroke-width="1.5"/>
+      <path d="M -10 10 a 10 10 0 0 1 20 0" fill="none" stroke="#447710" stroke-width="1.5" stroke-linecap="round"/>
     </g>
   </g>
 </svg>

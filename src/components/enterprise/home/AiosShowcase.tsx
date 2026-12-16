@@ -60,14 +60,21 @@ export function AiosShowcase({ eyebrow, title, subtitle, points, openSource, cta
           </RevealItem>
         </div>
         <RevealItem>
-          <PublicDemoImg
-            src="/brand/aios/workspace-brain-loop.svg"
-            width={880}
-            height={460}
-            loading="lazy"
-            className="mx-auto w-full max-w-2xl rounded-xl bg-white"
-            alt="AIOS workspaces keep private work separate, contribute to one shared team brain and share selected work with a client."
-          />
+          <figure className="mx-auto max-w-2xl">
+            <PublicDemoImg
+              src="/brand/aios/workspace-brain-loop.svg"
+              width={880}
+              height={460}
+              loading="lazy"
+              className="mx-auto w-full max-w-2xl rounded-xl bg-white"
+              alt="AIOS workspaces keep private work separate, contribute to one shared team brain and share selected work with a client."
+            />
+            <figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-sm text-ink-secondary sm:hidden">
+              <span>Private workspace</span>
+              <span>Team brain</span>
+              <span>Client</span>
+            </figcaption>
+          </figure>
         </RevealItem>
       </RevealGroup>
       <RevealGroup className="mt-10 grid gap-10 md:grid-cols-2 md:gap-8">

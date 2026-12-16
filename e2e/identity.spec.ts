@@ -86,12 +86,28 @@ test.describe('touch artwork', () => {
     await expect.poll(frame).not.toBe(first)
     await canvas.tap()
     await expect(page.locator('.harmonic-art')).toHaveAttribute('aria-pressed', 'true')
-    // Give the worker a chance to deliver a frame already in flight.
-    await page.waitForTimeout(350)
     const held = await frame()
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await expect(page.locator('.harmonic-art')).toBeDisabled()
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await expect(page.locator('.harmonic-art')).toBeEnabled()
     await page.waitForTimeout(400)
     expect(await frame()).toBe(held)
     await canvas.tap()
     await expect.poll(frame).not.toBe(held)
   })
+})
+
+test('the selected simulator sector and pace stand out on Midnight', async ({ page, context, baseURL }) => {
+  await context.addCookies([{ url: baseURL!, name: 'vibrana-theme', value: 'dark' }])
+  await page.goto('/ai-transformation/simulator')
+  const choices = page.locator('#try-it button[aria-pressed="true"]')
+  await expect(choices).toHaveCount(2)
+  for (const choice of await choices.all()) {
+    const [border, panel] = await choice.evaluate(el => [
+      getComputedStyle(el).borderTopColor,
+      getComputedStyle(el.closest('[role="region"]')!).backgroundColor,
+    ])
+    expect(contrast(border, panel)).toBeGreaterThanOrEqual(3)
+  }
 })

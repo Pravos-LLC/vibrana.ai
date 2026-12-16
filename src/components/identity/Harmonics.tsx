@@ -15,7 +15,9 @@ export function Harmonics() {
     let hovered = false
     let paused = false
     let visible = false
-    let phase = 1500
+    // The worker can be a frame ahead of the screen. Hold the last visible phase.
+    let painted = 1500
+    let phase = painted
     let last = 0
     let frame = 0
     let worker: Worker | undefined
@@ -25,6 +27,7 @@ export function Harmonics() {
       const paper = document.documentElement.dataset.theme !== 'dark'
       if (!worker) {
         draw(context, phase, paper)
+        painted = phase
         return
       }
       // Allow at most one frame in flight. Coalesce a resize, theme change or pause.
@@ -43,6 +46,7 @@ export function Harmonics() {
           if (!pending) {
             context.clearRect(0, 0, 715, 416)
             context.drawImage(data, 0, 0, 715, 416)
+            painted = phase
           }
           data.close()
           if (pending) {
@@ -74,7 +78,7 @@ export function Harmonics() {
       last = 0
       control.disabled = reduce.matches
       if (!visible || document.hidden) return
-      if (reduce.matches) phase = 1500
+      phase = painted
       paint()
       if (!reduce.matches && !hovered && !paused) frame = requestAnimationFrame(advance)
     }
