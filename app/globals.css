@@ -573,12 +573,24 @@ button:focus-visible {
   --visual-rose: #963f54;
   --visual-gold: #96521d;
   --visual-ink: #191529;
+  --status-met: #18573f;
+  --status-met-bg: #e3f1e9;
+  --status-partial: #803e0b;
+  --status-partial-bg: #faebd7;
+  --status-gap: #99303e;
+  --status-gap-bg: #fae5e5;
 }
 [data-theme="dark"] {
   --visual-plum: #cbb0f7;
   --visual-rose: #ffa99e;
   --visual-gold: #ffd295;
   --visual-ink: #fff8ed;
+  --status-met: #a2e4c5;
+  --status-met-bg: #203432;
+  --status-partial: #ffd295;
+  --status-partial-bg: #3b2b25;
+  --status-gap: #ffb5b0;
+  --status-gap-bg: #412432;
 }
 :root, [data-theme] {
   --visual-gradient: linear-gradient(105deg, var(--visual-plum), var(--visual-rose), var(--visual-gold));
