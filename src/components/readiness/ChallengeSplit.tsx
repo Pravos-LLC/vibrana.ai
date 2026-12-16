@@ -36,7 +36,7 @@ export function ChallengeSplit({ segments, ariaLabel }: { segments: readonly { v
             onMouseLeave={() => setActive(null)}
             onFocus={() => setActive(i)}
             onBlur={() => setActive(null)}
-            className="flex items-baseline gap-3 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-brand-violet/40"
+            className="flex items-baseline gap-3 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span aria-hidden className={`mt-1 inline-block h-2.5 w-2.5 flex-none translate-y-[-1px] rounded-full ${RAMP[i]}`} />
             <span className="tabular font-display text-3xl font-semibold tracking-tight text-ink">{s.value}%</span>

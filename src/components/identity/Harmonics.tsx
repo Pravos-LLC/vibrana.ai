@@ -64,6 +64,9 @@ export function Harmonics() {
     const context = canvas?.getContext('2d')
     if (!canvas || !context) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const control = canvas.parentElement as HTMLButtonElement
+    let hovered = false
+    let paused = false
     let visible = false
     let phase = 1500
     let last = 0
@@ -78,10 +81,11 @@ export function Harmonics() {
     const update = () => {
       cancelAnimationFrame(frame)
       last = 0
+      control.disabled = reduce.matches
       if (!visible || document.hidden) return
       if (reduce.matches) phase = 1500
       paint()
-      if (!reduce.matches && !canvas.matches(':hover')) frame = requestAnimationFrame(advance)
+      if (!reduce.matches && !hovered && !paused) frame = requestAnimationFrame(advance)
     }
     const size = new ResizeObserver(() => {
       const scale = Math.min(1.6, Math.max(1, (canvas.clientWidth * Math.max(1.3, devicePixelRatio)) / 715))
@@ -100,8 +104,18 @@ export function Harmonics() {
     size.observe(canvas)
     const events = new AbortController()
     const options = { signal: events.signal }
-    canvas.addEventListener('pointerenter', update, options)
-    canvas.addEventListener('pointerleave', update, options)
+    const hover = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return
+      hovered = event.type === 'pointerenter'
+      update()
+    }
+    control.addEventListener('pointerenter', hover, options)
+    control.addEventListener('pointerleave', hover, options)
+    control.addEventListener('click', () => {
+      paused = !paused
+      control.setAttribute('aria-pressed', String(paused))
+      update()
+    }, options)
     document.addEventListener('visibilitychange', update, options)
     reduce.addEventListener('change', update, options)
     return () => {
@@ -113,6 +127,8 @@ export function Harmonics() {
     }
   }, [])
   return (
-    <canvas ref={ref} aria-hidden="true" width={715} height={416} className="block aspect-[715/416] w-full" />
+    <button type="button" aria-label="Pause harmonic animation" aria-pressed="false" className="block w-full cursor-pointer disabled:cursor-default">
+      <canvas ref={ref} aria-hidden="true" width={715} height={416} className="block aspect-[715/416] w-full" />
+    </button>
   )
 }

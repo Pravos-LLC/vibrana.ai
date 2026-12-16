@@ -43,6 +43,6 @@ Check hands, expression, line continuity and cropping at the actual display size
 
 ## Motion and verification
 
-[Harmonics](src/components/identity/Harmonics.tsx) shares a slow phase across three groups of curves. Hover holds the current frame. Leaving resumes from the same position. Hidden tabs and offscreen artwork stop drawing. Reduced motion gives a static composition. The client marquee also pauses on hover and focus. Preserve playback controls on actual video.
+[Harmonics](src/components/identity/Harmonics.tsx) shares a slow phase across three groups of curves. Hover holds the current frame. Leaving resumes from the same position. Tap the artwork or use Space or Enter to hold it until a second activation. Hidden tabs and offscreen artwork stop drawing. Reduced motion gives a static composition. The client marquee also pauses on hover and focus. Preserve playback controls on actual video.
 
 Check light and dark at mobile and desktop widths. Follow both service actions, open the product previews, change theme, try the mobile menu and check reduced motion. Compare rendered headings, body text, links, controls, imagery and routes against the previous build. Run lint, type checking, the theme guardrail, tests with coverage and the production build.

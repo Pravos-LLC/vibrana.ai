@@ -23,7 +23,7 @@ const MORE = SECTOR_IDS.filter((id) => !SANDBOX_SECTORS.includes(id))
 const chip = (on: boolean) =>
   cn(
     'inline-flex min-h-9 items-center rounded-full border px-3.5 py-1.5 type-sm transition-[border-color,background-color,color,transform] duration-150 ease-out active:scale-[0.97]',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-violet',
+    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
     on ? 'border-brand-violet bg-[rgba(124,58,237,0.09)] text-ink' : 'border-line text-ink-secondary hover:border-line-strong hover:text-ink',
   )
 

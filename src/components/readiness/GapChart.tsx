@@ -106,7 +106,7 @@ export function GapChart({ title, subtitle, legend, tableToggle, chartToggle, co
                       onMouseLeave={() => setActive(null)}
                       onFocus={() => setActive(r.label)}
                       onBlur={() => setActive(null)}
-                      className="grid gap-2 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-brand-violet/30 md:grid-cols-[minmax(0,15rem)_1fr] md:items-center md:gap-6"
+                      className="grid gap-2 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring md:grid-cols-[minmax(0,15rem)_1fr] md:items-center md:gap-6"
                     >
                       <div className={`text-sm leading-5 transition-colors ${on ? 'text-ink' : 'text-ink-secondary'}`}>{r.label}</div>
                       <div className="relative mx-9 h-10">

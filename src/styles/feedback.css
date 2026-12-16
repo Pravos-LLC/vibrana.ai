@@ -8,9 +8,12 @@
    is not rendered on this route.
    --------------------------------------------------------------------------- */
 .fb-scope {
-  --surface-base: #0a0a0b;
-  --surface-raised: #111114;
-  --surface-overlay: #18181b;
+  --copper: #ffd5ae;
+  --ring: 208 179 255;
+  --violet-strong: #d0b3ff;
+  --surface-base: #100e1b;
+  --surface-raised: #1b1729;
+  --surface-overlay: #262036;
   --surface-card: rgba(255, 255, 255, 0.03);
   --surface-card-hover: rgba(255, 255, 255, 0.06);
   --surface-frost: rgba(15, 15, 20, 0.72);
@@ -181,16 +184,6 @@
   .fb-slide, .fb-slide-img, .fb-backdrop, .fb-credit, .fb-dots-glow, .fb-card { transition: none; }
   .fb-slide[data-active='true'] .fb-slide-img { transform: none; }
   .fb-dots-glow { display: none; }
-}
-
-/* The glass primary button ships a dark-violet label for light surfaces. On this forced-dark
-   route it would be near-invisible, so flip the label and strengthen the wash. */
-.fb-scope.prism-light .btn-primary,
-.fb-scope .prism-light .btn-primary {
-  --g-text: #f5f3ff;
-  --g-edge: rgba(167, 139, 250, 0.55);
-  --g-bg: linear-gradient(135deg, rgba(124, 58, 237, 0.5), rgba(59, 130, 246, 0.38) 50%, rgba(45, 212, 191, 0.4));
-  --g-bg-hover: linear-gradient(135deg, rgba(124, 58, 237, 0.65), rgba(59, 130, 246, 0.5) 50%, rgba(45, 212, 191, 0.52));
 }
 
 /* ---------------------------------------------------------------------------

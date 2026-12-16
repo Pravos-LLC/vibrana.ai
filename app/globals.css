@@ -351,7 +351,7 @@
 
 /* Accessibility - Focus States */
 *:focus-visible {
-  outline: 2px solid var(--violet);
+  outline: 2px solid rgb(var(--ring));
   outline-offset: 4px;
   border-radius: 2px;
 }
@@ -364,7 +364,7 @@
 /* Ensure links and buttons have visible focus */
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--violet);
+  outline: 2px solid rgb(var(--ring));
   outline-offset: 4px;
 }
 
@@ -693,7 +693,6 @@ button:focus-visible {
   gap: 0.5rem;
   padding: 0.625rem 1.25rem;
   font-family: var(--font-body), -apple-system, sans-serif;
-  font-size: 0.875rem;
   color: var(--surface-base);
   background: var(--copper);
   border: 1px solid transparent;
@@ -1064,8 +1063,8 @@ button:focus-visible {
 .prism-light .input:focus,
 .prism-light .select:focus,
 .prism-light .textarea:focus {
-  border-color: rgba(124, 58, 237, 0.5);
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+  border-color: rgb(var(--ring));
+  box-shadow: 0 0 0 2px rgb(var(--ring));
   background: var(--surface-base);
 }
 .prism-light .input:disabled,
@@ -1103,6 +1102,7 @@ button:focus-visible {
    =========================================================================== */
 [data-theme="dark"] {
   --copper: #ffd5ae;
+  --ring: 208 179 255;
   --violet-strong: #d0b3ff;
   --blue-strong: #a3c6ff;
   --cyan-strong: #84ddcf;
@@ -1150,6 +1150,7 @@ button:focus-visible {
    ancestor; on a light page the :root values already apply. Tokens only: Tailwind `dark:`
    utilities still follow the nearest dark ancestor. */
 [data-theme="dark"] [data-theme="light"] {
+  --ring: 103 65 162;
   --copper: #8e3f22;
   --violet-strong: #6741a2;
   --blue-strong: #264f92;

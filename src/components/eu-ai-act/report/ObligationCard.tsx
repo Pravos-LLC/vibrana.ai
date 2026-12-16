@@ -69,7 +69,7 @@ export function ObligationCard({ row }: { row: ReportRow }) {
           aria-expanded={open}
           aria-controls={panel}
           onClick={() => setOpen((v) => !v)}
-          className="flex w-full items-center justify-between gap-4 px-6 py-3.5 text-left text-sm font-medium text-ink-secondary transition-colors duration-150 hover:bg-surface-raised hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-violet md:px-8"
+          className="flex w-full items-center justify-between gap-4 px-6 py-3.5 text-left text-sm font-medium text-ink-secondary transition-colors duration-150 hover:bg-surface-raised hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring md:px-8"
         >
           {open ? R.labels.hideLaw : R.labels.readLaw}
           <ChevronDown className={cn('h-4 w-4 transition-transform duration-200 ease-out motion-reduce:transition-none', open && 'rotate-180')} aria-hidden />
