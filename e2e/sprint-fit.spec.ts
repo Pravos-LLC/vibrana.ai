@@ -481,7 +481,7 @@ test('theme toggle keeps the intro and unanswered controls readable in dark mode
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   await page.getByRole('button', { name: 'Start my assessment' }).first().click()
   const overview = page.locator('aside').filter({ has: page.getByRole('heading', { name: 'What you’ll cover' }) })
-  await expect(overview).toHaveCSS('background-color', 'rgb(17, 17, 20)')
+  await expect(overview).toHaveCSS('background-color', 'rgb(27, 23, 41)')
   const radio = page.getByRole('radio', { name: 'An idea', exact: true })
   await expect(radio).toHaveCSS('border-top-color', 'rgba(250, 250, 252, 0.78)')
   await radio.focus()

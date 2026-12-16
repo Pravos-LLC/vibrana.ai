@@ -29,7 +29,7 @@ export function ProductAppShell({
   className,
 }: ProductAppShellProps) {
   return (
-    <div className={cn('flex h-full w-full min-h-0 bg-surface-base text-ink', className)}>
+    <div data-theme="light" className={cn('mock-screen flex h-full w-full min-h-0 bg-surface-base text-ink', className)}>
       {/* sidebar */}
       <aside className="flex w-[52px] shrink-0 flex-col items-center gap-1 border-r border-line-subtle bg-surface-raised py-3">
         <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg bg-(image:--gradient-prism) text-[10px] font-bold text-white">

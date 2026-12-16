@@ -55,3 +55,43 @@ test('the offer gallery resumes after changing motion preference during a touch 
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await expect.poll(position, { timeout: 2500 }).toBeGreaterThan(held)
 })
+
+test('the insurtech preview keeps its call score readable in Midnight', async ({ page, context, baseURL }) => {
+  await context.addCookies([{ url: baseURL!, name: 'vibrana-theme', value: 'dark' }])
+  await page.goto('/case-studies/previews/insurtech-qa-knowledge-base/live-call-qa')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  const score = page.getByText('82', { exact: true }).first()
+  await expect(score).toBeVisible()
+  const [ink, card] = await score.evaluate(el => [
+    getComputedStyle(el).color,
+    getComputedStyle(el.parentElement!).backgroundColor,
+  ])
+  expect(contrast(ink, card)).toBeGreaterThanOrEqual(4.5)
+})
+
+test.describe('touch artwork', () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } })
+
+  test('tapping holds a drawn frame and resumes it', async ({ page }) => {
+    await page.goto('/')
+    const canvas = page.locator('.identity-opening canvas')
+    const frame = () => canvas.evaluate((el: HTMLCanvasElement) => {
+      const pixels = el.getContext('2d')!.getImageData(0, 0, el.width, el.height).data
+      let ink = 0
+      for (let i = 3; i < pixels.length; i += 64) ink += pixels[i]
+      return ink
+    })
+    await expect.poll(frame).toBeGreaterThan(0)
+    const first = await frame()
+    await expect.poll(frame).not.toBe(first)
+    await canvas.tap()
+    await expect(page.locator('.harmonic-art')).toHaveAttribute('aria-pressed', 'true')
+    // Give the worker a chance to deliver a frame already in flight.
+    await page.waitForTimeout(350)
+    const held = await frame()
+    await page.waitForTimeout(400)
+    expect(await frame()).toBe(held)
+    await canvas.tap()
+    await expect.poll(frame).not.toBe(held)
+  })
+})

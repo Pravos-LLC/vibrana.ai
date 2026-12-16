@@ -30,7 +30,7 @@ export function MacBookFrame({ children, url, className, label }: MacBookFramePr
       />
       <div className="overflow-hidden rounded-[1.25rem] border border-line-subtle bg-[#1a1a1c] p-[10px] shadow-2xl ring-1 ring-black/10">
         {/* screen bezel */}
-        <div className="overflow-hidden rounded-[0.65rem] border border-black/20 bg-surface-base">
+        <div data-theme="light" className="mock-screen overflow-hidden rounded-[0.65rem] border border-black/20 bg-surface-base">
           {/* menu bar */}
           <div className="flex items-center gap-2 border-b border-line-subtle bg-surface-frost px-3 py-2 backdrop-blur-md">
             <span className="flex gap-1.5" aria-hidden>

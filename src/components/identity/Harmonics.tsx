@@ -127,7 +127,7 @@ export function Harmonics() {
       type="button"
       aria-label="Pause harmonic animation"
       aria-pressed="false"
-      className="block w-full cursor-pointer disabled:cursor-default"
+      className="harmonic-art relative block w-full cursor-pointer disabled:cursor-default"
     >
       <canvas
         ref={ref}
