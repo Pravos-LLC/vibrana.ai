@@ -102,7 +102,7 @@ export function ProofSection() {
               <span
                 aria-hidden
                 className={cn(
-                  'absolute inset-x-6 bottom-0 h-0.5 origin-left rounded-full bg-brand-violet transition-transform duration-500',
+                  'absolute inset-x-6 bottom-0 h-0.5 origin-left rounded-full bg-brand-violet-strong transition-transform duration-500',
                   on ? 'scale-x-100' : 'scale-x-0',
                 )}
                 style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}

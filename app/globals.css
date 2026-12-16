@@ -1105,6 +1105,7 @@ button:focus-visible {
    =========================================================================== */
 [data-theme="dark"] {
   --copper: #ffd5ae;
+  --violet: #8354cd;
   --ring: 208 179 255;
   --violet-strong: #d0b3ff;
   --blue-strong: #a3c6ff;
@@ -1153,6 +1154,7 @@ button:focus-visible {
    ancestor; on a light page the :root values already apply. Tokens only: Tailwind `dark:`
    utilities still follow the nearest dark ancestor. */
 [data-theme="dark"] [data-theme="light"] {
+  --violet: #6741a2;
   --ring: 103 65 162;
   --copper: #8e3f22;
   --violet-strong: #6741a2;

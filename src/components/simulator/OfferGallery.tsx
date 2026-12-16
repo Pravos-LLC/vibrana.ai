@@ -143,10 +143,11 @@ export function OfferGallery({
       <div className="flex items-center justify-end gap-2">
         <button
           type="button"
-          onClick={() => setPaused((v) => !v)}
+          onClick={() => { if (!reduce) setPaused((v) => !v) }}
+          aria-disabled={reduce}
           aria-label={paused ? h.play : h.pause}
           aria-pressed={paused}
-          className="motion-reduce:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-[border-color,transform] hover:border-brand-violet active:scale-95"
+          className="aria-disabled:cursor-default aria-disabled:opacity-60 inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-[border-color,transform] hover:border-brand-violet active:scale-95"
         >
           {paused ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}
         </button>

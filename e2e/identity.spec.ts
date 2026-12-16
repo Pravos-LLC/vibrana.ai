@@ -130,3 +130,33 @@ test('the simulator action keeps keyboard focus when motion preferences change',
     await expect(action).toBeFocused()
   }
 })
+
+test('the offer gallery retains focus and selection indicators contrast on Midnight', async ({ page, context, baseURL }) => {
+  await context.addCookies([{ url: baseURL!, name: 'vibrana-theme', value: 'dark' }])
+  await page.goto('/ai-transformation/simulator')
+  const pause = page.getByRole('button', { name: 'Pause scrolling', exact: true }).first()
+  await expect(pause).toBeEnabled()
+  await pause.focus()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(pause).toBeDisabled()
+  await expect(pause).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(pause).toHaveAttribute('aria-pressed', 'false')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect(pause).toBeEnabled()
+  await expect(pause).toBeFocused()
+
+  const active = page.locator('button[aria-controls="proof-detail"][aria-pressed="true"]')
+  const [accent, panel] = await active.evaluate(el => [
+    getComputedStyle(el.lastElementChild!).backgroundColor, getComputedStyle(el).backgroundColor,
+  ])
+  expect(contrast(accent, panel)).toBeGreaterThanOrEqual(3)
+  await page.goto('/case-studies/european-proptech-rag')
+  const marker = page.locator('button[aria-current="true"][aria-label^="Show "]').first()
+  // The initial slide selection animates from a translucent inactive dot.
+  await expect(marker).toHaveCSS('background-color', /^rgb\(/)
+  const [ink, surface] = await marker.evaluate(el => [
+    getComputedStyle(el).backgroundColor, getComputedStyle(document.body).backgroundColor,
+  ])
+  expect(contrast(ink, surface)).toBeGreaterThanOrEqual(3)
+})

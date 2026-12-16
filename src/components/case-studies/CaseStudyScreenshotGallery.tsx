@@ -224,7 +224,7 @@ export function CaseStudyArtifactOverview({ studySlug }: { studySlug: string }) 
                     onClick={() => scrollToSlide(i)}
                     className={cn(
                       'h-1.5 rounded-full transition-[width,background-color] duration-200',
-                      i === centerIndex ? 'w-6 bg-brand-violet' : 'w-1.5 bg-line-subtle hover:bg-line',
+                      i === centerIndex ? 'w-6 bg-brand-violet-strong' : 'w-1.5 bg-line-subtle hover:bg-line',
                     )}
                   />
                 ))}
