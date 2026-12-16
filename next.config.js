@@ -45,9 +45,9 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ['framer-motion', 'lucide-react'],
   },
-  async redirects() {
+  async rewrites() {
     // Tabs opened before the identity rollout may lazy-load a film after deployment.
-    // Redirect only those retired URLs, keeping the published files content-addressed.
+    // Resolve retired paths internally. The image optimizer will not follow redirects.
     const previousMedia = [
       '/assets/landing/readiness/readiness-assessment-16x9.43f1ec17.mp4',
       '/assets/landing/readiness/readiness-assessment-16x9.b2cc07e1.webm',
@@ -72,11 +72,13 @@ const nextConfig = {
     ]
     const { assets } = require('./src/landing-media/manifest.json')
     const current = new Map(assets.map(asset => [asset.id, asset.path]))
+    return previousMedia.map(source => {
+      const id = source.slice('/assets/landing/'.length).replace(/\.[a-f0-9]{8}\./, '.')
+      return { source, destination: current.get(id) }
+    })
+  },
+  async redirects() {
     return [
-      ...previousMedia.map(source => {
-        const id = source.slice('/assets/landing/'.length).replace(/\.[a-f0-9]{8}\./, '.')
-        return { source, destination: current.get(id), permanent: false }
-      }),
       // Short link for the AI Transformation Simulator (VIB-430).
       {
         source: '/simulator',

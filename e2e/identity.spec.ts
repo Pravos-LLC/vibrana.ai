@@ -34,12 +34,17 @@ for (const theme of ['light', 'dark']) {
       contrast(await secondary.evaluate((el) => getComputedStyle(el).color), base),
     ).toBeGreaterThanOrEqual(4.5)
     const row = page.locator('.logo-marquee').first()
+    const fade = row.locator('.logo-marquee-fade')
+    await expect(fade).not.toHaveCSS('mask-image', 'none')
     await page.keyboard.press('Tab')
     await row.focus()
     await expect(row).toHaveCSS('mask-image', 'none')
+    await expect(fade).toHaveCSS('mask-image', 'none')
     await expect(row).toHaveCSS('outline-style', 'solid')
     await expect(row.locator('.logo-marquee-track')).toHaveCSS('animation-play-state', 'paused')
 
+    await page.keyboard.press('Tab')
+    await expect(fade).not.toHaveCSS('mask-image', 'none')
     await page.emulateMedia({ reducedMotion: 'reduce' })
     const field = page.getByTestId('ascii-field-canvas')
     await field.scrollIntoViewIfNeeded()
@@ -274,4 +279,14 @@ test('lifting the gallery finger releases the track even with an outside contact
   await page.waitForTimeout(300)
   expect(await position()).toBe(held)
   await expect.poll(position, { timeout: 8000 }).toBeGreaterThan(held)
+})
+
+test('open readiness tabs can still optimize the previous screenshots after rollout', async ({ request }) => {
+  for (const name of ['readiness-question.4fd0aca6.webp', 'readiness-profile.222c5573.webp']) {
+    const image = await request.get('/_next/image', {
+      params: { url: '/assets/landing/readiness/' + name, w: 640, q: 75 },
+    })
+    expect(image.status()).toBe(200)
+    expect(image.headers()['content-type']).toMatch(/^image\//)
+  }
 })
