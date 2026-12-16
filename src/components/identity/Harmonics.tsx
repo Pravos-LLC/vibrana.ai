@@ -76,7 +76,7 @@ export function Harmonics() {
     const update = () => {
       cancelAnimationFrame(frame)
       last = 0
-      control.disabled = reduce.matches
+      control.setAttribute('aria-disabled', String(reduce.matches))
       if (!visible || document.hidden) return
       phase = painted
       paint()
@@ -109,6 +109,7 @@ export function Harmonics() {
     control.addEventListener(
       'click',
       () => {
+        if (reduce.matches) return
         paused = !paused
         control.setAttribute('aria-pressed', String(paused))
         update()
@@ -131,14 +132,14 @@ export function Harmonics() {
       type="button"
       aria-label="Pause harmonic animation"
       aria-pressed="false"
-      className="harmonic-art relative block w-full cursor-pointer disabled:cursor-default"
+      className="harmonic-art relative block w-full cursor-pointer aria-disabled:cursor-default"
     >
       <canvas
         ref={ref}
         aria-hidden="true"
         width={715}
         height={416}
-        className="block aspect-[715/416] w-full"
+        className="block h-auto aspect-[715/416] w-full"
       />
     </button>
   )
