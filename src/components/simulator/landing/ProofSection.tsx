@@ -3,7 +3,8 @@ import { PublicDemoImg } from '@/src/components/PublicDemoImage'
 
 /* eslint-disable @next/next/no-img-element -- small static brand marks at fixed heights */
 import { useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
+import { useHydratedReducedMotion } from '@/src/components/prism/motion/useHydratedReducedMotion'
 import { ExternalLink } from 'lucide-react'
 import { Eyebrow, Section, SectionHeader } from '@/src/components/prism'
 import { RedactedLogo } from '@/src/components/proof/AnonymizedMark'
@@ -59,7 +60,7 @@ function DeliveredRow() {
  * The "delivered at" rows are a separate claim and keep their own label underneath.
  */
 export function ProofSection() {
-  const reduce = useReducedMotion()
+  const reduce = useHydratedReducedMotion()
   const [active, setActive] = useState(0)
   const current = ENTRIES[active]
 

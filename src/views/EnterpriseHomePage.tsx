@@ -1,6 +1,8 @@
 'use client'
 
 import React from 'react'
+import { Harmonics } from '@/src/components/identity/Harmonics'
+import { TeamStrip } from '@/src/components/identity/TeamStrip'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, AlertTriangle, Workflow, TrendingDown, ClipboardCheck, Network, GraduationCap, Cpu } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
@@ -27,7 +29,7 @@ import {
   METHODOLOGY_LINKS,
   PHASE_MEDIA,
 } from '@/src/enterprise-home-content'
-import { AsciiField, Button, Card, CountUp, Eyebrow, FloatingCards, GradientText, IconBox, MarkerCircle, RevealBlock, RevealGroup, RevealItem, SectionHeader, Section, WaveField, type FloatingCardsTile } from '@/src/components/prism'
+import { AsciiField, Button, Card, CountUp, Eyebrow, GradientText, IconBox, MarkerCircle, RevealBlock, RevealGroup, RevealItem, SectionHeader, Section, WaveField } from '@/src/components/prism'
 import { getImagery } from '@/src/imagery-manifest'
 import { LogoRow } from '@/src/components/proof/LogoRow'
 import { FeaturedCaseStudyCard } from '@/src/components/enterprise/home/FeaturedCaseStudyCard'
@@ -68,17 +70,6 @@ const problemIcons = [Workflow, AlertTriangle, TrendingDown] as const
 const methodologyIcons = [ClipboardCheck, Network, GraduationCap, Cpu] as const
 const methodologyTints = ['violet', 'blue', 'emerald', 'cyan'] as const
 
-// Orchid-language homepage imagery from the catalog (public/assets/imagery/homepage).
-// Round 2 (JE, 2026-10-03): four tiles, not six, two of them people, and they move
-// only with scroll, each at its own depth.
-const HERO_FLOATING_TILES: FloatingCardsTile[] = [
-  // Mixed orientation and scale, after the /ai-build-sprint collage: a tall portrait,
-  // a wide frame, a landscape and two small circles, so the sides read as composed.
-  { src: '/assets/imagery/sprint/sprint-whiteboard-team.webp', width: 'w-[12%] 2xl:w-[15%]', aspect: 'aspect-4/5', top: '4%', left: '3%', rotate: -3, depth: 70, index: 0 },
-  { src: '/assets/imagery/homepage/teams-call-diptych.webp', width: 'w-[15%] 2xl:w-[18%]', aspect: 'aspect-16/10', top: '8%', right: '3%', rotate: 3, depth: 110, index: 3 },
-  { src: '/assets/imagery/homepage/ppl-cafe-laptop.webp', width: 'w-[11%] 2xl:w-[14%]', aspect: 'aspect-3/2', top: '60%', right: '6%', rotate: -2.5, depth: 170, index: 4 },
-]
-
 export interface EnterpriseHomePageProps {
   featuredCaseStudy?: CaseStudy
   /** A second featured study, shown directly below the first with its image on the right. */
@@ -95,8 +86,8 @@ const S = ENTERPRISE_HOME_SECTIONS
 
 // Sampleca6cf3fe07ce's card image: the company-wide call the six-week season ran on.
 const SECOND_CASE_STUDY_IMAGE = {
-  src: '/assets/imagery/case-studies/orion-teams-allhands.webp',
-  alt: 'Over the shoulder of someone on a company-wide video call, a gallery of colleagues from several offices on the laptop screen',
+  src: '/assets/imagery/engraving/call.webp',
+  alt: 'A laptop displaying a team call',
 }
 
 // Engagements with their scene and CTA, matched by title (not array order).
@@ -120,48 +111,46 @@ export default function EnterpriseHomePage({ featuredCaseStudy, secondCaseStudy 
   return (
     <EnterprisePageShell>
       {/* ── HERO ── */}
-      <section className="relative flex flex-col px-6 md:min-h-svh">
-        <WaveField preset="hero" />
-        {/* Tiles live above the logo rows, never behind them. */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-60 top-24 hidden xl:block">
-          <FloatingCards tiles={HERO_FLOATING_TILES} />
+      <section className="relative px-6">
+        <div className="identity-opening mx-auto grid max-w-7xl items-center gap-5 pb-8 pt-28 lg:grid-cols-[1.13fr_1fr] lg:pb-16 lg:pt-36">
+          <div>
+            <motion.div {...heroReveal(0, reduce)}>
+              <Eyebrow gradient="prism">{ENTERPRISE_HERO.eyebrow}</Eyebrow>
+            </motion.div>
+            <motion.h1
+              {...heroReveal(1, reduce)}
+              className="mt-6 max-w-2xl text-4xl font-semibold leading-[1.05] tracking-tight text-ink md:text-6xl"
+            >
+              {ENTERPRISE_HERO.headlinePrefix}
+              <GradientText className="font-serif-accent">{ENTERPRISE_HERO.headlineGradientWord}</GradientText>
+              {ENTERPRISE_HERO.headlineSuffix}
+            </motion.h1>
+            <motion.p
+              {...heroReveal(2, reduce)}
+              className="mt-6 max-w-2xl text-lg leading-7 text-ink-secondary md:text-2xl md:leading-9"
+            >
+              {ENTERPRISE_HERO.subhead}
+            </motion.p>
+
+            <motion.div
+              {...heroReveal(3, reduce)}
+              className="mt-7 flex flex-wrap items-center gap-4"
+            >
+              <span className="inline-flex">
+                <Button href={ENTERPRISE_HERO.primaryCta.href} showArrow>{ENTERPRISE_HERO.primaryCta.text}</Button>
+              </span>
+              <Button href={ENTERPRISE_HERO.secondaryCta.href} variant="secondary">{ENTERPRISE_HERO.secondaryCta.text}</Button>
+            </motion.div>
+          </div>
+          <div className="mx-auto w-full max-w-xl"><Harmonics /></div>
         </div>
-        <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center pb-10 pt-36 text-center md:pt-44">
-          <motion.div {...heroReveal(0, reduce)}>
-            <Eyebrow gradient="prism">{ENTERPRISE_HERO.eyebrow}</Eyebrow>
-          </motion.div>
-          <motion.h1
-            {...heroReveal(1, reduce)}
-            className="mx-auto mt-6 max-w-4xl text-4xl font-semibold leading-[1.05] tracking-tight text-ink md:text-6xl"
-          >
-            {ENTERPRISE_HERO.headlinePrefix}
-            <GradientText className="font-serif-accent">{ENTERPRISE_HERO.headlineGradientWord}</GradientText>
-            {ENTERPRISE_HERO.headlineSuffix}
-          </motion.h1>
-          <motion.p
-            {...heroReveal(2, reduce)}
-            className="mx-auto mt-6 max-w-4xl text-lg leading-7 text-ink-secondary md:text-2xl md:leading-9"
-          >
-            {ENTERPRISE_HERO.subhead}
-          </motion.p>
-
-          <motion.div
-            {...heroReveal(3, reduce)}
-            className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
-          >
-            <span className="hero-cta-ripple">
-              <Button href={ENTERPRISE_HERO.primaryCta.href} showArrow>{ENTERPRISE_HERO.primaryCta.text}</Button>
-            </span>
-            <Button href={ENTERPRISE_HERO.secondaryCta.href} variant="secondary">{ENTERPRISE_HERO.secondaryCta.text}</Button>
-          </motion.div>
-
-        </div>
-
         {/* Full-bleed so the marquee runs edge to edge of the page. */}
         <motion.div {...heroReveal(4, reduce)} className="relative z-10 -mx-6 pb-14 pt-2 md:pb-20">
           <LogoRow />
         </motion.div>
       </section>
+
+      <TeamStrip />
 
       {/* ── PROBLEM STATEMENT ── */}
       <Section container="full" rhythm="large" className="pt-16">
@@ -275,6 +264,7 @@ export default function EnterpriseHomePage({ featuredCaseStudy, secondCaseStudy 
             metrics={featuredCaseStudy.metrics.map((m) => ({ value: String(m.value), label: String(m.label) }))}
             attribution={{ name: caseStudyDisplayName(featuredCaseStudy), role: featuredCaseStudy.vertical, anonymized: featuredCaseStudy.client === null }}
             cta={{ text: S.featuredCaseStudy.cta, href: `/case-studies/${featuredCaseStudy.slug}` }}
+            showProjectTeam={featuredCaseStudy.slug === 'european-proptech-rag'}
             image={img(FEATURED_CASE_STUDY_IMAGE.id, FEATURED_CASE_STUDY_IMAGE.alt)}
           />
         </Section>
@@ -298,8 +288,8 @@ export default function EnterpriseHomePage({ featuredCaseStudy, secondCaseStudy 
       {/* ── ICP ── */}
       <section className="px-6 py-16">
         <FromToSection
-          from={{ eyebrow: S.idealClient.eyebrow, items: IDEAL_CLIENT_PROFILE, image: { src: '/assets/imagery/homepage/fit-from-office.webp', alt: 'Colleagues walking past a wall dashboard of a stalled AI pilot in a large open-plan office' } }}
-          to={{ eyebrow: S.afterTwelveWeeks.eyebrow, items: ENTERPRISE_AFTER_TWELVE_WEEKS, image: { src: '/assets/imagery/homepage/fit-to-office.webp', alt: 'Operations colleagues maintaining an agentic workflow they built, in the same office in warm light' } }}
+          from={{ eyebrow: S.idealClient.eyebrow, items: IDEAL_CLIENT_PROFILE, image: { src: '/assets/imagery/engraving/stone-paper.webp', srcDark: '/assets/imagery/engraving/stone-midnight.webp', alt: 'A stone interrupts one of the parallel lines' } }}
+          to={{ eyebrow: S.afterTwelveWeeks.eyebrow, items: ENTERPRISE_AFTER_TWELVE_WEEKS, image: { src: '/assets/imagery/engraving/hand-paper.webp', srcDark: '/assets/imagery/engraving/hand-midnight.webp', alt: 'A hand lifts a strand above the others' } }}
         />
       </section>
 

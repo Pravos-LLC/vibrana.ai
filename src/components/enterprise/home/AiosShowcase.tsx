@@ -12,7 +12,11 @@ export interface AiosShowcaseProps {
   title: string
   subtitle: string
   /** The two product points, each shown with its real screenshot. */
-  points: { title: string; description: string; screenshot: { src: string; srcDark?: string; alt: string; width: number; height: number } }[]
+  points: {
+    title: string
+    description: string
+    screenshot: { src: string; srcDark?: string; alt: string; width: number; height: number }
+  }[]
   /** The open-source point, rendered as a strip. */
   openSource: { title: string; description: string }
   cta: { text: string; href: string }
@@ -34,19 +38,39 @@ export function AiosShowcase({ eyebrow, title, subtitle, points, openSource, cta
 
   return (
     <div ref={ref}>
-      <RevealGroup className="mx-auto max-w-3xl text-center">
+      <RevealGroup className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+        <div>
+          <RevealItem>
+            <Eyebrow gradient="prism" size="sm">
+              {eyebrow}
+            </Eyebrow>
+          </RevealItem>
+          <RevealItem>
+            <div className="mt-5 flex items-center gap-3 font-display text-5xl tracking-tight">
+              <PublicDemoImg src="/brand/aios-mark.svg" alt="" width={54} height={54} /> AIOS
+            </div>
+            <h2 className="mt-4 font-display text-3xl tracking-tight text-ink md:text-5xl md:leading-[1.1]">
+              {title}
+            </h2>
+          </RevealItem>
+          <RevealItem>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-ink-secondary md:text-lg md:leading-8">
+              {subtitle}
+            </p>
+          </RevealItem>
+        </div>
         <RevealItem>
-          <Eyebrow gradient="prism" size="sm">{eyebrow}</Eyebrow>
-        </RevealItem>
-        <RevealItem>
-          <h2 className="mt-4 font-display text-3xl tracking-tight text-ink md:text-5xl md:leading-[1.1]">{title}</h2>
-        </RevealItem>
-        <RevealItem>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-ink-secondary md:text-lg md:leading-8">{subtitle}</p>
+          <PublicDemoImg
+            src="/brand/aios/workspace-brain-loop.svg"
+            width={880}
+            height={460}
+            loading="lazy"
+            className="mx-auto w-full max-w-2xl rounded-xl bg-white"
+            alt="AIOS workspaces keep private work separate, contribute to one shared team brain and share selected work with a client."
+          />
         </RevealItem>
       </RevealGroup>
-
-      <RevealGroup className="mt-14 grid gap-10 md:grid-cols-2 md:gap-8">
+      <RevealGroup className="mt-10 grid gap-10 md:grid-cols-2 md:gap-8">
         {points.map((point, i) => (
           <motion.div key={point.title} style={{ y: i === 0 ? up : down }}>
             <RevealItem>
@@ -71,7 +95,9 @@ export function AiosShowcase({ eyebrow, title, subtitle, points, openSource, cta
                 />
               ) : null}
               <div className="mt-6 flex items-start gap-4">
-                <span className="text-gradient-prism font-display text-3xl leading-none">{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-gradient-prism font-display text-3xl leading-none">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
                 <div>
                   <h3 className="font-display text-2xl tracking-tight text-ink">{point.title}</h3>
                   <p className="mt-2 text-base leading-7 text-ink-secondary">{point.description}</p>
@@ -84,16 +110,19 @@ export function AiosShowcase({ eyebrow, title, subtitle, points, openSource, cta
 
       <RevealGroup className="mt-14">
         <RevealItem className="flex flex-col gap-6 rounded-2xl border border-line-subtle bg-surface-raised p-6 md:flex-row md:items-center md:p-8">
-          <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl border border-line-subtle bg-surface-base">
-            {/* eslint-disable-next-line @next/next/no-img-element -- small SVG mark */}
-            <PublicDemoImg src="/brand/aios-mark.svg" alt="AIOS" className="h-7 w-7" />
-          </span>
           <div className="flex-1">
             <h3 className="font-display text-xl tracking-tight text-ink">{openSource.title}</h3>
             <p className="mt-1 text-base leading-7 text-ink-secondary">{openSource.description}</p>
             <p className="mt-2 text-xs uppercase tracking-wider text-ink-tertiary">{note}</p>
           </div>
-          <Button href={cta.href} variant="secondary" target="_blank" rel="noopener noreferrer" showArrow className="md:flex-none">
+          <Button
+            href={cta.href}
+            variant="secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+            showArrow
+            className="md:flex-none"
+          >
             {cta.text}
           </Button>
         </RevealItem>

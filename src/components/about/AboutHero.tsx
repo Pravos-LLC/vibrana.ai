@@ -22,20 +22,20 @@ export function AboutHero() {
   // accent near the seam.
   const leftTiles: CollageTile[] = [
     { image: machine[0], position: 'left-[9%] top-[49%]', size: 'w-[50%]', aspect: 'aspect-video', angle: -3.5, z: 'z-6', float: 1, delay: '0s' },
-    { image: machine[7], position: 'left-[5%] top-[20%]', size: 'w-[37%]', aspect: 'aspect-9/16', angle: -2.5, z: 'z-4', float: 3, delay: '0.5s' },
-    { image: machine[1], position: 'right-[9%] bottom-[8%]', size: 'w-[27%]', aspect: 'aspect-square', angle: 2.5, z: 'z-3', float: 2, delay: '0.8s' },
-    { image: machine[4], position: 'right-[7%] top-[calc(2%+100px)]', size: 'w-[16%]', aspect: 'aspect-square rounded-full', angle: 0, z: 'z-5', float: 2, delay: '0.2s' },
+    { image: machine[1], position: 'left-[5%] top-[20%]', size: 'w-[37%]', aspect: 'aspect-9/16', angle: -2.5, z: 'z-4', float: 3, delay: '0.5s' },
+    { image: machine[2], position: 'right-[9%] bottom-[8%]', size: 'w-[27%]', aspect: 'aspect-square', angle: 2.5, z: 'z-3', float: 2, delay: '0.8s' },
+    { image: machine[3], position: 'right-[7%] top-[calc(2%+100px)]', size: 'w-[16%]', aspect: 'aspect-square rounded-full', angle: 0, z: 'z-5', float: 2, delay: '0.2s' },
   ]
 
   // Right / crisis — 5 tiles: dominant (opposite corner from the left's), a
-  // vertical secondary, a small square accent, a companion circle, and the NASA
-  // Earth photo as a circular backdrop.
+  // vertical secondary, a small square accent, a companion circle, and the engraved
+  // Earth as a circular backdrop.
   const rightTiles: CollageTile[] = [
     { image: crisis[0], position: 'left-[8%] bottom-[7%]', size: 'w-[52%]', aspect: 'aspect-video', angle: 2, z: 'z-2', float: 1, delay: '0.3s' },
-    { image: crisis[6], position: 'right-[12%] top-[6%]', size: 'w-[24%]', aspect: 'aspect-3/4', angle: -4, z: 'z-3', float: 2, delay: '0.9s' },
-    { image: crisis[4], position: 'right-[5%] top-[28%]', size: 'w-[19%]', aspect: 'aspect-square', angle: 3, z: 'z-4', float: 3, delay: '1.2s' },
-    { image: crisis[5], position: 'left-[9%] top-[11%]', size: 'w-[9%]', aspect: 'aspect-square rounded-full', angle: 0, z: 'z-5', float: 3, delay: '0.4s' },
-    { image: crisis[8], position: 'right-[4%] bottom-[26%]', size: 'w-[30%]', aspect: 'aspect-square rounded-full', angle: 0, z: 'z-1', float: 1, delay: '0.7s' },
+    { image: crisis[1], position: 'right-[12%] top-[6%]', size: 'w-[24%]', aspect: 'aspect-3/4', angle: -4, z: 'z-3', float: 2, delay: '0.9s' },
+    { image: crisis[2], position: 'right-[5%] top-[28%]', size: 'w-[19%]', aspect: 'aspect-square', angle: 3, z: 'z-4', float: 3, delay: '1.2s' },
+    { image: crisis[3], position: 'left-[9%] top-[11%]', size: 'w-[9%]', aspect: 'aspect-square rounded-full', angle: 0, z: 'z-5', float: 3, delay: '0.4s' },
+    { image: crisis[4], position: 'right-[4%] bottom-[26%]', size: 'w-[30%]', aspect: 'aspect-square rounded-full', angle: 0, z: 'z-1', float: 1, delay: '0.7s' },
   ]
 
   return (

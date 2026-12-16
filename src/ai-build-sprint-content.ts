@@ -208,7 +208,7 @@ export const SPRINT_TRACKS: readonly SprintTrackCard[] = [
     outcome: 'Take a prototype to production, or build a new product.',
     media: { video: 'build-sprint/team/john-workshop-16x9' },
     dayTen: 'On day 10: a product real users have already tried.',
-    leads: [{ name: 'John Ellison', photo: '/assets/team/john-ellison.webp' }],
+    leads: [{ name: 'John Ellison', photo: '/assets/team/portraits/avatar/john-ellison.webp' }],
     ledBy: 'Led by John Ellison',
   },
   {
@@ -217,7 +217,7 @@ export const SPRINT_TRACKS: readonly SprintTrackCard[] = [
     outcome: 'Agents take the repeat work. Your people stay in charge.',
     media: { video: 'build-sprint/team/abe-plane-16x9' },
     dayTen: 'On day 10: the workflow runs on real work, and your people approve what it does.',
-    leads: [{ name: 'Abe Isleem', photo: '/assets/team/abe-isleem.webp' }],
+    leads: [{ name: 'Abe Isleem', photo: '/assets/team/portraits/abe-isleem.webp' }],
     ledBy: 'Led by Abe Isleem',
   },
   {
@@ -226,7 +226,7 @@ export const SPRINT_TRACKS: readonly SprintTrackCard[] = [
     outcome: 'Clear AI rules your teams can follow, and people ready to approve new AI use.',
     media: { video: 'build-sprint/team/stephan-presenting-16x9' },
     dayTen: 'On day 10: your AI rules in writing, and the people who approve new AI use.',
-    leads: [{ name: 'Stephan Ledain', photo: '/assets/team/stephan-ledain.webp' }],
+    leads: [{ name: 'Stephan Ledain', photo: '/assets/team/portraits/stephan-ledain.webp' }],
     ledBy: 'Led by Stephan Ledain',
   },
   {
@@ -235,7 +235,7 @@ export const SPRINT_TRACKS: readonly SprintTrackCard[] = [
     outcome: 'AI fits the work your teams already do, and they have the skills to use it.',
     media: { landing: 'build-sprint/team/fatma-workshop.webp' },
     dayTen: "On day 10: a working program that fits AI into each team's real work.",
-    leads: [{ name: 'Fatma Ghedira', photo: '/assets/team/fatma-ghedira.webp' }],
+    leads: [{ name: 'Fatma Ghedira', photo: '/assets/team/portraits/fatma-ghedira.webp' }],
     ledBy: 'Led by Fatma Ghedira',
   },
 ]
@@ -316,7 +316,7 @@ export const SPRINT_TEAM = {
   heading: 'The people who build with you.',
   accent: 'build with you',
   members: [
-    { name: 'John Ellison', role: 'Leads Product', line: '16 years building software. Built and exited two companies.', photo: '/assets/team/polaroid/john-ellison.webp', angle: -3 },
+    { name: 'John Ellison', role: 'Leads Product', line: '16 years building software. Built and exited two companies.', photo: '/assets/team/portraits/john-ellison.webp', angle: -3 },
     { name: 'Abe Isleem', role: 'Leads Workflow automation', line: 'Senior AI engineer, 8+ years, formerly at Microsoft.', photo: '/assets/team/polaroid/abe-isleem.webp', angle: -1.5 },
     { name: 'Stephan Ledain', role: 'Leads Governance & policy', line: 'EU AI Act specialist. Founder of AdaptAI.', photo: '/assets/team/polaroid/stephan-ledain.webp', angle: 3 },
     { name: 'Fatma Ghedira', role: 'Leads People & culture', line: 'Organizational psychologist. Has worked with Google, Snapchat and the World Economic Forum.', photo: '/assets/team/polaroid/fatma-ghedira.webp', angle: -2.5 },

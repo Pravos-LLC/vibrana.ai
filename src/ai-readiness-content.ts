@@ -491,8 +491,8 @@ export const READINESS_CLOSING = {
   eyebrow: 'Start with your own profile',
   title: 'See your six areas side by side, then decide where the money goes.',
   body: '24 questions. Your profile on screen when you finish, with the research behind your two lowest areas and the hours AI could free in the workflows you name. If it’s useful, book a 30-minute call to walk through it with us.',
-  // A real Orchid desk scene under the report tablet (scene-desk-wood-b resolves to the public placeholder).
-  scene: { id: 'obj-desk-paddies', alt: '' },
+  // Engraved backdrop for the report tablet.
+  scene: { id: 'engraving-review', alt: '' },
 } as const
 
 export const READINESS_SOURCE_LABELS = {

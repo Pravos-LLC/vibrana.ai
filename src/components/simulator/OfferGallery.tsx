@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Image from '@/src/components/PublicDemoImage'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
+import { useHydratedReducedMotion } from '@/src/components/prism/motion/useHydratedReducedMotion'
 import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react'
 import type { Currency, OfferCard } from '@/src/lib/simulator/types'
 import { formatMoney, formatMoneyRange } from '@/src/lib/simulator/format'
@@ -60,7 +61,7 @@ export function OfferGallery({
   media?: boolean
 }) {
   const track = useRef<HTMLUListElement>(null)
-  const reduce = useReducedMotion()
+  const reduce = useHydratedReducedMotion()
   const [paused, setPaused] = useState(false)
   const holds = useRef({ hover: false, focus: false, touch: false, manual: false, visible: false })
   const hold = useRef<number | null>(null)
@@ -130,17 +131,15 @@ export function OfferGallery({
       onTouchEnd={releaseTouchSoon}
     >
       <div className="flex items-center justify-end gap-2">
-        {!reduce && (
-          <button
-            type="button"
-            onClick={() => setPaused((v) => !v)}
-            aria-label={paused ? h.play : h.pause}
-            aria-pressed={paused}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-[border-color,transform] hover:border-brand-violet active:scale-95"
-          >
-            {paused ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={() => setPaused((v) => !v)}
+          aria-label={paused ? h.play : h.pause}
+          aria-pressed={paused}
+          className="motion-reduce:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-[border-color,transform] hover:border-brand-violet active:scale-95"
+        >
+          {paused ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}
+        </button>
         <button type="button" onClick={() => scroll(-1)} aria-label={h.prev} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink transition-[border-color,transform] hover:border-brand-violet active:scale-95">
           <ArrowLeft className="h-4 w-4" aria-hidden />
         </button>

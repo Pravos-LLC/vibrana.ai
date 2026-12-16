@@ -1,9 +1,6 @@
 import { PublicDemoImg } from '@/src/components/PublicDemoImage'
 // Shared renderer for the Open Graph / Twitter share cards (app/**/opengraph-image.tsx).
-// Prism Light: white canvas, Bricolage Grotesque display, one Playfair italic
-// gradient word, the Vibrana mark, and a three-tile film collage from the approved
-// sprint imagery (the About / sprint hero collage idiom).
-//
+// Paper ground, Hanken Grotesk and an embedded italic serif for the share renderer.
 // Server-only: reads fonts and imagery from disk at build time. Satori (ImageResponse)
 // can't decode webp, so the tiles are transcoded to JPEG data URLs with sharp.
 // Literal hex/rgba are used below because Satori renders outside the DOM and cannot
@@ -18,10 +15,10 @@ import { OG_BRAND, type OgCardCopy } from '@/src/og-content'
 export const OG_SIZE = { width: 1200, height: 630 } as const
 
 const ROOT = process.cwd()
-const TEXT_PRIMARY = 'rgba(15,15,17,0.95)'
-const TEXT_TERTIARY = 'rgba(15,15,17,0.48)'
+const TEXT_PRIMARY = '#191529'
+const TEXT_TERTIARY = '#686174'
 // Prism gradient with the deepened light-mode stops used for display gradient text.
-const PRISM_TEXT = 'linear-gradient(135deg, #6d28d9 0%, #2563eb 55%, #0d9488 100%)'
+const PRISM_TEXT = 'linear-gradient(105deg, #34519a, #6741a2 48%, #943d51)'
 
 async function font(file: string) {
   return readFile(join(ROOT, 'src/og/fonts', file))
@@ -42,17 +39,16 @@ async function png(publicPath: string, size: number) {
 }
 
 const TILES = {
-  team: { src: '/assets/imagery/sprint/sprint-whiteboard-team.webp', w: 272, h: 340 },
-  laptop: { src: '/assets/imagery/sprint/sprint-prototype-laptop.webp', w: 270, h: 180 },
-  hourglass: { src: '/assets/imagery/sprint/sprint-hourglass.webp', w: 136, h: 136 },
+  team: { src: '/assets/imagery/engraving/sprint.webp', w: 272, h: 340 },
+  laptop: { src: '/assets/imagery/engraving/keyboard.webp', w: 270, h: 180 },
+  hourglass: { src: '/assets/imagery/engraving/time.webp', w: 136, h: 136 },
 } as const
 
 export async function renderOgCard(copy: OgCardCopy) {
-  const [bricolage, playfairItalic, hanken, mark, team, laptop, hourglass] = await Promise.all([
-    font('BricolageGrotesque-SemiBold.ttf'),
+  const [playfairItalic, hanken, mark, team, laptop, hourglass] = await Promise.all([
     font('PlayfairDisplay-SemiBoldItalic.ttf'),
     font('HankenGrotesk-Medium.ttf'),
-    png('/assets/vibrana-v-prism-96.webp', 48),
+    png('/brand/vibrana-mark.svg', 48),
     tile(TILES.team.src, TILES.team.w, TILES.team.h),
     tile(TILES.laptop.src, TILES.laptop.w, TILES.laptop.h),
     tile(TILES.hourglass.src, TILES.hourglass.w, TILES.hourglass.h),
@@ -70,9 +66,9 @@ export async function renderOgCard(copy: OgCardCopy) {
           height: '100%',
           display: 'flex',
           position: 'relative',
-          backgroundColor: '#ffffff',
+          backgroundColor: '#fcf8f1',
           backgroundImage:
-            'radial-gradient(circle at 82% 30%, rgba(124,58,237,0.10), rgba(255,255,255,0) 55%), radial-gradient(circle at 70% 95%, rgba(45,212,191,0.08), rgba(255,255,255,0) 45%)',
+            'radial-gradient(circle at 82% 30%, rgba(124,58,237,0.10), rgba(255,255,255,0) 55%), radial-gradient(circle at 70% 95%, rgba(236,170,87,0.08), rgba(255,255,255,0) 45%)',
           fontFamily: 'Hanken Grotesk',
         }}
       >
@@ -93,7 +89,7 @@ export async function renderOgCard(copy: OgCardCopy) {
             <div
               style={{
                 marginLeft: 16,
-                fontFamily: 'Bricolage Grotesque',
+                fontFamily: 'Hanken Grotesk',
                 fontSize: 28,
                 letterSpacing: '0.12em',
                 color: TEXT_PRIMARY,
@@ -122,7 +118,7 @@ export async function renderOgCard(copy: OgCardCopy) {
                 display: 'flex',
                 flexWrap: 'wrap',
                 alignItems: 'baseline',
-                fontFamily: 'Bricolage Grotesque',
+                fontFamily: 'Hanken Grotesk',
                 fontSize: headlineSize,
                 lineHeight: 1.08,
                 letterSpacing: '-0.02em',
@@ -215,7 +211,6 @@ export async function renderOgCard(copy: OgCardCopy) {
     {
       ...OG_SIZE,
       fonts: [
-        { name: 'Bricolage Grotesque', data: bricolage, weight: 600, style: 'normal' },
         { name: 'Playfair Display', data: playfairItalic, weight: 600, style: 'italic' },
         { name: 'Hanken Grotesk', data: hanken, weight: 500, style: 'normal' },
       ],

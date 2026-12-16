@@ -1,30 +1,18 @@
-/**
- * Prism Light — typed token source for code consumption.
- *
- * This is the JS-readable mirror of the CSS-var token layer in `app/globals.css`
- * and the contract in `DESIGN.md`. Edit `app/globals.css` (the runtime source of
- * truth) AND this file together, then run `npm run tokens:pencil` to regenerate
- * `public/design/tokens.pencil.json` for design hand-off (Pencil variables, etc.).
- *
- * These are RAW values (hex / rgba / clamp strings), suitable for serialization.
- * For inline-style migration that should track the CSS vars, use `PRISM_TOKENS`
- * below (var() references), not these literals.
- */
-
-/** Accent spectrum + WCAG-deepened text variants (invariant across variants). */
+/** The public design tokens mirror app/globals.css. Prefer runtime variables in components. */
+/** Accent spectrum + WCAG-deepened text variants (Paper). */
 export const prismColors = {
-  violet: '#7c3aed',
-  violetTint: '#8b5cf6',
-  blue: '#3b82f6',
+  violet: '#6741a2',
+  violetTint: '#8862bc',
+  blue: '#4267ba',
   cyan: '#2dd4bf',
   emerald: '#4ade80',
   red: '#ef4444',
   amber: '#f59e0b',
   yellow: '#fcd34d',
   // Deepened accent-as-text colors (WCAG AA on white).
-  violetStrong: '#6d28d9',
-  blueStrong: '#2563eb',
-  cyanStrong: '#0d9488',
+  violetStrong: '#6741a2',
+  blueStrong: '#264f92',
+  cyanStrong: '#20665e',
   emeraldStrong: '#16a34a',
   amberStrong: '#b45309',
   redStrong: '#dc2626',
@@ -32,38 +20,56 @@ export const prismColors = {
 
 /** Semantic surfaces / text / borders — the LIGHT (vibrana) values. */
 export const prismSemantic = {
-  surfaceBase: '#ffffff',
-  surfaceRaised: '#fafafa',
-  surfaceOverlay: '#f4f4f5',
-  surfaceCard: 'rgba(0, 0, 0, 0.02)',
-  surfaceCardHover: 'rgba(0, 0, 0, 0.04)',
-  surfaceFrost: 'rgba(255, 255, 255, 0.66)',
-  surfaceNav: 'rgba(255, 255, 255, 0.94)',
-  surfaceInset: 'rgba(255, 255, 255, 0.95)',
-  borderSubtle: 'rgba(0, 0, 0, 0.08)',
-  borderDefault: 'rgba(0, 0, 0, 0.12)',
-  borderStrong: 'rgba(0, 0, 0, 0.22)',
-  textPrimary: 'rgba(15, 15, 17, 0.95)',
-  textSecondary: 'rgba(15, 15, 17, 0.66)',
-  textTertiary: 'rgba(15, 15, 17, 0.48)',
+  surfaceBase: '#fcf8f1',
+  surfaceRaised: '#fffdf9',
+  surfaceOverlay: '#f2ebe2',
+  surfaceCard: '#39295108',
+  surfaceCardHover: '#39295111',
+  surfaceFrost: '#fffdf9d9',
+  surfaceNav: '#fcf8f1f5',
+  surfaceInset: '#fffdf9f5',
+  borderSubtle: '#19152923',
+  borderDefault: '#19152938',
+  borderStrong: '#19152965',
+  textPrimary: '#191529',
+  textSecondary: '#565061',
+  textTertiary: '#686174',
+} as const;
+
+export const prismMidnight = {
+  surfaceBase: '#100e1b',
+  surfaceRaised: '#1b1729',
+  surfaceOverlay: '#262036',
+  surfaceCard: '#fff8ed09',
+  surfaceCardHover: '#fff8ed12',
+  surfaceFrost: '#1b1729d9',
+  surfaceNav: '#100e1bf5',
+  surfaceInset: '#1b1729f5',
+  borderSubtle: '#fff8ed26',
+  borderDefault: '#fff8ed40',
+  borderStrong: '#fff8ed70',
+  textPrimary: '#fff8ed',
+  textSecondary: '#c1bbd1',
+  textTertiary: '#ada4bf',
 } as const;
 
 /** Named gradients + the masked rainbow accent (light-tuned). */
 export const prismGradients = {
-  prism: 'linear-gradient(135deg, #7c3aed 0%, #3b82f6 50%, #2dd4bf 100%)',
+  prism: 'linear-gradient(112deg, #4361bb, #8454ca 35%, #cd506c 70%, #ecaa57)',
   warm: 'linear-gradient(135deg, #ef4444 0%, #f59e0b 50%, #fcd34d 100%)',
   regenerative: 'linear-gradient(135deg, #4ade80 0%, #2dd4bf 50%, #3b82f6 100%)',
-  prismText: 'linear-gradient(135deg, #6d28d9 0%, #2563eb 50%, #0d9488 100%)',
+  prismText: 'linear-gradient(105deg, #34519a, #6741a2 48%, #943d51)',
   warmText: 'linear-gradient(135deg, #dc2626 0%, #d97706 50%, #b45309 100%)',
   regenerativeText: 'linear-gradient(135deg, #16a34a 0%, #0d9488 50%, #2563eb 100%)',
   rainbow:
     'linear-gradient(135deg, rgba(224,86,98,0.95), rgba(232,150,40,0.95), rgba(40,200,120,0.95), rgba(45,150,230,0.95), rgba(150,70,230,0.95), rgba(224,86,98,0.95))',
 } as const;
 
-/** Typography — families swap per variant; the scale is invariant (fluid clamp). */
+/** Typography — shared across themes (fluid clamp). */
 export const prismType = {
   fontFamily: {
-    display: "'Bricolage Grotesque', -apple-system, sans-serif",
+    accent: "Georgia, Times New Roman, serif",
+    display: "'Hanken Grotesk', -apple-system, sans-serif",
     body: "'Hanken Grotesk', -apple-system, sans-serif",
     mono: "'JetBrains Mono', ui-monospace, monospace",
   },
@@ -72,14 +78,14 @@ export const prismType = {
     sm: 'clamp(0.85rem, 0.8rem + 0.25vw, 0.95rem)',
     base: 'clamp(1rem, 0.95rem + 0.25vw, 1.15rem)',
     lg: 'clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem)',
-    xl: 'clamp(1.5rem, 1.3rem + 1vw, 2rem)',
-    '2xl': 'clamp(2rem, 1.5rem + 2.5vw, 3.5rem)',
-    '3xl': 'clamp(2.5rem, 2rem + 2.5vw, 4rem)',
-    '4xl': 'clamp(3rem, 2.5rem + 2.5vw, 5rem)',
+    xl: 'clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem)',
+    '2xl': 'clamp(1.75rem, 1.45rem + 1.4vw, 2.5rem)',
+    '3xl': 'clamp(2rem, 1.7rem + 1.6vw, 3rem)',
+    '4xl': 'clamp(2.5rem, 2.1rem + 1.8vw, 3.75rem)',
   },
-  leading: { tight: 1.1, snug: 1.3, normal: 1.5, relaxed: 1.7 },
+  leading: { tight: 1.1, snug: 1.3, normal: 1.5, relaxed: 1.55 },
   tracking: {
-    tight: '-0.02em',
+    tight: '-0.04em',
     normal: '0',
     wide: '0.05em',
     wider: '0.1em',
@@ -135,14 +141,14 @@ export type PrismTokens = typeof prismTokens;
  * Prefer the prism / ui components for new code; this map is the porting bridge.
  */
 export const PRISM_TOKENS = {
-  background: 'var(--surface-base)',
-  foreground: 'var(--text-primary)',
+  background: '252 248 241',
+  foreground: '25 21 41',
   card: 'var(--surface-frost)',
   cardForeground: 'var(--text-primary)',
   border: 'var(--border-default)',
   muted: 'var(--surface-overlay)',
   mutedForeground: 'var(--text-secondary)',
-  primary: 'var(--violet)',
+  primary: '103 65 162',
   primaryForeground: '#ffffff',
   accent: 'var(--cyan)',
   accentForeground: '#0a0a0a',

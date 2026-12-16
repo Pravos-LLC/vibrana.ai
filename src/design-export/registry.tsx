@@ -281,20 +281,20 @@ const PRISM: DsEntry[] = [
   },
   {
     group: 'Media', slug: 'role-image', name: 'RoleImage', width: 640,
-    subtitle: 'Role illustration — shared-field bokeh, dot-grid, multiply blend',
-    // Real Orchid role illustrations (faceless, AI-generated). The export script
+    subtitle: 'Role illustration — copperplate engraving on paper',
+    // Curriculum engravings. The export script
     // copies the referenced /assets into the bundle and rewrites the src.
     render: () => (
       <div className="grid gap-6" style={{ gridTemplateColumns: 'repeat(2, minmax(0,1fr))', maxWidth: 560 }}>
         <RoleImage
-          src="/assets/roles/product.webp"
+          src="/assets/roles/engraved/product.webp"
           alt="Product role illustration"
           accents={['124,58,237', '59,130,246']}
           seed={3}
           className="rounded-xl"
         />
         <RoleImage
-          src="/assets/roles/engineering.webp"
+          src="/assets/roles/engraved/engineering.webp"
           alt="Engineering role illustration"
           accents={['59,130,246', '45,212,191']}
           seed={7}
@@ -311,7 +311,7 @@ const PRISM: DsEntry[] = [
     render: () => (
       <div style={{ padding: '1rem' }}>
         <PolaroidPhoto
-          src="/assets/imagery/homepage/ppl-professional.webp"
+          src="/assets/imagery/engraving/keyboard.webp"
           alt="Polaroid frame demo"
           name="Pod member"
           role="Practitioner"

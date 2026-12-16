@@ -67,14 +67,14 @@ const FALLBACK: [string, string] = ['124,58,237', '45,212,191'];
 const ROLE_TO_CATEGORY = new Map<string, RoleCategory>();
 for (const cat of ROLE_CATEGORIES) for (const r of cat.roles) ROLE_TO_CATEGORY.set(r, cat);
 
-/** "Product Design" -> "product_design" (matches public/assets/roles/<key>.webp). */
+/** "Product Design" -> "product_design" (matches public/assets/roles/engraved/<key>.webp). */
 export function roleImageKey(name: string): string {
   return name.toLowerCase().replace(/\s+/g, '_');
 }
 
 /** Public path to a role illustration. */
 export function roleImageSrc(name: string): string {
-  return `/assets/roles/${roleImageKey(name)}.webp`;
+  return `/assets/roles/engraved/${roleImageKey(name)}.webp`;
 }
 
 /** [c1, c2] accent rgb triples for a role's glow + bokeh, by category. */

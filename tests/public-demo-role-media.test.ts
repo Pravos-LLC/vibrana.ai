@@ -23,9 +23,9 @@ describe('public demo constructed media', () => {
     for (const role of ROLE_CATEGORIES.flatMap((category) => category.roles)) {
       expect(existsSync(join(process.cwd(), 'public', roleImageSrc(role))), role).toBe(true)
     }
-    expect(roleImageSrc('Engineering')).toBe('/assets/roles/engineering.webp')
-    expect(roleImageSrc('Product')).toBe('/assets/roles/product.webp')
-    expect(roleImageSrc('Unknown role')).toBe('/assets/roles/unknown_role.webp')
+    expect(roleImageSrc('Engineering')).toBe('/assets/roles/engraved/engineering.webp')
+    expect(roleImageSrc('Product')).toBe('/assets/roles/engraved/product.webp')
+    expect(roleImageSrc('Unknown role')).toBe('/assets/roles/engraved/unknown_role.webp')
   })
   it('the32rendered sticker sources exist and are distinct', () => {
     const stickers = STICKER_THEMES.flatMap((theme) => theme.stickers)

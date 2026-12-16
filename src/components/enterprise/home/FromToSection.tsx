@@ -11,7 +11,7 @@ import { useReducedMotionValue } from '@/src/components/prism/motion/useReducedM
 export interface FromToSide {
   eyebrow: string
   items: string[]
-  image: { src: string; alt: string }
+  image: { src: string; srcDark?: string; alt: string }
 }
 
 /**
@@ -74,6 +74,7 @@ export function FromToSection({ from, to }: { from: FromToSide; to: FromToSide }
         <RevealItem>
           <ParallaxMedia
             src={from.image.src}
+            srcDark={from.image.srcDark}
             alt={from.image.alt}
             aspect="16 / 9"
             sizes="(max-width: 1024px) 92vw, 38vw"
@@ -115,6 +116,7 @@ export function FromToSection({ from, to }: { from: FromToSide; to: FromToSide }
         <RevealItem>
           <ParallaxMedia
             src={to.image.src}
+            srcDark={to.image.srcDark}
             alt={to.image.alt}
             aspect="16 / 9"
             sizes="(max-width: 1024px) 92vw, 42vw"

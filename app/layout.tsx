@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PortraitGrades } from '@/src/components/identity/PortraitGrades'
 import localFont from 'next/font/local';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -13,24 +14,7 @@ import '@/src/styles/assessment.css';
 // hiccup used to fail `next build` in CI.
 
 // Prism Light display face — see DESIGN.md (Typography). Replaces Clash Display.
-// Note: the `variable` name is deliberately NOT `--font-display` — that name is
-// also a Tailwind theme key in app/globals.css's `@theme inline` block (it feeds
-// the `font-display` utility). Reusing it here would make Tailwind's generated
-// `:root { --font-display: var(--font-display), ... }` self-referential (a
-// cyclic custom property — invalid per spec). It only "worked" before because
-// next/font's unlayered class rule on <html> outranks the `@layer theme` rule
-// that Tailwind wraps :root declarations in. See globals.css for the non-cyclic
-// wiring: `--font-display: var(--next-font-display), ...`.
-const bricolageGrotesque = localFont({
-  src: './fonts/BricolageGrotesque-Variable.woff2',
-  variable: '--next-font-display',
-  display: 'swap',
-  preload: true,
-  weight: '400 700',
-});
-
-// Prism Light body face — clean geometric grotesque, the premium Satoshi analog.
-// See the `--next-font-display` note above — same reasoning applies to `--font-body`.
+// One self-hosted variable family for both headings and body.
 const hankenGrotesk = localFont({
   src: './fonts/HankenGrotesk-Variable.woff2',
   variable: '--next-font-body',
@@ -39,28 +23,6 @@ const hankenGrotesk = localFont({
   weight: '300 700',
 });
 
-// Serif accent — Playfair Display 600 italic for hero gradient-text contrast
-// moments only. Used sparingly (one word per page) to create the serif/grotesque
-// contrast. Preload off — progressive enhancement, reads fine with system serif.
-const playfair = localFont({
-  src: './fonts/PlayfairDisplay-SemiBold.woff2',
-  variable: '--font-display-serif',
-  display: 'swap',
-  preload: false,
-  weight: '600',
-  adjustFontFallback: 'Times New Roman',
-});
-const playfairItalic = localFont({
-  src: './fonts/PlayfairDisplay-SemiBoldItalic.woff2',
-  variable: '--font-display-serif-italic',
-  display: 'swap',
-  preload: false,
-  weight: '600',
-  style: 'italic',
-  adjustFontFallback: 'Times New Roman',
-});
-
-// See the `--next-font-display` note above — same reasoning applies to `--font-mono`.
 const jetbrainsMono = localFont({
   src: './fonts/JetBrainsMono-Variable.woff2',
   variable: '--next-font-mono',
@@ -110,7 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${bricolageGrotesque.variable} ${playfair.variable} ${playfairItalic.variable} ${hankenGrotesk.variable} ${jetbrainsMono.variable} ${permanentMarker.variable}`}
+      className={`${hankenGrotesk.variable} ${jetbrainsMono.variable} ${permanentMarker.variable}`}
     >
       <head>
         <script
@@ -120,6 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="font-body prism-light">
+        <PortraitGrades />
         <Providers>{children}</Providers>
         <Analytics />
         <SpeedInsights />

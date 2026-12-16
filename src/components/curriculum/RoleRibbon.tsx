@@ -70,7 +70,7 @@ function RibbonCard({ item, hidden }: { item: RibbonItem; hidden?: boolean }) {
     >
       <RoleImage
         src={roleImageSrc(item.roleName)}
-        alt={`${item.roleName} — abstract illustration`}
+        alt=""
         accents={item.accents}
         seed={item.seed}
       />

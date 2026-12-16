@@ -1,10 +1,9 @@
 .intro { color: var(--color-ink, #241c36); }
-.hero { position: relative; isolation: isolate; overflow: hidden; width: 100vw; margin-left: calc(50% - 50vw); min-height: min(70svh, 680px); display: flex; align-items: center; background: linear-gradient(90deg, rgba(204,194,219,.76) 0%, rgba(196,183,211,.64) 48%, rgba(170,153,191,.55) 100%), url('/assets/imagery/homepage/prism-glass-grid.webp') center/cover; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(238,230,246,.58), rgba(221,207,235,.38)); }
+.hero { position: relative; isolation: isolate; overflow: hidden; width: 100vw; margin-left: calc(50% - 50vw); min-height: min(70svh, 680px); display: flex; align-items: center; background: var(--surface-raised); }
 .heroInner, .container { width: min(100% - 3rem, 1120px); margin: 0 auto; }
 .heroInner { display: grid; grid-template-columns: 1fr .7fr; gap: 5rem; align-items: center; padding: clamp(2.5rem, 5vw, 4rem) 0; }
 .heroCopy { max-width: 640px; }
-.eyebrow { color: var(--color-brand-violet-strong, #6d32a8); font-size: .75rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.eyebrow { color: var(--color-brand-violet-strong, var(--violet-strong)); font-size: .75rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
 .hero h1 { font-family: var(--font-display); font-size: clamp(2.6rem, 5.5vw, 5rem); line-height: 1.03; letter-spacing: -.04em; margin: 1rem 0 1.4rem; }
 .heroCopy p:not(.eyebrow) { max-width: 37rem; line-height: 1.6; margin-bottom: 1.4rem; }
 .lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); }
@@ -14,38 +13,38 @@
 .logos { padding: 4rem 0; border-bottom: 1px solid #e7e1ec; }
 .examples, .team { padding: 5rem 0; border-bottom: 1px solid #e7e1ec; }
 .examples h2, .team h2, .closing h2 { font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.1; letter-spacing: -.03em; margin: .8rem 0; }
-.examples > p:not(.eyebrow), .team > p { color: #62586d; line-height: 1.6; }
+.examples > p:not(.eyebrow), .team > p { color: var(--text-secondary); line-height: 1.6; }
 .exampleGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
-.exampleGrid > div { background: #f5f0fa; padding: 1.2rem 1.2rem 2rem; border-radius: 1rem; }
+.exampleGrid > div { background: var(--surface-overlay); padding: 1.2rem 1.2rem 2rem; border-radius: 1rem; }
 .exampleImage { width: 100%; height: 180px; object-fit: cover; object-position: top; border-radius: .6rem; background: white; }
-.imageNote { font-size: .75rem; color: #62586d; margin: .45rem 0 1rem; }
+.imageNote { font-size: .75rem; color: var(--text-secondary); margin: .45rem 0 1rem; }
 .exampleGrid h3 { font-family: var(--font-display); font-size: 1.3rem; margin: 0 0 1rem; }
 .exampleGrid ul { padding: 0; list-style: none; display: grid; gap: .85rem; }
 .exampleGrid li { display: flex; align-items: flex-start; gap: .8rem; line-height: 1.5; }
-.exampleGrid li svg { color: #7542a8; flex: 0 0 auto; margin-top: .1rem; }
+.exampleGrid li svg { color: var(--violet-strong); flex: 0 0 auto; margin-top: .1rem; }
 .proof { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 4rem; }
-.featuredCase { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid #e4daeb; border-radius: 1rem; color: inherit; text-decoration: none; }
+.featuredCase { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid var(--border-default); border-radius: 1rem; color: inherit; text-decoration: none; }
 .featuredCase img { width: 100%; height: 100%; object-fit: cover; }
 .featuredCase div { padding: 1.5rem; }
 .featuredCase h2 { font: 600 1.35rem/1.2 var(--font-display); margin: .5rem 0; }
-.featuredCase span { display: block; color: #6d32a8; font-weight: 600; margin-top: 1rem; }
-.testimonial { margin: 0; padding: 2.5rem; border-radius: 1rem; background: #f5f0fa; }
+.featuredCase span { display: block; color: var(--violet-strong); font-weight: 600; margin-top: 1rem; }
+.testimonial { margin: 0; padding: 2.5rem; border-radius: 1rem; background: var(--surface-overlay); }
 .testimonial p { font-family: var(--font-display); font-size: clamp(1.3rem, 2.3vw, 2rem); line-height: 1.3; max-width: 45rem; }
-.testimonial footer { color: #62586d; font-size: .875rem; margin-top: 1rem; }
+.testimonial footer { color: var(--text-secondary); font-size: .875rem; margin-top: 1rem; }
 .teamGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
-.person { display: flex; align-items: flex-start; gap: 1rem; padding: 1.4rem; border: 1px solid #e4daeb; border-radius: 1rem; background: #fff; }
+.person { display: flex; align-items: flex-start; gap: 1rem; padding: 1.4rem; border: 1px solid var(--border-default); border-radius: 1rem; background: #fff; }
 .person img, .person span { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
 .person span { display: grid; place-items: center; background: #e9dcf5; color: #59347c; font-size: 1.4rem; }
 .person strong, .person small { display: block; }
-.person small { color: #62586d; margin-top: .2rem; }
-.person p { color: #62586d; line-height: 1.5; font-size: .875rem; margin: .8rem 0 0; }
+.person small { color: var(--text-secondary); margin-top: .2rem; }
+.person p { color: var(--text-secondary); line-height: 1.5; font-size: .875rem; margin: .8rem 0 0; }
 .experience { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-top: 1rem; }
-.person .experience span { display: block; width: 100%; height: auto; border-radius: 0; background: none; color: #62586d; font-size: .72rem; }
+.person .experience span { display: block; width: 100%; height: auto; border-radius: 0; background: none; color: var(--text-secondary); font-size: .72rem; }
 .person .experience img { width: auto; height: 16px; max-width: 70px; border-radius: 0; object-fit: contain; filter: grayscale(1); }
-.closing { position: relative; isolation: isolate; overflow: hidden; width: 100vw; margin-left: calc(50% - 50vw); min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6rem 1.5rem 0; background: linear-gradient(145deg, #f5eefb, #e5edf9 55%, #f9e6f3); }
+.closing { position: relative; isolation: isolate; overflow: hidden; width: 100vw; margin-left: calc(50% - 50vw); min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6rem 1.5rem 0; background: var(--surface-overlay); }
 .closingContent { position: relative; z-index: 1; max-width: 760px; }
 .closing h2 { font-size: clamp(2.6rem, 5.5vw, 5rem); margin-bottom: 1rem; }
-.closingContent > p:not(.eyebrow) { color: #53475e; font-size: 1.1rem; margin: 0 0 2rem; }
+.closingContent > p:not(.eyebrow) { color: var(--text-secondary); font-size: 1.1rem; margin: 0 0 2rem; }
 .productGallery { display: flex; justify-content: center; align-items: flex-start; gap: 1.3rem; width: min(1100px, 120%); height: clamp(220px, 31vw, 420px); margin: 4rem auto -3rem; overflow: hidden; }
 .productGallery img { display: block; width: 38%; height: auto; border: 1px solid #ffffffa8; border-radius: .8rem .8rem 0 0; box-shadow: 0 18px 55px #32234335; }
 .productGallery img:first-child { transform: rotate(-5deg) translateY(3rem); }
@@ -94,17 +93,16 @@
 
 .landingOverview { display: grid; grid-template-columns: .8fr 1.2fr; gap: 3rem; padding: 5rem 0; border-bottom: 1px solid #e7e1ec; }
 .landingOverview h2 { font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.1; letter-spacing: -.03em; margin: .8rem 0; }
-.duration { color: #62586d; font-size: .9rem; }
+.duration { color: var(--text-secondary); font-size: .9rem; }
 .overviewColumns { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.overviewColumns > div { padding: 1.5rem; border: 1px solid #e4daeb; border-radius: 1rem; background: #faf7fc; }
+.overviewColumns > div { padding: 1.5rem; border: 1px solid var(--border-default); border-radius: 1rem; background: var(--surface-raised); }
 .overviewColumns h3 { font-family: var(--font-display); font-size: 1.15rem; margin: 0 0 1rem; }
-.overviewColumns ul { display: grid; gap: .65rem; padding: 0 0 0 1.2rem; list-style: disc; color: #53475e; line-height: 1.5; }
+.overviewColumns ul { display: grid; gap: .65rem; padding: 0 0 0 1.2rem; list-style: disc; color: var(--text-secondary); line-height: 1.5; }
 @media(max-width:760px) { .landingOverview { grid-template-columns: 1fr; gap: 1.5rem; padding: 3rem 0; } }
 @media(max-width:420px) { .overviewColumns { grid-template-columns: 1fr; } }
 
 /* The shared Prism theme changes semantic tokens; these explicitly styled surfaces follow it. */
 :global([data-theme="dark"]) .intro { color: var(--text-primary); }
-:global([data-theme="dark"]) .hero::before { background: linear-gradient(90deg, rgba(10,10,18,.92), rgba(18,13,27,.82)); }
 :global([data-theme="dark"]) .heroCopy .lead, :global([data-theme="dark"]) .heroCopy .deliverables, :global([data-theme="dark"]) .preview figcaption { color: var(--text-primary); }
 :global([data-theme="dark"]) .eyebrow, :global([data-theme="dark"]) .featuredCase span, :global([data-theme="dark"]) .exampleGrid li svg { color: #c4b5fd; }
 :global([data-theme="dark"]) .logos, :global([data-theme="dark"]) .examples, :global([data-theme="dark"]) .team, :global([data-theme="dark"]) .landingOverview { border-color: var(--border-default); }
@@ -113,4 +111,4 @@
 :global([data-theme="dark"]) .examples > p:not(.eyebrow), :global([data-theme="dark"]) .team > p, :global([data-theme="dark"]) .imageNote, :global([data-theme="dark"]) .testimonial footer, :global([data-theme="dark"]) .person small, :global([data-theme="dark"]) .person p, :global([data-theme="dark"]) .person .experience span, :global([data-theme="dark"]) .duration, :global([data-theme="dark"]) .overviewColumns ul, :global([data-theme="dark"]) .closingContent > p:not(.eyebrow) { color: var(--text-secondary); }
 :global([data-theme="dark"]) .experience b { color: var(--text-primary); }
 :global([data-theme="dark"]) .person .experience img[src$='.svg'] { filter: brightness(0) invert(1); }
-:global([data-theme="dark"]) .closing { background: linear-gradient(145deg, #191322, #101722 55%, #21151f); }
+:global([data-theme="dark"]) .closing { background: var(--surface-overlay); }

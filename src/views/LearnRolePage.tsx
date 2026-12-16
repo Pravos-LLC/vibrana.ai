@@ -68,7 +68,7 @@ export default function LearnRolePage({ role }: { role: LearnRole }) {
           <div className="overflow-hidden rounded-2xl border border-line-subtle bg-surface-frost">
             <RoleImage
               src={roleImageSrc(role.name)}
-              alt={`${role.name} curriculum, abstract illustration`}
+              alt=""
               accents={roleAccents(role.name)}
               seed={role.slug.length + 3}
             />

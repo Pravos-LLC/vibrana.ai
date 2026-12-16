@@ -317,10 +317,10 @@ function PhoneDemo() {
 /* ProblemSequence ----------------------------------------------------------------------------- */
 
 const PLATES = [
-  { src: '/assets/imagery/sprint/sprint-hands-keyboard.webp', fig: 'FIG 1' },
-  { src: '/assets/imagery/sprint/sprint-whiteboard-team.webp', fig: 'FIG 2' },
-  { src: '/assets/imagery/sprint/sprint-track-workflow.webp', fig: 'FIG 3' },
-  { src: '/assets/imagery/sprint/sprint-prototype-laptop.webp', fig: 'FIG 4' },
+  { src: '/assets/imagery/engraving/keyboard.webp', fig: 'FIG 1' },
+  { src: '/assets/imagery/engraving/sprint.webp', fig: 'FIG 2' },
+  { src: '/assets/imagery/engraving/workflow.webp', fig: 'FIG 3' },
+  { src: '/assets/imagery/engraving/lesson.webp', fig: 'FIG 4' },
 ] as const
 
 function Plate({ i, caption }: { i: number; caption: string }) {

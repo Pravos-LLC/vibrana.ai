@@ -27,7 +27,7 @@ export const PUBLIC_DEMO_PREFIX = 'public-demo:'
  * Site chrome that legitimately repeats on every page (the logo mark in the nav and the footer).
  * Exempt from the duplicate rule by default; pass `allowDuplicates` to replace the list.
  */
-export const SITE_CHROME_SOURCES: readonly string[] = ['/assets/vibrana-v-prism-96.webp']
+export const SITE_CHROME_SOURCES: readonly string[] = ['/brand/vibrana-paper.svg', '/brand/vibrana-midnight.svg', '/assets/vibrana-v-prism-96.webp']
 
 export type ImageSlotRule = 'duplicate' | 'placeholder' | 'public-demo'
 

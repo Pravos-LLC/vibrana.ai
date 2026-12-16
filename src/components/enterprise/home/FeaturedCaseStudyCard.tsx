@@ -1,5 +1,6 @@
 'use client'
 
+import { ProjectTeam } from '@/src/components/identity/TeamStrip'
 import React from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Button, Eyebrow } from '@/src/components/prism'
@@ -16,6 +17,7 @@ export interface FeaturedCaseStudyCardProps {
   attribution: { name: string; role?: string; /** Client is under NDA: shows the quiet Anonymized tag. */ anonymized?: boolean }
   cta: { text: string; href: string }
   image: { src: string; alt: string }
+  showProjectTeam?: boolean
   /** Which side the photo sits on at desktop widths. */
   imageSide?: 'left' | 'right'
 }
@@ -26,7 +28,7 @@ export interface FeaturedCaseStudyCardProps {
  * right. Each metric counts up from zero as it arrives, with a hairline drawn
  * underneath in step.
  */
-export function FeaturedCaseStudyCard({ eyebrow, statement, metrics, attribution, cta, image, imageSide = 'left' }: FeaturedCaseStudyCardProps) {
+export function FeaturedCaseStudyCard({ eyebrow, statement, metrics, attribution, cta, image, showProjectTeam, imageSide = 'left' }: FeaturedCaseStudyCardProps) {
   const reduce = useReducedMotion()
   return (
     <RevealGroup className="overflow-hidden rounded-3xl border border-line-subtle bg-surface-raised shadow-[0_8px_40px_rgba(124,58,237,0.08)]">
@@ -36,7 +38,8 @@ export function FeaturedCaseStudyCard({ eyebrow, statement, metrics, attribution
             src={image.src}
             alt={image.alt}
             sizes="(max-width: 1024px) 92vw, 40vw"
-            className="aspect-square lg:aspect-auto lg:h-full lg:min-h-[540px]"
+            className="aspect-square lg:aspect-auto lg:h-full lg:min-h-[480px]"
+            imageClassName={showProjectTeam ? 'object-[16%_center]' : undefined}
           />
         </RevealItem>
 
@@ -72,6 +75,8 @@ export function FeaturedCaseStudyCard({ eyebrow, statement, metrics, attribution
               </RevealItem>
             ))}
           </div>
+
+          {showProjectTeam && <ProjectTeam portraits={false} />}
 
           <RevealItem className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-line-subtle pt-6">
             <p className="text-sm text-ink-secondary">

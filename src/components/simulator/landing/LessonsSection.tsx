@@ -1,7 +1,8 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
+import { useHydratedReducedMotion } from '@/src/components/prism/motion/useHydratedReducedMotion'
 import { CountUp } from '@/src/components/prism/motion/CountUp'
 import { Button } from '@/src/components/prism/Button'
 import { Eyebrow } from '@/src/components/prism/Eyebrow'
@@ -28,7 +29,7 @@ function focusForm() {
 
 /** Small helpers so each illustration reads as drawing instructions, not motion boilerplate. */
 function useDraw() {
-  const reduce = useReducedMotion()
+  const reduce = useHydratedReducedMotion()
   const line = (delay: number, duration = 0.8) => ({
     initial: reduce ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 },
     whileInView: { pathLength: 1, opacity: 1 },
@@ -172,7 +173,7 @@ const ART: Record<string, () => ReactNode> = {
 }
 
 function Lesson({ item, n }: { item: (typeof SIM_LESSONS.items)[number]; n: number }) {
-  const reduce = useReducedMotion()
+  const reduce = useHydratedReducedMotion()
   const Art = ART[item.id]
   return (
     <motion.li
@@ -202,7 +203,7 @@ function Lesson({ item, n }: { item: (typeof SIM_LESSONS.items)[number]; n: numb
 }
 
 function WhyBlock({ onRun }: { onRun: () => void }) {
-  const reduce = useReducedMotion()
+  const reduce = useHydratedReducedMotion()
   const W = SIM_WHY
   return (
     <motion.div

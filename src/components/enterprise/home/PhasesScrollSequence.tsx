@@ -193,8 +193,8 @@ function MobileItem({
         </span>
         <h3 className="mt-3 font-display text-3xl tracking-tight text-ink">{phase.title}</h3>
         <ParallaxMedia
-          src={index === 0 ? '/assets/imagery/homepage/eng-sprint-table-b.webp' : phase.image.src}
-          alt={phase.image.alt}
+          src={index === 0 ? '/assets/imagery/engraving/processor.webp' : phase.image.src}
+          alt={index === 0 ? '' : phase.image.alt}
           aspect="16 / 10"
           sizes="90vw"
           className="mt-5"

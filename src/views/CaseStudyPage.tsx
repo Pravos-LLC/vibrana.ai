@@ -1,4 +1,5 @@
 'use client'
+import { ProjectTeam } from '@/src/components/identity/TeamStrip'
 import { PublicDemoImg } from '@/src/components/PublicDemoImage'
 
 import React from 'react'
@@ -141,6 +142,7 @@ export default function CaseStudyPage({
               ))}
             </div>
             <p className="mt-5 text-base leading-7 text-ink-secondary">{study.engagement}</p>
+            {study.slug === 'european-proptech-rag' && <ProjectTeam />}
           </div>
         </ArticleWrap>
 

@@ -65,7 +65,7 @@ export default function AboutPage() {
       </Section>
 
       {/* ── TEAM ── */}
-      <Section container="full" rhythm="large">
+      <Section id="team" container="full" rhythm="large">
         <SectionHeader eyebrow={ABOUT_TEAM.eyebrow} title={ABOUT_TEAM.title} />
         <div className="grid gap-x-10 gap-y-12 md:grid-cols-2">
           {ABOUT_TEAM.members.map((m) => (
@@ -100,7 +100,7 @@ function TeamCard({ member }: { member: TeamMember }) {
     .slice(0, 2)
     .join('')
 
-  const photoSrc = member.polaroidPhoto ?? member.photo
+  const photoSrc = member.photo ?? member.polaroidPhoto
 
   return (
     <div className="flex flex-col items-center gap-6 py-2 text-center sm:flex-row sm:items-start sm:text-left">

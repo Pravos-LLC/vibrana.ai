@@ -7,9 +7,9 @@ export const TEAM_CONTENT = {
   title: 'Who you would work with',
   subtitle: 'The people behind the model and the work that follows it.',
   members: [
-    { id: 'john', name: 'John', focus: 'Strategy', photo: '/assets/team/john-ellison.webp', alt: 'John Ellison' },
-    { id: 'stephan', name: 'Stephan', focus: 'Governance', photo: '/assets/team/stephan-ledain.webp', alt: 'Stephan Ledain' },
-    { id: 'fatma', name: 'Fatma', focus: 'People', photo: '/assets/team/fatma-ghedira.webp', alt: 'Fatma Ghedira' },
+    { id: 'john', name: 'John', focus: 'Strategy', photo: '/assets/team/portraits/john-ellison.webp', alt: 'John Ellison' },
+    { id: 'stephan', name: 'Stephan', focus: 'Governance', photo: '/assets/team/portraits/stephan-ledain.webp', alt: 'Stephan Ledain' },
+    { id: 'fatma', name: 'Fatma', focus: 'People', photo: '/assets/team/portraits/fatma-ghedira.webp', alt: 'Fatma Ghedira' },
   ],
 } as const
 
