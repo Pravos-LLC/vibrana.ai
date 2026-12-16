@@ -8,8 +8,14 @@ export function Harmonics() {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const canvas = ref.current
-    const context = canvas?.getContext('2d')
-    if (!canvas || !context) return
+    if (!canvas) return
+    let context: CanvasRenderingContext2D | null
+    try {
+      context = canvas.getContext('2d')
+    } catch {
+      return
+    }
+    if (!context) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
     const control = canvas.parentElement as HTMLButtonElement
     let hovered = false
@@ -118,7 +124,12 @@ export function Harmonics() {
     )
     document.addEventListener('visibilitychange', update, options)
     reduce.addEventListener('change', update, options)
+    control.disabled = false
+    control.removeAttribute('aria-hidden')
+    update()
     return () => {
+      control.disabled = true
+      control.setAttribute('aria-hidden', 'true')
       worker?.terminate()
       events.abort()
       cancelAnimationFrame(frame)
@@ -130,6 +141,8 @@ export function Harmonics() {
   return (
     <button
       type="button"
+      disabled
+      aria-hidden="true"
       aria-label="Pause harmonic animation"
       aria-pressed="false"
       className="harmonic-art relative block w-full cursor-pointer aria-disabled:cursor-default"

@@ -63,7 +63,7 @@ export function OfferGallery({
   const track = useRef<HTMLUListElement>(null)
   const reduce = useHydratedReducedMotion()
   const [paused, setPaused] = useState(false)
-  const holds = useRef({ hover: false, focus: false, touch: false, manual: false, visible: false })
+  const holds = useRef({ hover: false, focus: false, contact: false, manual: false, visible: false })
   const hold = useRef<number | null>(null)
 
   const scroll = (dir: 1 | -1) => {
@@ -71,25 +71,22 @@ export function OfferGallery({
     if (!el) return
     el.scrollBy({ left: dir * Math.min(el.clientWidth * 0.8, 680), behavior: reduce ? 'auto' : 'smooth' })
   }
-  const set = (key: 'hover' | 'focus' | 'touch', on: boolean) => {
+  const set = (key: 'hover' | 'focus' | 'contact', on: boolean) => {
     holds.current[key] = on
   }
   const releaseTouchSoon = () => {
     if (hold.current !== null) window.clearTimeout(hold.current)
     hold.current = window.setTimeout(() => {
       hold.current = null
-      set('touch', false)
     }, 3500)
   }
 
   useEffect(() => {
     const el = track.current
     if (!el) return
-    const state = holds.current
     const clearTouch = () => {
       if (hold.current !== null) window.clearTimeout(hold.current)
       hold.current = null
-      state.touch = false
     }
     if (reduce) return clearTouch
     const io = new IntersectionObserver(([entry]) => {
@@ -104,7 +101,7 @@ export function OfferGallery({
       const dt = last ? Math.min(64, t - last) : 16
       last = t
       const h = holds.current
-      const still = h.hover || h.focus || h.touch || h.manual || !h.visible
+      const still = h.hover || h.focus || h.contact || hold.current !== null || h.manual || !h.visible
       if (still) {
         pos = el.scrollLeft
       } else {
@@ -135,10 +132,16 @@ export function OfferGallery({
       onFocusCapture={() => set('focus', true)}
       onBlurCapture={() => set('focus', false)}
       onTouchStart={() => {
-        set('touch', true)
+        set('contact', true)
+      }}
+      onTouchEnd={(event) => {
+        if (event.touches.length) return
+        set('contact', false)
         releaseTouchSoon()
       }}
-      onTouchEnd={releaseTouchSoon}
+      onTouchCancel={(event) => {
+        if (!event.touches.length) set('contact', false)
+      }}
     >
       <div className="flex items-center justify-end gap-2">
         <button

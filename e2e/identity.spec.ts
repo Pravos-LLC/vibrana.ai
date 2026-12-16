@@ -7,6 +7,7 @@ for (const theme of ['light', 'dark']) {
     await context.addCookies([{ url: baseURL!, name: 'vibrana-theme', value: theme }])
     await page.goto('/')
     const art = page.getByRole('button', { name: 'Pause harmonic animation' })
+    await expect(art).toBeEnabled()
     await page.keyboard.press('Tab')
     await art.focus()
     const [ring, base, raised] = await art.evaluate((el) => {
@@ -159,4 +160,53 @@ test('the offer gallery retains focus and selection indicators contrast on Midni
     getComputedStyle(el).backgroundColor, getComputedStyle(document.body).backgroundColor,
   ])
   expect(contrast(ink, surface)).toBeGreaterThanOrEqual(3)
+})
+
+test('a held touch survives motion changes until contact is canceled', async ({ page }) => {
+  await page.goto('/ai-transformation/simulator')
+  const track = page.locator('ul:has(> li[id^="offer-"])').first()
+  await track.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  await page.mouse.move(1, 1)
+  const position = () => track.evaluate(el => el.scrollLeft)
+  await expect.poll(position).toBeGreaterThan(0)
+  await track.dispatchEvent('touchstart')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.waitForTimeout(250)
+  const held = await position()
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.waitForTimeout(500)
+  expect(await position()).toBe(held)
+  await track.dispatchEvent('touchcancel')
+  await expect.poll(position).toBeGreaterThan(held)
+})
+
+test('the hero shows a static mark without an interactive control when Canvas 2D is unavailable', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext
+    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
+      value(this: HTMLCanvasElement, ...args: unknown[]) {
+        return this.closest('.harmonic-art') ? null : Reflect.apply(original, this, args)
+      },
+    })
+  })
+  await page.goto('/')
+  const art = page.locator('.harmonic-art')
+  await expect(art).toBeVisible()
+  await expect(art).toBeDisabled()
+  await expect(art).toHaveCSS('background-image', /vibrana-mark\.svg/)
+  await expect(page.getByRole('button', { name: 'Pause harmonic animation' })).toHaveCount(0)
+})
+
+test('the product preview keeps a single light palette in both themes', async ({ page, context, baseURL }) => {
+  const palettes = []
+  for (const value of ['light', 'dark']) {
+    await context.addCookies([{ url: baseURL!, name: 'vibrana-theme', value }])
+    await page.goto('/case-studies/previews/insurtech-qa-knowledge-base/live-call-qa')
+    palettes.push(await page.locator('.mock-screen').first().evaluate(el => {
+      const style = getComputedStyle(el)
+      return ['--surface-base', '--surface-raised', '--surface-overlay', '--text-primary', '--text-secondary']
+        .map(name => style.getPropertyValue(name))
+    }))
+  }
+  expect(palettes[0]).toEqual(palettes[1])
 })
