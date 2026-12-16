@@ -75,13 +75,23 @@ export function OfferGallery({
     holds.current[key] = on
   }
   const releaseTouchSoon = () => {
-    if (hold.current) window.clearTimeout(hold.current)
-    hold.current = window.setTimeout(() => set('touch', false), 3500)
+    if (hold.current !== null) window.clearTimeout(hold.current)
+    hold.current = window.setTimeout(() => {
+      hold.current = null
+      set('touch', false)
+    }, 3500)
   }
 
   useEffect(() => {
     const el = track.current
-    if (!el || reduce) return
+    if (!el) return
+    const state = holds.current
+    const clearTouch = () => {
+      if (hold.current !== null) window.clearTimeout(hold.current)
+      hold.current = null
+      state.touch = false
+    }
+    if (reduce) return clearTouch
     const io = new IntersectionObserver(([entry]) => {
       holds.current.visible = entry.isIntersecting
     })
@@ -110,7 +120,7 @@ export function OfferGallery({
     return () => {
       cancelAnimationFrame(raf)
       io.disconnect()
-      if (hold.current) window.clearTimeout(hold.current)
+      clearTouch()
     }
   }, [reduce])
 

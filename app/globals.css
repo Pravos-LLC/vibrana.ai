@@ -756,7 +756,7 @@ button:focus-visible {
   transition: all 0.3s ease;
 }
 .prism-light .btn-secondary:hover {
-  color: var(--violet);
+  color: var(--violet-strong);
   background: transparent;
   border-color: transparent;
   transform: translateY(-1px);
@@ -899,7 +899,7 @@ button:focus-visible {
   height: 3rem;
   border-radius: 0.75rem;
   background: rgba(124, 58, 237, 0.1);
-  color: var(--violet);
+  color: var(--violet-strong);
 }
 
 /* ---------------------------------------------------------------------------
