@@ -46,36 +46,13 @@ const nextConfig = {
     optimizePackageImports: ['framer-motion', 'lucide-react'],
   },
   async rewrites() {
-    // Tabs opened before the identity rollout may lazy-load a film after deployment.
-    // Resolve retired paths internally. The image optimizer will not follow redirects.
-    const previousMedia = [
-      '/assets/landing/readiness/readiness-assessment-16x9.43f1ec17.mp4',
-      '/assets/landing/readiness/readiness-assessment-16x9.b2cc07e1.webm',
-      '/assets/landing/readiness/readiness-assessment-16x9-poster.383607e6.webp',
-      '/assets/landing/readiness/readiness-assessment-9x16.ad185a63.mp4',
-      '/assets/landing/readiness/readiness-assessment-9x16.f9fb921d.webm',
-      '/assets/landing/readiness/readiness-assessment-9x16-poster.8606a920.webp',
-      '/assets/landing/transformation/transformation-pathway-16x9.e4673c1d.mp4',
-      '/assets/landing/transformation/transformation-pathway-16x9.3d4c2224.webm',
-      '/assets/landing/transformation/transformation-pathway-16x9-poster.d1abe865.webp',
-      '/assets/landing/transformation/transformation-pathway-9x16.f0bb1291.mp4',
-      '/assets/landing/transformation/transformation-pathway-9x16.16205f17.webm',
-      '/assets/landing/transformation/transformation-pathway-9x16-poster.5a57ea50.webp',
-      '/assets/landing/eu-ai-act/eu-assessment-16x9.e78bfe0b.mp4',
-      '/assets/landing/eu-ai-act/eu-assessment-16x9.da05e82b.webm',
-      '/assets/landing/eu-ai-act/eu-assessment-16x9-poster.da420e13.webp',
-      '/assets/landing/eu-ai-act/eu-assessment-9x16.be82f2ee.mp4',
-      '/assets/landing/eu-ai-act/eu-assessment-9x16.524064a6.webm',
-      '/assets/landing/eu-ai-act/eu-assessment-9x16-poster.37f21648.webp',
-      '/assets/landing/readiness/readiness-question.4fd0aca6.webp',
-      '/assets/landing/readiness/readiness-profile.222c5573.webp',
-    ]
-    const { assets } = require('./src/landing-media/manifest.json')
-    const current = new Map(assets.map(asset => [asset.id, asset.path]))
-    return previousMedia.map(source => {
-      const id = source.slice('/assets/landing/'.length).replace(/\.[a-f0-9]{8}\./, '.')
-      return { source, destination: current.get(id) }
-    })
+    // Keep original bytes for open tabs with cached video ranges, and let the
+    // image optimizer resolve retired stills internally without a redirect.
+    const previous = require('./scripts/landing-media/previous-release.json')
+    return previous.map(({ path: source }) => ({
+      source,
+      destination: '/compat/908d3a9/' + path.posix.basename(source),
+    }))
   },
   async redirects() {
     return [

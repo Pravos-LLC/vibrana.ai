@@ -29,9 +29,19 @@ export function Harmonics() {
     let worker: Worker | undefined
     let busy = false
     let pending = false
+    let width = canvas.width
+    let height = canvas.height
+    // A backing-store assignment clears the canvas. Resize only as we paint a
+    // replacement, so a held frame stays on screen while the worker catches up.
+    const prepareFrame = () => {
+      if (canvas.width !== width) canvas.width = width
+      if (canvas.height !== height) canvas.height = height
+      context.setTransform(width / 715, 0, 0, height / 416, 0, 0)
+    }
     const paint = () => {
       const paper = document.documentElement.dataset.theme !== 'dark'
       if (!worker) {
+        prepareFrame()
         draw(context, phase, paper)
         painted = phase
         return
@@ -42,7 +52,7 @@ export function Harmonics() {
         return
       }
       busy = true
-      worker.postMessage({ width: canvas.width, height: canvas.height, phase, paper })
+      worker.postMessage({ width, height, phase, paper })
     }
     if (typeof OffscreenCanvas !== 'undefined' && typeof Worker !== 'undefined') {
       try {
@@ -50,6 +60,7 @@ export function Harmonics() {
         worker.onmessage = ({ data }: MessageEvent<ImageBitmap>) => {
           busy = false
           if (!pending && visible && !document.hidden) {
+            prepareFrame()
             context.clearRect(0, 0, 715, 416)
             context.drawImage(data, 0, 0, 715, 416)
             painted = phase
@@ -90,9 +101,11 @@ export function Harmonics() {
     }
     const size = new ResizeObserver(() => {
       const scale = Math.min(1.6, Math.max(1, (canvas.clientWidth * Math.max(1.3, devicePixelRatio)) / 715))
-      canvas.width = Math.round(715 * scale)
-      canvas.height = Math.round(416 * scale)
-      context.setTransform(canvas.width / 715, 0, 0, canvas.height / 416, 0, 0)
+      const w = Math.round(715 * scale)
+      const h = Math.round(416 * scale)
+      if (w === width && h === height) return
+      width = w
+      height = h
       update()
     })
     const visibility = new IntersectionObserver(([entry]) => {

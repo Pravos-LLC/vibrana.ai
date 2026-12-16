@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { expect, test } from '@playwright/test'
 
 import { contrast } from './contrast'
@@ -289,4 +290,18 @@ test('open readiness tabs can still optimize the previous screenshots after roll
     expect(image.status()).toBe(200)
     expect(image.headers()['content-type']).toMatch(/^image\//)
   }
+})
+
+test('a partially cached readiness film retains the same bytes across rollout', async ({ request }) => {
+  const url = '/assets/landing/readiness/readiness-assessment-16x9.43f1ec17.mp4'
+  const film = await request.get(url)
+  expect(film.status()).toBe(200)
+  const bytes = await film.body()
+  expect(createHash('sha256').update(bytes).digest('hex')).toBe(
+    '43f1ec17b94c77ce1bdbf33f3e989ef39f86347a0c27f421d423f48bc0681b3a',
+  )
+  const seek = await request.get(url, { headers: { Range: 'bytes=48000-49023' } })
+  expect(seek.status()).toBe(206)
+  expect(seek.headers()['content-range']).toBe('bytes 48000-49023/' + bytes.length)
+  expect(await seek.body()).toEqual(bytes.subarray(48000, 49024))
 })
