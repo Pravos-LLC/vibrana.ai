@@ -1475,3 +1475,15 @@ img[src*="chetan-nandakumar.webp"] { filter: url(#portrait-chetan); }
   }
   .harmonic-art[aria-pressed="true"]::after { content: 'Tap to resume'; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .harmonic-art:enabled:focus-visible::after {
+    content: 'Space to pause';
+    position: absolute;
+    inset: auto 0 0;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    text-align: center;
+  }
+  .harmonic-art:enabled:focus-visible[aria-pressed="true"]::after { content: 'Space to resume'; }
+}

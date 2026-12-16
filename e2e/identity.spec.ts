@@ -20,7 +20,10 @@ for (const theme of ['light', 'dark']) {
     })
     expect(contrast(ring, base)).toBeGreaterThanOrEqual(3)
     expect(contrast(ring, raised)).toBeGreaterThanOrEqual(3)
+    const hint = () => art.evaluate(el => getComputedStyle(el, '::after').content)
+    await expect.poll(hint).toContain('Space to pause')
     await art.press('Space')
+    await expect.poll(hint).toContain('Space to resume')
     await expect(art).toHaveAttribute('aria-pressed', 'true')
     await art.press('Enter')
     await expect(art).toHaveAttribute('aria-pressed', 'false')
@@ -209,4 +212,23 @@ test('the product preview keeps a single light palette in both themes', async ({
     }))
   }
   expect(palettes[0]).toEqual(palettes[1])
+})
+
+test('lifting the gallery finger releases the track even with an outside contact', async ({ page }) => {
+  await page.goto('/ai-transformation/simulator')
+  const track = page.locator('ul:has(> li[id^="offer-"])').first()
+  await track.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  await page.mouse.move(1, 1)
+  const position = () => track.evaluate(el => el.scrollLeft)
+  await expect.poll(position).toBeGreaterThan(0)
+  const held = await track.evaluate(el => {
+    const inside = new Touch({ identifier: 1, target: el })
+    const outside = new Touch({ identifier: 2, target: document.body })
+    el.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, touches: [inside] }))
+    el.dispatchEvent(new TouchEvent('touchend', { bubbles: true, touches: [outside], changedTouches: [inside] }))
+    return el.scrollLeft
+  })
+  await page.waitForTimeout(300)
+  expect(await position()).toBe(held)
+  await expect.poll(position, { timeout: 8000 }).toBeGreaterThan(held)
 })

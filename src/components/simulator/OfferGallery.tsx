@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type TouchEvent } from 'react'
 import Image from '@/src/components/PublicDemoImage'
 import { motion } from 'framer-motion'
 import { useHydratedReducedMotion } from '@/src/components/prism/motion/useHydratedReducedMotion'
@@ -36,6 +36,14 @@ export function offerPrice(o: OfferCard, currency: Currency): { label: string; s
 function photoFor(name: string): string | null {
   const m = ABOUT_TEAM.members.find((x) => x.name === name)
   return m?.photo ?? null
+}
+
+// Touch lists include fingers elsewhere on the page. The initial target stays
+// fixed for each finger even when it slides beyond the edge of the gallery.
+function hasGalleryContact(event: TouchEvent<HTMLDivElement>) {
+  return Array.from(event.touches).some(touch =>
+    touch.target instanceof Node && event.currentTarget.contains(touch.target),
+  )
 }
 
 /** Pixels a second the gallery drifts. Slow enough to read a card as it passes. */
@@ -135,12 +143,12 @@ export function OfferGallery({
         set('contact', true)
       }}
       onTouchEnd={(event) => {
-        if (event.touches.length) return
+        if (hasGalleryContact(event)) return
         set('contact', false)
         releaseTouchSoon()
       }}
       onTouchCancel={(event) => {
-        if (!event.touches.length) set('contact', false)
+        if (!hasGalleryContact(event)) set('contact', false)
       }}
     >
       <div className="flex items-center justify-end gap-2">
