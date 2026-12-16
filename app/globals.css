@@ -1349,8 +1349,13 @@ button:focus-visible {
 /* ---------------------------------------------------------------------------
    Logo marquee (LogoRow): slow horizontal carousel with faded edges.
    --------------------------------------------------------------------------- */
-.logo-marquee { overflow: hidden; }
+.logo-marquee { overflow: clip; }
+/* Give keyboard visitors native scrolling through one stationary copy of every logo. */
+.logo-marquee:focus-visible .logo-marquee-fade { -webkit-mask-image: none; mask-image: none; }
+.logo-marquee:focus-visible .logo-marquee-track { animation-name: none; }
+.logo-marquee:focus-visible .logo-marquee-item[aria-hidden='true'] { display: none; }
 .logo-marquee:focus-visible {
+  overflow-x: auto;
   outline: 2px solid var(--visual-plum);
   outline-offset: 4px;
 }

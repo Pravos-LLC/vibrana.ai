@@ -64,7 +64,22 @@ for (const theme of ['light', 'dark']) {
   })
 }
 
-test('the offer gallery resumes after changing motion preference during a touch hold', async ({ page }) => {
+test('the focused logo row scrolls to the final logo at phone width', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await page.goto('/')
+  const row = page.locator('.logo-marquee').first()
+  await page.keyboard.press('Tab')
+  await row.focus()
+  await expect(row.locator('.logo-marquee-track')).toHaveCSS('animation-name', 'none')
+  await page.keyboard.press('ArrowRight')
+  await expect.poll(() => row.evaluate(el => el.scrollLeft)).toBeGreaterThan(0)
+  await row.evaluate(el => { el.scrollLeft = el.scrollWidth })
+  await expect(row.locator('li:not([aria-hidden])').last()).toBeInViewport({ ratio: 0.95 })
+  await page.keyboard.press('Tab')
+  await expect(row.locator('.logo-marquee-track')).toHaveCSS('animation-name', 'logo-marquee-slide')
+})
+
+test('the offer gallery preserves the swipe grace period across motion changes', async ({ page }) => {
   await page.goto('/ai-transformation/simulator')
   const track = page.locator('ul:has(> li[id^="offer-"])').first()
   await track.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
@@ -77,7 +92,9 @@ test('the offer gallery resumes after changing motion preference during a touch 
   await page.waitForTimeout(250)
   const held = await position()
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await expect.poll(position, { timeout: 2500 }).toBeGreaterThan(held)
+  await page.waitForTimeout(500)
+  expect(await position()).toBe(held)
+  await expect.poll(position, { timeout: 6500 }).toBeGreaterThan(held)
 })
 
 test('the insurtech preview keeps its call score readable in Midnight', async ({ page, context, baseURL }) => {

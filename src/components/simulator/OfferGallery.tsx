@@ -72,7 +72,7 @@ export function OfferGallery({
   const reduce = useHydratedReducedMotion()
   const [paused, setPaused] = useState(false)
   const holds = useRef({ hover: false, focus: false, contact: false, manual: false, visible: false })
-  const hold = useRef<number | null>(null)
+  const resumeAfter = useRef(0)
 
   const scroll = (dir: 1 | -1) => {
     const el = track.current
@@ -87,20 +87,13 @@ export function OfferGallery({
   const releaseContact = (event: TouchEvent<HTMLDivElement>) => {
     if (hasGalleryContact(event)) return
     set('contact', false)
-    if (hold.current !== null) window.clearTimeout(hold.current)
-    hold.current = window.setTimeout(() => {
-      hold.current = null
-    }, 3500)
+    resumeAfter.current = performance.now() + 3500
   }
 
   useEffect(() => {
     const el = track.current
     if (!el) return
-    const clearTouch = () => {
-      if (hold.current !== null) window.clearTimeout(hold.current)
-      hold.current = null
-    }
-    if (reduce) return clearTouch
+    if (reduce) return
     const io = new IntersectionObserver(([entry]) => {
       holds.current.visible = entry.isIntersecting
     })
@@ -113,7 +106,7 @@ export function OfferGallery({
       const dt = last ? Math.min(64, t - last) : 16
       last = t
       const h = holds.current
-      const still = h.hover || h.focus || h.contact || hold.current !== null || h.manual || !h.visible
+      const still = h.hover || h.focus || h.contact || t < resumeAfter.current || h.manual || !h.visible
       if (still) {
         pos = el.scrollLeft
       } else {
@@ -129,7 +122,6 @@ export function OfferGallery({
     return () => {
       cancelAnimationFrame(raf)
       io.disconnect()
-      clearTouch()
     }
   }, [reduce])
 
@@ -188,7 +180,7 @@ export function OfferGallery({
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: Math.min(i, 4) * 0.06, ease: EASE }}
             >
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line-subtle bg-surface-base transition-shadow hover:shadow-[0_14px_40px_rgba(76,29,149,0.10)]">
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line-subtle bg-surface-base transition-shadow hover:shadow-[0_14px_40px_rgba(75,42,62,0.10)]">
                 {media && <div className="relative aspect-[16/9] overflow-hidden bg-surface-overlay">
                   {img && (
                     <Image
