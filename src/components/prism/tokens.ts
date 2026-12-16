@@ -141,15 +141,15 @@ export type PrismTokens = typeof prismTokens;
  * Prefer the prism / ui components for new code; this map is the porting bridge.
  */
 export const PRISM_TOKENS = {
-  background: '252 248 241',
-  foreground: '25 21 41',
+  background: 'var(--surface-base)',
+  foreground: 'var(--text-primary)',
   card: 'var(--surface-frost)',
   cardForeground: 'var(--text-primary)',
   border: 'var(--border-default)',
   muted: 'var(--surface-overlay)',
   mutedForeground: 'var(--text-secondary)',
-  primary: '103 65 162',
-  primaryForeground: '#ffffff',
+  primary: 'var(--copper)',
+  primaryForeground: 'var(--surface-base)',
   accent: 'var(--cyan)',
   accentForeground: '#0a0a0a',
   destructive: 'var(--red)',

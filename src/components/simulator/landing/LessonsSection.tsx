@@ -209,7 +209,6 @@ function WhyBlock({ onRun }: { onRun: () => void }) {
   const W = SIM_WHY
   return (
     <motion.div
-      key={reduce ? 'static' : 'animated'}
       id={W.id}
       className="mt-24 grid gap-12 rounded-3xl border border-line-subtle bg-surface-raised p-8 md:p-12 lg:grid-cols-12 lg:gap-16"
       initial={reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}

@@ -111,3 +111,14 @@ test('the selected simulator sector and pace stand out on Midnight', async ({ pa
     expect(contrast(border, panel)).toBeGreaterThanOrEqual(3)
   }
 })
+
+test('the simulator action keeps keyboard focus when motion preferences change', async ({ page }) => {
+  await page.goto('/ai-transformation/simulator')
+  const action = page.locator('#why-we-built-this button').first()
+  await action.focus()
+  for (const reducedMotion of ['reduce', 'no-preference'] as const) {
+    await page.emulateMedia({ reducedMotion })
+    await page.waitForTimeout(200)
+    await expect(action).toBeFocused()
+  }
+})

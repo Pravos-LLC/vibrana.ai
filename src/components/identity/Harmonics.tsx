@@ -43,7 +43,7 @@ export function Harmonics() {
         worker = new Worker(new URL('./harmonics.worker.ts', import.meta.url))
         worker.onmessage = ({ data }: MessageEvent<ImageBitmap>) => {
           busy = false
-          if (!pending) {
+          if (!pending && visible && !document.hidden) {
             context.clearRect(0, 0, 715, 416)
             context.drawImage(data, 0, 0, 715, 416)
             painted = phase
@@ -58,7 +58,7 @@ export function Harmonics() {
           worker?.terminate()
           worker = undefined
           busy = false
-          paint()
+          if (visible && !document.hidden) paint()
         }
       } catch {
         // Some embedded browsers disallow workers. Keep the same drawing and controls.

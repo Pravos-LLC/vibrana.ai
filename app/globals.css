@@ -797,7 +797,10 @@ button:focus-visible {
   border-color: var(--border-default);
 }
 
-/* Spinner */
+/* Keep the active submit indicator as legible as its label. */
+.prism-light .btn-primary[aria-busy="true"]:disabled { opacity: 1; }
+.prism-light .btn-primary .spinner { border-color: currentColor; border-top-color: transparent; }
+
 .prism-light .spinner {
   display: inline-block;
   width: 14px;
