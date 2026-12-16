@@ -46,12 +46,12 @@ export const CURRICULUM_COMPARISON: {
 
 // Each step has its own engraved illustration.
 export const CURRICULUM_HOW_IT_WORKS = [
-  { title: 'Map the org', description: 'We build a machine-readable Company Brain: how work flows between the teams, projects, tools, and information sources in scope. Your team decides what goes in.', image: '/assets/curriculum/engraved/how-it-works/map-the-org.webp', imageAlt: 'An unfolded map', accents: ['124,58,237', '59,130,246'] as [string, string] },
-  { title: 'Interview stakeholders', description: 'We sit with the people who run the work to learn how each function actually operates today.', image: '/assets/curriculum/engraved/how-it-works/interview-stakeholders.webp', imageAlt: 'Two people in conversation', accents: ['59,130,246', '45,212,191'] as [string, string] },
-  { title: 'Assess AI-readiness per department', description: 'A structured readiness assessment for every team, so we build for where each one really is, not an average.', image: '/assets/curriculum/engraved/how-it-works/assess-readiness.webp', imageAlt: 'A checklist', accents: ['45,212,191', '74,222,128'] as [string, string] },
-  { title: 'Inventory the workflows', description: 'With the leads you name, we catalog the repetitive work worth handing to AI and rank it by impact, factoring in your quarterly and annual OKRs.', image: '/assets/curriculum/engraved/how-it-works/inventory-workflows.webp', imageAlt: 'A file of index cards', accents: ['74,222,128', '245,158,11'] as [string, string] },
-  { title: 'Ship role-specific curricula', description: 'Each function gets a learning journey built from your Company Brain, with real assignments tied to live company work, not toy exercises.', image: '/assets/curriculum/engraved/how-it-works/ship-curricula.webp', imageAlt: 'A stack of books', accents: ['245,158,11', '239,68,68'] as [string, string] },
-  { title: 'Hand it over', description: 'You keep the Company Brain and every curriculum, and re-run them as you hire and grow. No retainer required.', image: '/assets/curriculum/engraved/how-it-works/hand-it-over.webp', imageAlt: 'One hand passes a book to another', accents: ['239,68,68', '124,58,237'] as [string, string] },
+  { title: 'Map the org', description: 'We build a machine-readable Company Brain: how work flows between the teams, projects, tools, and information sources in scope. Your team decides what goes in.', image: '/assets/curriculum/engraved/how-it-works/map-the-org.webp', imageAlt: 'An unfolded map' },
+  { title: 'Interview stakeholders', description: 'We sit with the people who run the work to learn how each function actually operates today.', image: '/assets/curriculum/engraved/how-it-works/interview-stakeholders.webp', imageAlt: 'Two people in conversation' },
+  { title: 'Assess AI-readiness per department', description: 'A structured readiness assessment for every team, so we build for where each one really is, not an average.', image: '/assets/curriculum/engraved/how-it-works/assess-readiness.webp', imageAlt: 'A checklist' },
+  { title: 'Inventory the workflows', description: 'With the leads you name, we catalog the repetitive work worth handing to AI and rank it by impact, factoring in your quarterly and annual OKRs.', image: '/assets/curriculum/engraved/how-it-works/inventory-workflows.webp', imageAlt: 'A file of index cards' },
+  { title: 'Ship role-specific curricula', description: 'Each function gets a learning journey built from your Company Brain, with real assignments tied to live company work, not toy exercises.', image: '/assets/curriculum/engraved/how-it-works/ship-curricula.webp', imageAlt: 'A stack of books' },
+  { title: 'Hand it over', description: 'You keep the Company Brain and every curriculum, and re-run them as you hire and grow. No retainer required.', image: '/assets/curriculum/engraved/how-it-works/hand-it-over.webp', imageAlt: 'One hand passes a book to another' },
 ]
 
 /**
@@ -72,9 +72,9 @@ export const CURRICULUM_PRICING = {
   finalCta: { headline: "Pick the roles. We'll build the journeys.", button: { label: 'Take the assessment', href: '/ai-readiness' } },
   // Plain-language "why three parts" for the model explainer on the page.
   modelExplainer: [
-    { part: 'Base', plain: 'A one-time build', detail: "Interview your stakeholders, map your Company Brain, customize a journey for each department.", image: '/assets/curriculum/engraved/pricing/pricing-base.webp', imageAlt: 'A carved stone base', accents: ['124,58,237', '59,130,246'] as [string, string] },
-    { part: 'Per learner', plain: 'Scales with who you enroll', detail: 'Every person on a journey. Enroll a department, a function, or the whole company.', image: '/assets/curriculum/engraved/pricing/pricing-per-learner.webp', imageAlt: 'A learner at a laptop', accents: ['59,130,246', '45,212,191'] as [string, string] },
-    { part: 'Per week', plain: 'Scales with how long we run it', detail: 'We adapt the curriculum every week off daily feedback, so a 12-week program compounds more than a 6-week one.', image: '/assets/curriculum/engraved/pricing/pricing-per-week.webp', imageAlt: 'A desktop calendar', accents: ['45,212,191', '124,58,237'] as [string, string] },
+    { part: 'Base', plain: 'A one-time build', detail: "Interview your stakeholders, map your Company Brain, customize a journey for each department.", image: '/assets/curriculum/engraved/pricing/pricing-base.webp', imageAlt: 'A carved stone base' },
+    { part: 'Per learner', plain: 'Scales with who you enroll', detail: 'Every person on a journey. Enroll a department, a function, or the whole company.', image: '/assets/curriculum/engraved/pricing/pricing-per-learner.webp', imageAlt: 'A learner at a laptop' },
+    { part: 'Per week', plain: 'Scales with how long we run it', detail: 'We adapt the curriculum every week off daily feedback, so a 12-week program compounds more than a 6-week one.', image: '/assets/curriculum/engraved/pricing/pricing-per-week.webp', imageAlt: 'A desktop calendar' },
   ],
 }
 

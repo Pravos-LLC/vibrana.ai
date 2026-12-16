@@ -1,4 +1,5 @@
 'use client';
+import { visualStrokes } from './tokens';
 import { PublicDemoImg } from '@/src/components/PublicDemoImage'
 
 import React, { useEffect, useRef, useState } from 'react';
@@ -36,8 +37,8 @@ import { cn } from './utils/cn';
  */
 
 const PRISM = {
-  violet: [124, 58, 237] as const,
-  cyan: [45, 212, 191] as const,
+  violet: visualStrokes.plum,
+  cyan: visualStrokes.gold,
 };
 
 export type ResolutionLadderTrigger = 'inview' | 'load' | 'hover' | 'scroll';

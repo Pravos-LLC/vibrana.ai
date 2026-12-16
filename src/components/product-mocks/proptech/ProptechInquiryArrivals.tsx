@@ -70,7 +70,7 @@ export function ProptechInquiryArrivals({ t = 1 }: ProptechInquiryArrivalsProps)
                     opacity: arrive,
                     transform: `translateY(${(1 - arrive) * -14}px)`,
                     background: selected
-                      ? `rgba(124,58,237,${0.05 * strip})`
+                      ? `color-mix(in srgb, var(--visual-plum) ${(0.05 * strip) * 100}%, transparent)`
                       : undefined,
                   }}
                 >
@@ -113,8 +113,8 @@ export function ProptechInquiryArrivals({ t = 1 }: ProptechInquiryArrivalsProps)
                       style={{
                         opacity: strip,
                         color: 'var(--emerald-strong)',
-                        borderColor: 'rgba(74,222,128,0.35)',
-                        background: 'rgba(74,222,128,0.10)',
+                        borderColor: 'color-mix(in srgb, var(--emerald-strong) 35%, transparent)',
+                        background: 'color-mix(in srgb, var(--emerald-strong) 10%, transparent)',
                       }}
                     >
                       <ShieldCheck className="h-2.5 w-2.5" />
@@ -152,14 +152,14 @@ export function ProptechInquiryArrivals({ t = 1 }: ProptechInquiryArrivalsProps)
                   key={step.label}
                   className="flex items-center gap-3 rounded-xl border bg-white px-3 py-2.5"
                   style={{
-                    borderColor: `rgba(124,58,237,${0.08 + 0.2 * on})`,
+                    borderColor: `color-mix(in srgb, var(--visual-plum) ${(0.08 + 0.2 * on) * 100}%, transparent)`,
                     opacity: 0.4 + 0.6 * on,
                   }}
                 >
                   <span
                     className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
                     style={{
-                      background: on > 0.5 ? 'var(--gradient-prism)' : 'var(--surface-overlay)',
+                      background: on > 0.5 ? 'var(--gradient-prism-fill)' : 'var(--surface-overlay)',
                       color: on > 0.5 ? '#fff' : 'var(--text-tertiary)',
                     }}
                   >

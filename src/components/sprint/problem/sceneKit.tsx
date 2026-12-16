@@ -9,13 +9,12 @@ import { cn } from '@/src/components/prism/utils/cn'
  * deal in one after another (translate + rotate + fade, staggered springs), then a few ambient
  * loops keep it alive. `still` renders the final state with no motion at all.
  */
-export const VIOLET = '#7c3aed'
-export const BLUE = '#3b82f6'
-export const TEAL = '#2dd4bf'
-export const AMBER = '#f59e0b'
-export const RED = '#ef4444'
-export const GREEN = '#22c55e'
-export const PRISM = `linear-gradient(135deg, ${VIOLET} 0%, ${BLUE} 55%, ${TEAL} 100%)`
+export const PLUM = 'var(--visual-plum)'
+export const ROSE = 'var(--visual-rose)'
+export const GOLD = 'var(--visual-gold)'
+export const COPPER = 'var(--copper)'
+export const INK = 'var(--visual-ink)'
+export const RIBBON = `linear-gradient(135deg, ${PLUM} 0%, ${ROSE} 55%, ${GOLD} 100%)`
 
 type SceneState = { still: boolean; on: boolean; live: boolean }
 const SceneCtx = createContext<SceneState>({ still: true, on: true, live: true })
@@ -64,8 +63,8 @@ export const popVariants: Variants = {
 }
 
 export const drawVariants: Variants = {
-  hidden: { pathLength: 0, opacity: 0 },
-  show: { pathLength: 1, opacity: 1, transition: { duration: 0.9, ease: [0.23, 1, 0.32, 1] } },
+  hidden: { clipPath: 'inset(0% 100% 0% 0%)', opacity: 0 },
+  show: { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, transition: { duration: 0.9, ease: [0.23, 1, 0.32, 1] } },
 }
 
 /** A dealt part. Pass `variants` for a different entrance, `c` to tune the deal. */
@@ -106,8 +105,8 @@ export function Loop({ animate, duration = 3, times, delay = 0, ease = 'easeInOu
   )
 }
 
-/** The painted ground every scene sits on: two soft Prism washes over a card surface. */
-export function Scene({ still, tint = [VIOLET, BLUE], children, className }: { still: boolean; tint?: [string, string]; children: ReactNode; className?: string }) {
+/** The painted ground every scene sits on: two soft washes over a card surface. */
+export function Scene({ still, tint = [PLUM, ROSE], children, className }: { still: boolean; tint?: [string, string]; children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { amount: 0.4, once: true })
   const on = still || inView
@@ -119,7 +118,7 @@ export function Scene({ still, tint = [VIOLET, BLUE], children, className }: { s
       aria-hidden
       className={cn('relative h-[336px] w-full overflow-hidden rounded-3xl border border-line-subtle md:h-[400px]', className)}
       style={{
-        background: `radial-gradient(70% 80% at 12% 6%, color-mix(in srgb, ${tint[0]} 20%, transparent), transparent 72%), radial-gradient(70% 80% at 92% 100%, color-mix(in srgb, ${tint[1]} 18%, transparent), transparent 72%), var(--surface-raised)`,
+        background: `radial-gradient(70% 80% at 12% 6%, color-mix(in srgb, ${tint[0]} 12%, transparent), transparent 72%), radial-gradient(70% 80% at 92% 100%, color-mix(in srgb, ${tint[1]} 10%, transparent), transparent 72%), var(--surface-raised)`,
       }}
     >
       <SceneCtx.Provider value={{ still, on, live }}>
@@ -139,12 +138,12 @@ export function Scene({ still, tint = [VIOLET, BLUE], children, className }: { s
 /** Browser-style window frame used by the pilot and the shipped scene. */
 export function Win({ title, badge, children, className }: { title: string; badge?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <div className={cn('flex h-full w-full flex-col overflow-hidden rounded-xl border border-line bg-surface-base shadow-[0_28px_60px_-28px_rgba(76,29,149,0.5)]', className)}>
+    <div className={cn('flex h-full w-full flex-col overflow-hidden rounded-xl border border-line bg-surface-base shadow-[0_28px_60px_-28px_rgba(25,17,39,0.24)]', className)}>
       <div className="flex shrink-0 items-center gap-2 border-b border-line-subtle bg-surface-raised px-3 py-2">
         <span className="flex gap-1">
-          <span className="h-2 w-2 rounded-full" style={{ background: RED, opacity: 0.75 }} />
-          <span className="h-2 w-2 rounded-full" style={{ background: AMBER, opacity: 0.75 }} />
-          <span className="h-2 w-2 rounded-full" style={{ background: GREEN, opacity: 0.75 }} />
+          <span className="h-2 w-2 rounded-full" style={{ background: ROSE, opacity: 0.75 }} />
+          <span className="h-2 w-2 rounded-full" style={{ background: GOLD, opacity: 0.75 }} />
+          <span className="h-2 w-2 rounded-full" style={{ background: PLUM, opacity: 0.75 }} />
         </span>
         <span className="label-mono flex-1 truncate text-ink-tertiary">{title}</span>
         {badge}

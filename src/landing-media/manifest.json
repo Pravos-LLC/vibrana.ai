@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "totalBytes": 37549965,
+  "totalBytes": 37071100,
   "assets": [
     {
       "id": "eu-ai-act/eu-ai-act-explainer-full.mp4",
@@ -732,7 +732,7 @@
     },
     {
       "id": "readiness/readiness-assessment-16x9.mp4",
-      "path": "/assets/landing/readiness/readiness-assessment-16x9.43f1ec17.mp4",
+      "path": "/assets/landing/readiness/readiness-assessment-16x9.c09531f5.mp4",
       "kind": "video-loop",
       "page": "ai-readiness",
       "slot": "Assessment loop (desktop)",
@@ -740,14 +740,14 @@
       "alt": "The AI Readiness Assessment in use: answers move the archetype quadrant and maturity radar live, then the score and the report open",
       "width": 1280,
       "height": 720,
-      "duration": 12,
+      "duration": 10.3,
       "codecs": "h264",
-      "bytes": 582659,
-      "sha256": "43f1ec17b94c77ce1bdbf33f3e989ef39f86347a0c27f421d423f48bc0681b3a"
+      "bytes": 614666,
+      "sha256": "c09531f5aed743263d09fd4f8efb464e47f26ba75d67a4d479856254c74f4bb2"
     },
     {
       "id": "readiness/readiness-assessment-16x9.webm",
-      "path": "/assets/landing/readiness/readiness-assessment-16x9.b2cc07e1.webm",
+      "path": "/assets/landing/readiness/readiness-assessment-16x9.fc293878.webm",
       "kind": "video-loop",
       "page": "ai-readiness",
       "slot": "Assessment loop (desktop)",
@@ -755,14 +755,14 @@
       "alt": "The AI Readiness Assessment in use: answers move the archetype quadrant and maturity radar live, then the score and the report open",
       "width": 1280,
       "height": 720,
-      "duration": 12,
+      "duration": 10.3,
       "codecs": "av1",
-      "bytes": 471718,
-      "sha256": "b2cc07e1595e709818308fc79961405925afdb9173a7b8555ed91ecddb83e7b3"
+      "bytes": 513660,
+      "sha256": "fc293878529d6b441a286e55e939d5991dc965285b94e3ed4b9d102f3d3c715c"
     },
     {
       "id": "readiness/readiness-assessment-16x9-poster.webp",
-      "path": "/assets/landing/readiness/readiness-assessment-16x9-poster.383607e6.webp",
+      "path": "/assets/landing/readiness/readiness-assessment-16x9-poster.4db19d0b.webp",
       "kind": "poster",
       "page": "ai-readiness",
       "slot": "Poster for the 16x9 loop",
@@ -772,12 +772,12 @@
       "height": 720,
       "duration": null,
       "codecs": "webp",
-      "bytes": 35506,
-      "sha256": "383607e6f5b486ac38650d24de0ce8b68ffa4fcffe1899781cb441238b9105e8"
+      "bytes": 33838,
+      "sha256": "4db19d0bd55ea886b818f005d4293a0a2747860ff146aaaaa1384c31171f18c0"
     },
     {
       "id": "readiness/readiness-assessment-9x16.mp4",
-      "path": "/assets/landing/readiness/readiness-assessment-9x16.ad185a63.mp4",
+      "path": "/assets/landing/readiness/readiness-assessment-9x16.ec080ad8.mp4",
       "kind": "video-loop",
       "page": "ai-readiness",
       "slot": "Assessment loop (mobile)",
@@ -785,14 +785,14 @@
       "alt": "The AI Readiness Assessment in use: answers move the archetype quadrant and maturity radar live, then the score and the report open",
       "width": 720,
       "height": 1280,
-      "duration": 11.667,
+      "duration": 10.3,
       "codecs": "h264",
-      "bytes": 1050956,
-      "sha256": "ad185a63b83da49b62f54d86617dec3fc8f8027a36c67306f8eb806c5f516fc1"
+      "bytes": 1177365,
+      "sha256": "ec080ad8e225568e880f42a68d66c38c2b5b04bf52369a9e0b7eb369e72be26a"
     },
     {
       "id": "readiness/readiness-assessment-9x16.webm",
-      "path": "/assets/landing/readiness/readiness-assessment-9x16.f9fb921d.webm",
+      "path": "/assets/landing/readiness/readiness-assessment-9x16.a1063606.webm",
       "kind": "video-loop",
       "page": "ai-readiness",
       "slot": "Assessment loop (mobile)",
@@ -800,14 +800,14 @@
       "alt": "The AI Readiness Assessment in use: answers move the archetype quadrant and maturity radar live, then the score and the report open",
       "width": 720,
       "height": 1280,
-      "duration": 11.666,
+      "duration": 10.3,
       "codecs": "av1",
-      "bytes": 749302,
-      "sha256": "f9fb921dd41e67a64760c196eb47a325edbd324d1b260201362c6625c335770b"
+      "bytes": 752938,
+      "sha256": "a1063606cf2d4bfb106b6c9e5e9d0cba1d09eb2566539fe374dd3b30e6d9345d"
     },
     {
       "id": "readiness/readiness-assessment-9x16-poster.webp",
-      "path": "/assets/landing/readiness/readiness-assessment-9x16-poster.8606a920.webp",
+      "path": "/assets/landing/readiness/readiness-assessment-9x16-poster.a6e4b64f.webp",
       "kind": "poster",
       "page": "ai-readiness",
       "slot": "Poster for the 9x16 loop",
@@ -817,12 +817,12 @@
       "height": 1280,
       "duration": null,
       "codecs": "webp",
-      "bytes": 31604,
-      "sha256": "8606a92018f2936992cb2a999facf966268612720ccff44a26a29e812d80a1d9"
+      "bytes": 34738,
+      "sha256": "a6e4b64fa945168341d039e9f72335223f28dd1b59c3b357dd46862125704a0b"
     },
     {
       "id": "transformation/transformation-pathway-16x9.mp4",
-      "path": "/assets/landing/transformation/transformation-pathway-16x9.e4673c1d.mp4",
+      "path": "/assets/landing/transformation/transformation-pathway-16x9.1f8d2575.mp4",
       "kind": "video-loop",
       "page": "ai-transformation",
       "slot": "Pathway loop (desktop)",
@@ -830,14 +830,14 @@
       "alt": "A readiness report scrolling from the lowest-scoring areas to the step-by-step plan: start with one workflow, shore up the weakest area, build it, then measure it",
       "width": 1280,
       "height": 720,
-      "duration": 10.9,
+      "duration": 11.067,
       "codecs": "h264",
-      "bytes": 739154,
-      "sha256": "e4673c1d5a2d0997510312aac64fb1f623134ccf4b748edb96aa3215b71f3009"
+      "bytes": 1058859,
+      "sha256": "1f8d2575c7dce7c98f9587c6d4c2a086a4a4c44d2315e263fe4da62b3451356c"
     },
     {
       "id": "transformation/transformation-pathway-16x9.webm",
-      "path": "/assets/landing/transformation/transformation-pathway-16x9.3d4c2224.webm",
+      "path": "/assets/landing/transformation/transformation-pathway-16x9.0034bcf4.webm",
       "kind": "video-loop",
       "page": "ai-transformation",
       "slot": "Pathway loop (desktop)",
@@ -845,14 +845,14 @@
       "alt": "A readiness report scrolling from the lowest-scoring areas to the step-by-step plan: start with one workflow, shore up the weakest area, build it, then measure it",
       "width": 1280,
       "height": 720,
-      "duration": 10.9,
+      "duration": 11.066,
       "codecs": "av1",
-      "bytes": 668120,
-      "sha256": "3d4c22248d3a20942626d631aebf2572eac5d0a0082d8c0fe4e881c1bdbd8e03"
+      "bytes": 831970,
+      "sha256": "0034bcf4466336006ca8eb3fb8f466a7f554b2944ce5d493d8be5fc73b09aedc"
     },
     {
       "id": "transformation/transformation-pathway-16x9-poster.webp",
-      "path": "/assets/landing/transformation/transformation-pathway-16x9-poster.d1abe865.webp",
+      "path": "/assets/landing/transformation/transformation-pathway-16x9-poster.fd24f142.webp",
       "kind": "poster",
       "page": "ai-transformation",
       "slot": "Poster for the 16x9 loop",
@@ -862,12 +862,12 @@
       "height": 720,
       "duration": null,
       "codecs": "webp",
-      "bytes": 47026,
-      "sha256": "d1abe8657fe391091e4c63b115af3f2611671f24936236312039652b62d449ab"
+      "bytes": 53676,
+      "sha256": "fd24f142c98f9e1df2c20027c58dd6ba23d604e47d5285173cd0085f98d595e7"
     },
     {
       "id": "transformation/transformation-pathway-9x16.mp4",
-      "path": "/assets/landing/transformation/transformation-pathway-9x16.f0bb1291.mp4",
+      "path": "/assets/landing/transformation/transformation-pathway-9x16.1a7595ec.mp4",
       "kind": "video-loop",
       "page": "ai-transformation",
       "slot": "Pathway loop (mobile)",
@@ -875,14 +875,14 @@
       "alt": "A readiness report scrolling from the lowest-scoring areas to the step-by-step plan: start with one workflow, shore up the weakest area, build it, then measure it",
       "width": 720,
       "height": 1280,
-      "duration": 10.8,
+      "duration": 11.067,
       "codecs": "h264",
-      "bytes": 1470168,
-      "sha256": "f0bb1291c608c621062d2c8a7e4f4fdd38ea0eb2b13fc7df9de4d4bf72bcb148"
+      "bytes": 1904073,
+      "sha256": "1a7595ec3ea10880052f2bbedaaf1bf06bea5f0f611f9a4f69881bd086281a11"
     },
     {
       "id": "transformation/transformation-pathway-9x16.webm",
-      "path": "/assets/landing/transformation/transformation-pathway-9x16.16205f17.webm",
+      "path": "/assets/landing/transformation/transformation-pathway-9x16.5f7bfa5f.webm",
       "kind": "video-loop",
       "page": "ai-transformation",
       "slot": "Pathway loop (mobile)",
@@ -890,14 +890,14 @@
       "alt": "A readiness report scrolling from the lowest-scoring areas to the step-by-step plan: start with one workflow, shore up the weakest area, build it, then measure it",
       "width": 720,
       "height": 1280,
-      "duration": 10.8,
+      "duration": 11.066,
       "codecs": "av1",
-      "bytes": 1018226,
-      "sha256": "16205f1722c7be1886dce73f8b9203dbb32f5c25de9600da6b8af6e6714ad94e"
+      "bytes": 1300163,
+      "sha256": "5f7bfa5fc8b2dafe0ed5dd9efb8f6ecfd8e5a948b28b1ec584c9e3c973bb5f6b"
     },
     {
       "id": "transformation/transformation-pathway-9x16-poster.webp",
-      "path": "/assets/landing/transformation/transformation-pathway-9x16-poster.5a57ea50.webp",
+      "path": "/assets/landing/transformation/transformation-pathway-9x16-poster.bf4fc899.webp",
       "kind": "poster",
       "page": "ai-transformation",
       "slot": "Poster for the 9x16 loop",
@@ -907,12 +907,12 @@
       "height": 1280,
       "duration": null,
       "codecs": "webp",
-      "bytes": 53264,
-      "sha256": "5a57ea50de7c12cf6c6a1db34011d6cc413329f435ec9676e1a005cb74b4d622"
+      "bytes": 51990,
+      "sha256": "bf4fc89998d184ecabdb6e176d67635b6e12501bb77935eafe237ea01770711d"
     },
     {
       "id": "eu-ai-act/eu-assessment-16x9.mp4",
-      "path": "/assets/landing/eu-ai-act/eu-assessment-16x9.e78bfe0b.mp4",
+      "path": "/assets/landing/eu-ai-act/eu-assessment-16x9.e446fba3.mp4",
       "kind": "video-loop",
       "page": "eu-ai-act-readiness",
       "slot": "Assessment and report loop (desktop)",
@@ -920,14 +920,14 @@
       "alt": "The EU AI Act Readiness Assessment in use, then its report: scope, role, risk tier, readiness gauge, obligation timeline and first 90 days",
       "width": 1280,
       "height": 720,
-      "duration": 11.667,
+      "duration": 11.133,
       "codecs": "h264",
-      "bytes": 1522311,
-      "sha256": "e78bfe0b6a675f0d45b2405c03dfe28a802374a7e8f8b8b19daeed00ee0e2d28"
+      "bytes": 930246,
+      "sha256": "e446fba30156f6d7d6e11eab7d2bacb043c766bd7d050c38356cb3535f97f646"
     },
     {
       "id": "eu-ai-act/eu-assessment-16x9.webm",
-      "path": "/assets/landing/eu-ai-act/eu-assessment-16x9.da05e82b.webm",
+      "path": "/assets/landing/eu-ai-act/eu-assessment-16x9.b1b2687f.webm",
       "kind": "video-loop",
       "page": "eu-ai-act-readiness",
       "slot": "Assessment and report loop (desktop)",
@@ -935,14 +935,14 @@
       "alt": "The EU AI Act Readiness Assessment in use, then its report: scope, role, risk tier, readiness gauge, obligation timeline and first 90 days",
       "width": 1280,
       "height": 720,
-      "duration": 11.666,
+      "duration": 11.133,
       "codecs": "av1",
-      "bytes": 925584,
-      "sha256": "da05e82b23da1d287337d83148a36ce16962e79afd33e0bfe4e9752899e902a9"
+      "bytes": 572142,
+      "sha256": "b1b2687f8dbd216131a584c0cb99270741feca88e51f939baff8c82fe0de6ecd"
     },
     {
       "id": "eu-ai-act/eu-assessment-16x9-poster.webp",
-      "path": "/assets/landing/eu-ai-act/eu-assessment-16x9-poster.da420e13.webp",
+      "path": "/assets/landing/eu-ai-act/eu-assessment-16x9-poster.e3aa08f5.webp",
       "kind": "poster",
       "page": "eu-ai-act-readiness",
       "slot": "Poster for the 16x9 loop",
@@ -952,12 +952,12 @@
       "height": 720,
       "duration": null,
       "codecs": "webp",
-      "bytes": 42362,
-      "sha256": "da420e131e03ea89c642a9bd3866324c471180b80a9fbe056d4006a1b7fcc251"
+      "bytes": 44084,
+      "sha256": "e3aa08f52fe80f19d0d52ca927612cd760cd9ec55b8b6f33d04b40d7f07bef23"
     },
     {
       "id": "eu-ai-act/eu-assessment-9x16.mp4",
-      "path": "/assets/landing/eu-ai-act/eu-assessment-9x16.be82f2ee.mp4",
+      "path": "/assets/landing/eu-ai-act/eu-assessment-9x16.e7d4a055.mp4",
       "kind": "video-loop",
       "page": "eu-ai-act-readiness",
       "slot": "Assessment and report loop (mobile)",
@@ -965,14 +965,14 @@
       "alt": "The EU AI Act Readiness Assessment in use, then its report: scope, role, risk tier, readiness gauge, obligation timeline and first 90 days",
       "width": 720,
       "height": 1280,
-      "duration": 11.567,
+      "duration": 11.133,
       "codecs": "h264",
-      "bytes": 1832477,
-      "sha256": "be82f2ee5413d769e5fd684859702563adb4445654317a126cfe88b060a09ffd"
+      "bytes": 1322684,
+      "sha256": "e7d4a0554511a62c45daa5f26dd8e3887ed986b87df5946808a906a73785ff89"
     },
     {
       "id": "eu-ai-act/eu-assessment-9x16.webm",
-      "path": "/assets/landing/eu-ai-act/eu-assessment-9x16.524064a6.webm",
+      "path": "/assets/landing/eu-ai-act/eu-assessment-9x16.ae559f16.webm",
       "kind": "video-loop",
       "page": "eu-ai-act-readiness",
       "slot": "Assessment and report loop (mobile)",
@@ -980,14 +980,14 @@
       "alt": "The EU AI Act Readiness Assessment in use, then its report: scope, role, risk tier, readiness gauge, obligation timeline and first 90 days",
       "width": 720,
       "height": 1280,
-      "duration": 11.566,
+      "duration": 11.133,
       "codecs": "av1",
-      "bytes": 1119535,
-      "sha256": "524064a6cfbfb0303e0c922adb70fb00b805edab20f77e3f3bbfb900beeca019"
+      "bytes": 672125,
+      "sha256": "ae559f169d7b03f44b64c8679892a5492d194c9d18c15114105ef045cdc03c8b"
     },
     {
       "id": "eu-ai-act/eu-assessment-9x16-poster.webp",
-      "path": "/assets/landing/eu-ai-act/eu-assessment-9x16-poster.37f21648.webp",
+      "path": "/assets/landing/eu-ai-act/eu-assessment-9x16-poster.7d7af2f0.webp",
       "kind": "poster",
       "page": "eu-ai-act-readiness",
       "slot": "Poster for the 9x16 loop",
@@ -997,12 +997,12 @@
       "height": 1280,
       "duration": null,
       "codecs": "webp",
-      "bytes": 40600,
-      "sha256": "37f216486cc2b53ce401453fc747bc86d16491865ff4869a3bda3cfb837d7ced"
+      "bytes": 47062,
+      "sha256": "7d7af2f09b0e60f9d62d7ccd95e05fcf373364db1f6b98230a9dad530366c378"
     },
     {
       "id": "readiness/readiness-question.webp",
-      "path": "/assets/landing/readiness/readiness-question.4fd0aca6.webp",
+      "path": "/assets/landing/readiness/readiness-question.3cb6819f.webp",
       "kind": "image",
       "page": "ai-readiness",
       "slot": "Readiness assessment screenshot",
@@ -1011,12 +1011,12 @@
       "height": 1000,
       "duration": null,
       "codecs": "webp",
-      "bytes": 50682,
-      "sha256": "4fd0aca64e07993d0d768794edcf5d6f2dabdb95a11ab17c72d9061cab7f80d7"
+      "bytes": 49616,
+      "sha256": "3cb6819f5909147d716d5e6fc5f78e561e7dd98b1d8d05f6a3f16b49a63eea37"
     },
     {
       "id": "readiness/readiness-profile.webp",
-      "path": "/assets/landing/readiness/readiness-profile.222c5573.webp",
+      "path": "/assets/landing/readiness/readiness-profile.c3cadc1f.webp",
       "kind": "image",
       "page": "home",
       "slot": "Closing card readiness report screen (CLOSING_MOCK)",
@@ -1025,8 +1025,8 @@
       "height": 1000,
       "duration": null,
       "codecs": "webp",
-      "bytes": 44600,
-      "sha256": "222c55734dcfc07be6e39875f31f55d3355ab6de2c46cd0a1a4f764f4187b8da"
+      "bytes": 51094,
+      "sha256": "c3cadc1ffbc6e68843f7653dd1fe30e7a778ec74fb35c305caa47c67c7696cf9"
     },
     {
       "id": "home/aios-workspace-light.webp",

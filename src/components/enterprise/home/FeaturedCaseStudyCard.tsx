@@ -31,7 +31,7 @@ export interface FeaturedCaseStudyCardProps {
 export function FeaturedCaseStudyCard({ eyebrow, statement, metrics, attribution, cta, image, showProjectTeam, imageSide = 'left' }: FeaturedCaseStudyCardProps) {
   const reduce = useReducedMotion()
   return (
-    <RevealGroup className="overflow-hidden rounded-3xl border border-line-subtle bg-surface-raised shadow-[0_8px_40px_rgba(124,58,237,0.08)]">
+    <RevealGroup className="overflow-hidden rounded-3xl border border-line-subtle bg-surface-raised shadow-[0_8px_40px_rgba(139,99,180,0.08)]">
       <div className={imageSide === 'right' ? 'grid lg:grid-cols-[7fr_5fr]' : 'grid lg:grid-cols-[5fr_7fr]'}>
         <RevealItem distance={0} className={imageSide === 'right' ? 'relative p-3 lg:order-2 lg:p-4' : 'relative p-3 lg:p-4'}>
           <ParallaxMedia

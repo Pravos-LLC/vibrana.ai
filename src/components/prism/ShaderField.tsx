@@ -1,5 +1,6 @@
 'use client';
 
+import { visualStrokes } from './tokens';
 import React, { useEffect, useRef, useState } from 'react';
 import { cn } from './utils/cn';
 
@@ -51,9 +52,9 @@ interface Preset {
   blobAlpha: number;
 }
 
-const V = [124, 58, 237] as const;
-const B = [59, 130, 246] as const;
-const C = [45, 212, 191] as const;
+const V = visualStrokes.plum;
+const B = visualStrokes.rose;
+const C = visualStrokes.gold;
 
 const PRESETS: Record<'ambient' | 'card-fill' | 'monopo', Preset> = {
   ambient: {

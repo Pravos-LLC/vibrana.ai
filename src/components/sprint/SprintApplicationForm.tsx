@@ -108,7 +108,7 @@ export function SprintApplicationForm() {
   }
 
   return (
-    <form onSubmit={submit} aria-labelledby="fit-call-form-heading" className="rounded-2xl border border-line-subtle bg-surface-base p-6 shadow-[0_2px_24px_rgba(124,58,237,0.07)] md:p-8" noValidate>
+    <form onSubmit={submit} aria-labelledby="fit-call-form-heading" className="rounded-2xl border border-line-subtle bg-surface-base p-6 shadow-[0_2px_24px_rgba(25,17,39,0.07)] md:p-8" noValidate>
       <h3 id="fit-call-form-heading" className="font-display text-2xl font-semibold leading-tight tracking-tight text-ink">{SPRINT_FORM.heading}</h3>
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <Field label={SPRINT_FORM.labels.name} htmlFor="sprint-name" required>

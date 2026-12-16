@@ -29,7 +29,7 @@ export function RoadmapStrip({ result, label, caption, ghost }: { result: Simula
   return (
     <figure className="m-0">
       <figcaption className="label-mono mb-2 text-ink-tertiary">{caption}</figcaption>
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="block h-20 w-full overflow-visible text-brand-violet-strong" role="img" aria-label={label}>
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="block h-20 w-full overflow-visible text-copper" role="img" aria-label={label}>
         {[0.25, 0.5, 0.75].map((g) => (
           <line key={g} x1={0} x2={W} y1={y(g)} y2={y(g)} stroke="var(--border-subtle)" strokeWidth={1} vectorEffect="non-scaling-stroke" />
         ))}
@@ -41,7 +41,7 @@ export function RoadmapStrip({ result, label, caption, ghost }: { result: Simula
       {/* The half-adoption marker sits in HTML so it stays round when the strip stretches. */}
       <div className="relative -mt-20 h-20" aria-hidden>
         <motion.span
-          className="absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-surface-base bg-brand-violet-strong"
+          className="absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-surface-base bg-copper"
           initial={false}
           animate={{ left: `${(half.t / MONTHS) * 100}%`, top: `${(y(half.share) / H) * 100}%` }}
           transition={transition}

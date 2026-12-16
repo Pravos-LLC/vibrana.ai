@@ -2,10 +2,7 @@
 
 import { useState } from 'react'
 
-// Ordinal violet ramp, largest part strongest. Light: dark to light on white (light end 2.65:1).
-// Dark: the same order runs light to dark, so the largest part keeps the most contrast on the
-// dark surface. Classes, not inline hex, so the theme can swap them.
-const RAMP = ['bg-[#4c1d95] dark:bg-[#c4b5fd]', 'bg-[#7c3aed] dark:bg-[#8b5cf6]', 'bg-[#a78bfa] dark:bg-[#6d28d9]']
+const RAMP = ['bg-(--visual-plum)', 'bg-(--visual-rose)', 'bg-(--visual-gold)']
 
 /**
  * ChallengeSplit — one 100% bar split into ordered parts (BCG's 70 / 20 / 10). Values sit

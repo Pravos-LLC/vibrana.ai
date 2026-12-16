@@ -1,3 +1,6 @@
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { LearningDashboardPreview, LessonCollage, ReadinessProfilePreview } from '@/src/components/curriculum/PlatformPreviews'
 import { CURRICULUM_HERO_GEOMETRY } from '@/src/curriculum-content'
 import { describe, expect, it } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
@@ -5,14 +8,27 @@ import { join } from 'node:path'
 import { ROLE_CATEGORIES, roleImageSrc } from '@/src/role-visuals'
 import { STICKER_THEMES } from '@/src/swag-content'
 describe('public demo constructed media', () => {
-  it('the learning hero reserves the synthetic SVG intrinsic aspect ratio', () => {
+  it('the learning hero reserves the collage ratio and uses the real lesson captures', () => {
+    const hero = renderToStaticMarkup(createElement(LessonCollage))
+    expect(hero).toContain(`aspect-ratio:${CURRICULUM_HERO_GEOMETRY.width} / ${CURRICULUM_HERO_GEOMETRY.height}`)
+    for (const asset of ['imagery/engraving/ledger.webp', 'curriculum/screenshots/daily-lesson-desktop.webp', 'curriculum/screenshots/daily-lesson-mobile.webp']) {
+      expect(existsSync(join(process.cwd(), 'public/assets', asset))).toBe(true)
+      expect(hero.replaceAll('%2F', '/')).toContain('/assets/' + asset)
+    }
+  })
+  it('the learning previews show two distinct, clearly labeled demos instead of wireframes', () => {
     const page = readFileSync(join(process.cwd(), 'src/views/CurriculumPage.tsx'), 'utf8')
-    const declared = page.match(/src=\{"\/assets\/public-demo\/platform-hero\.svg"\}\s+alt=""\s+width=\{CURRICULUM_HERO_GEOMETRY.width\}\s+height=\{CURRICULUM_HERO_GEOMETRY.height\}/)
-    const svg = readFileSync(join(process.cwd(), 'public/assets/public-demo/platform-hero.svg'), 'utf8')
-    const intrinsic = svg.match(/\bwidth="(\d+)" height="(\d+)"/)
-    expect(declared).not.toBeNull()
-    expect(intrinsic).not.toBeNull()
-    expect([CURRICULUM_HERO_GEOMETRY.width, CURRICULUM_HERO_GEOMETRY.height].map(String)).toEqual(intrinsic!.slice(1))
+    expect(page).not.toContain('/assets/public-demo/')
+    expect(page).toContain('<ReadinessProfilePreview />')
+    expect(page).toContain('<LearningDashboardPreview />')
+    const profile = renderToStaticMarkup(createElement(ReadinessProfilePreview))
+    const dashboard = renderToStaticMarkup(createElement(LearningDashboardPreview))
+    for (const preview of [profile, dashboard]) {
+      expect(preview).toContain('Demo data')
+      expect(preview).toContain('data-theme="light"')
+    }
+    expect(profile).toContain('Workflow Automation')
+    expect(dashboard).toContain('Daily active learners')
   })
   it('the desktop learning heading keeps one responsive break before the font accent', () => {
     const page = readFileSync(join(process.cwd(), 'src/views/CurriculumPage.tsx'), 'utf8')

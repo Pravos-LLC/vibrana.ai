@@ -37,7 +37,7 @@ import { SectorLogo } from './SectorLogo'
 import { OfferGallery } from './OfferGallery'
 import { WhyOutsideHelp } from './WhyOutsideHelp'
 import { AnimatedNumber } from './AnimatedNumber'
-import { CAPACITY_GREEN } from './dept'
+import { CAPACITY_GREEN, COST_RUN } from './dept'
 
 const D = SIM_DASH
 export const panel = 'rounded-2xl border border-line-subtle bg-surface-base'
@@ -100,9 +100,9 @@ export function ResultView(props: ResultViewProps) {
                   <li key={s.id}>
                     <a
                       href={`#${s.id}`}
-                      className={`relative block rounded-lg px-3 py-1.5 type-sm transition-colors ${active === s.id ? 'bg-[rgba(124,58,237,0.07)] font-medium text-ink' : 'text-ink-secondary hover:text-ink'}`}
+                      className={`relative block rounded-lg px-3 py-1.5 type-sm transition-colors ${active === s.id ? 'bg-brand-violet-strong/10 font-medium text-ink' : 'text-ink-secondary hover:text-ink'}`}
                     >
-                      {active === s.id && <span aria-hidden className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-[linear-gradient(180deg,#7c3aed,#3b82f6)]" />}
+                      {active === s.id && <span aria-hidden className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-[linear-gradient(180deg,var(--visual-plum),var(--visual-rose))]" />}
                       {s.label}
                     </a>
                   </li>
@@ -293,7 +293,7 @@ export function CompanyLogo({ profile, name, size }: { profile?: CompanyProfile 
   return (
     <span
       aria-hidden
-      className="inline-flex flex-none items-center justify-center rounded-lg bg-[linear-gradient(135deg,#7c3aed,#3b82f6)] font-display font-semibold text-white"
+      className="inline-flex flex-none items-center justify-center rounded-lg [background:var(--gradient-prism-fill)] font-display font-semibold text-white"
       style={{ width: size, height: size, fontSize: size * 0.44 }}
     >
       {name.trim().charAt(0).toUpperCase()}
@@ -335,7 +335,7 @@ function CompanyHeader({ result, profile, name, currency }: { result: SimulatorR
   const read = profile?.summary ? { aiRole: profile.aiRole, levers: profile.levers } : fallback
   return (
     <div className={`${panel} relative overflow-hidden p-5 md:p-6`}>
-      <span aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.10),transparent_65%)]" />
+      <span aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(183,101,54,0.10),transparent_65%)]" />
       <div className={`relative grid gap-5 ${shot ? 'sm:grid-cols-[minmax(0,1fr)_13rem]' : ''}`}>
         <div className="min-w-0">
           <div className="flex items-center gap-3">
@@ -379,7 +379,7 @@ function CompanyHeader({ result, profile, name, currency }: { result: SimulatorR
           ) : null}
         </div>
         {shot && (
-          <figure className="hidden self-start overflow-hidden rounded-xl border border-line-subtle bg-surface-raised shadow-[0_12px_30px_rgba(30,27,75,0.10)] sm:block">
+          <figure className="hidden self-start overflow-hidden rounded-xl border border-line-subtle bg-surface-raised shadow-[0_12px_30px_rgba(25,21,41,0.10)] sm:block">
             <div className="flex items-center gap-1 border-b border-line-subtle px-2.5 py-1.5" aria-hidden>
               <span className="h-1.5 w-1.5 rounded-full bg-[#ff5f57]" />
               <span className="h-1.5 w-1.5 rounded-full bg-[#febc2e]" />
@@ -529,17 +529,17 @@ function Kpi({
 }) {
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border p-4 md:p-5 ${featured ? 'border-[rgba(22,163,74,0.28)] bg-[linear-gradient(160deg,rgba(22,163,74,0.07),rgba(45,212,191,0.04)_60%,transparent)]' : 'border-line-subtle bg-surface-base'}`}
+      className={`relative overflow-hidden rounded-2xl border p-4 md:p-5 ${featured ? 'border-[rgba(72,130,99,0.35)] bg-[linear-gradient(160deg,rgba(72,130,99,0.07),rgba(72,130,99,0.04)_60%,transparent)]' : 'border-line-subtle bg-surface-base'}`}
     >
       <p className="type-xs font-medium text-ink-tertiary">{label}</p>
       <p className="mt-2 flex flex-wrap items-baseline gap-x-1.5">
         <span className="font-display type-2xl font-semibold tracking-tight text-ink tabular-nums">{main}</span>
         {unit && !featured && <span className="type-xs font-medium text-ink-tertiary">{unit}</span>}
       </p>
-      {unit && featured && <p className="type-xs font-semibold text-[#15803d]">{unit}</p>}
+      {unit && featured && <p className="type-xs font-semibold text-ink-secondary">{unit}</p>}
       {range && rangeText && (
         <div className="mt-2">
-          <RangeBar range={range} color={featured ? CAPACITY_GREEN : '#334155'} />
+          <RangeBar range={range} color={featured ? CAPACITY_GREEN : COST_RUN} />
           <p className="mt-1 type-xs tabular-nums text-ink-secondary">
             {D.kpi.range} {rangeText}
           </p>
@@ -558,7 +558,7 @@ function RangeBar({ range, color }: { range: Range; color: string }) {
   const mid = ((range.central - range.low) / span) * 100
   return (
     <div className="relative h-3" aria-hidden>
-      <span className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full" style={{ background: `linear-gradient(90deg, ${color}22, ${color}55)` }} />
+      <span className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full" style={{ background: `linear-gradient(90deg, color-mix(in srgb, ${color} 13%, transparent), color-mix(in srgb, ${color} 33%, transparent))` }} />
       <motion.span
         className="absolute top-1/2 h-3 w-1 -translate-y-1/2 rounded-full"
         style={{ background: color }}
@@ -576,11 +576,11 @@ function Gauge({ share }: { share: number }) {
   const len = Math.PI * r
   return (
     <svg width="44" height="26" viewBox="0 0 44 26" className="absolute right-4 top-4" aria-hidden>
-      <path d="M6 22 A16 16 0 0 1 38 22" fill="none" stroke="rgba(15,15,17,0.08)" strokeWidth="4" strokeLinecap="round" />
+      <path d="M6 22 A16 16 0 0 1 38 22" fill="none" stroke="var(--border-subtle)" strokeWidth="4" strokeLinecap="round" />
       <motion.path
         d="M6 22 A16 16 0 0 1 38 22"
         fill="none"
-        stroke="#334155"
+        stroke={COST_RUN}
         strokeWidth="4"
         strokeLinecap="round"
         strokeDasharray={len}
@@ -601,8 +601,8 @@ function Spark({ values }: { values: number[] }) {
   const at12 = (12 / (values.length - 1)) * w
   return (
     <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} className="mt-2" aria-hidden>
-      <motion.path d={d} fill="none" stroke="#7c3aed" strokeWidth="1.8" strokeLinecap="round" initial={false} animate={{ d }} transition={{ duration: 0.6, ease: EASE }} />
-      <line x1={at12} x2={at12} y1={2} y2={h} stroke="rgba(15,15,17,0.18)" strokeDasharray="2 2" />
+      <motion.path d={d} fill="none" stroke="var(--visual-plum)" strokeWidth="1.8" strokeLinecap="round" initial={false} animate={{ d }} transition={{ duration: 0.6, ease: EASE }} />
+      <line x1={at12} x2={at12} y1={2} y2={h} stroke="var(--border-default)" strokeDasharray="2 2" />
     </svg>
   )
 }
@@ -616,7 +616,7 @@ function EfficiencyKpi({ result, currency }: { result: SimulatorResult; currency
         <span className="font-display type-3xl font-semibold tracking-tight tabular-nums text-ink">
           <AnimatedNumber value={h.hoursFreed.central} format={aboutFmt} />
         </span>
-        <span className="type-sm font-medium text-[#15803d]">{D.efficiency.kpiUnit}</span>
+        <span className="type-sm font-medium text-ink-secondary">{D.efficiency.kpiUnit}</span>
       </p>
       <p className="type-xs tabular-nums text-ink-secondary">
         {D.kpi.range} {formatRange(h.hoursFreed)} · {formatMoneyRange(h.capacityValue, currency)} {D.departments.perMonth}

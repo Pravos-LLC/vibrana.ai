@@ -3,15 +3,15 @@
 import { motion } from 'framer-motion'
 import { FileText, FolderOpen } from 'lucide-react'
 import { SPRINT_PROBLEM } from '@/src/ai-build-sprint-content'
-import { AMBER, BLUE, Chip, G, Loop, P, PRISM, RED, Scene, TEAL, VIOLET, useMarch } from './sceneKit'
+import { COPPER, Chip, G, GOLD, Loop, P, PLUM, RIBBON, ROSE, Scene, useMarch } from './sceneKit'
 
 const { scene, visualCaptions } = SPRINT_PROBLEM
 
 const SLIDES = [
-  { c: VIOLET, r: -13, from: -26 },
-  { c: BLUE, r: -6, from: 22 },
-  { c: TEAL, r: 5, from: -18 },
-  { c: AMBER, r: -2, from: 30 },
+  { c: PLUM, r: -13, from: -26 },
+  { c: ROSE, r: -6, from: 22 },
+  { c: GOLD, r: 5, from: -18 },
+  { c: COPPER, r: -2, from: 30 },
 ]
 
 function Lines({ n = 3, w = [86, 62, 74] }: { n?: number; w?: number[] }) {
@@ -36,7 +36,7 @@ function Dashes() {
 /** Line 2: slides riffle past like a shuffled deck and land on "Next steps"; the build folder stays empty. */
 export function DeckScene({ still }: { still: boolean }) {
   return (
-    <Scene still={still} tint={[BLUE, TEAL]}>
+    <Scene still={still} tint={[ROSE, GOLD]}>
       <G className="absolute left-[6%] top-[8%] h-[66%] w-[62%] md:h-[70%] md:w-[60%]" stagger={0.14}>
         {SLIDES.map((s, i) => (
           <P key={i} c={{ y: -90, x: s.from * 3, r: s.from, to: s.r }} className="absolute inset-0">
@@ -47,7 +47,7 @@ export function DeckScene({ still }: { still: boolean }) {
               duration={6}
               ease="easeInOut"
             >
-              <div className="h-full w-full overflow-hidden rounded-xl border border-line bg-surface-base shadow-[0_18px_34px_-18px_rgba(30,41,99,0.5)]">
+              <div className="h-full w-full overflow-hidden rounded-xl border border-line bg-surface-base shadow-[0_18px_34px_-18px_rgba(25,17,39,0.24)]">
                 <div className="h-[22%]" style={{ background: s.c, opacity: 0.9 }} />
                 <div className="p-3">
                   <span className="block h-2.5 w-1/2 rounded-full" style={{ background: s.c, opacity: 0.35 }} />
@@ -58,21 +58,21 @@ export function DeckScene({ still }: { still: boolean }) {
           </P>
         ))}
         <P c={{ y: -110, x: -40, r: 16, to: -1.5 }} className="absolute inset-0">
-          <div className="h-full w-full overflow-hidden rounded-xl border border-line-strong bg-surface-base shadow-[0_28px_50px_-20px_rgba(76,29,149,0.55)]">
-            <div className="flex h-[22%] items-center px-3" style={{ background: PRISM }}>
-              <span className="text-[15px] font-semibold tracking-tight text-white md:text-[17px]">{scene.slideTitle}</span>
+          <div className="h-full w-full overflow-hidden rounded-xl border border-line-strong bg-surface-base shadow-[0_28px_50px_-20px_rgba(25,17,39,0.24)]">
+            <div className="flex h-[22%] items-center px-3" style={{ background: RIBBON }}>
+              <span className="text-[15px] font-semibold tracking-tight text-surface-base md:text-[17px]">{scene.slideTitle}</span>
             </div>
             <div className="grid grid-cols-[1fr_auto] items-end gap-3 p-3">
               <div>
                 {[0, 1, 2].map((i) => (
                   <span key={i} className="mt-2 flex items-center gap-2">
-                    <span className="h-2 w-2 shrink-0 rounded-full border-2" style={{ borderColor: [VIOLET, BLUE, TEAL][i] }} />
+                    <span className="h-2 w-2 shrink-0 rounded-full border-2" style={{ borderColor: [PLUM, ROSE, GOLD][i] }} />
                     <span className="h-1.5 rounded-full bg-surface-overlay" style={{ width: `${[88, 66, 76][i]}%` }} />
                   </span>
                 ))}
               </div>
               <svg viewBox="0 0 40 28" className="h-8 w-12 md:h-10 md:w-14" fill="none">
-                <path d="M2 24 L12 14 L20 18 L36 4" stroke={BLUE} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" opacity={0.7} />
+                <path d="M2 24 L12 14 L20 18 L36 4" stroke={ROSE} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" opacity={0.7} />
               </svg>
             </div>
           </div>
@@ -80,7 +80,7 @@ export function DeckScene({ still }: { still: boolean }) {
       </G>
 
       <P c={{ x: -24, y: 20, r: -10, to: -2 }} className="absolute bottom-[8%] left-[6%]">
-        <Chip dot={RED}>
+        <Chip dot={ROSE}>
           <span className="inline-flex items-center gap-1.5">
             <FileText aria-hidden className="h-3 w-3" strokeWidth={2} />
             {visualCaptions[1]}

@@ -92,7 +92,7 @@ function DesktopSequence({ phases }: { phases: Phase[] }) {
   return (
     <div className="relative hidden gap-16 lg:grid lg:grid-cols-[1fr_1fr]" style={{ ['--step-h' as string]: STEP_H }}>
       <div className="sticky top-28 self-start">
-        <div className="relative aspect-4/3 w-full overflow-hidden rounded-3xl border border-line-subtle shadow-[0_12px_48px_rgba(124,58,237,0.12)]">
+        <div className="relative aspect-4/3 w-full overflow-hidden rounded-3xl border border-line-subtle shadow-[0_12px_48px_rgba(139,99,180,0.12)]">
           {phases.map((p, i) => (
             <motion.div
               key={p.image.src}

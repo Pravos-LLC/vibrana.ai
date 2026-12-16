@@ -14,6 +14,8 @@ Start with the route and its existing content module. Keep the promise, supporti
 
 [app/globals.css](app/globals.css) contains the Tailwind 4 theme, semantic variables and component styles. The document's `data-theme` selects Paper (light) or Midnight (dark). Use [the token exports](src/components/prism/tokens.ts) for other renderers. Keep the existing Prism component names so the same changes reach all routes.
 
+Use `--visual-plum`, `--visual-rose`, `--visual-gold` and `--visual-ink` for diagrams, animated screens and canvas lettering. Check both themes at phone and desktop sizes. Apply photo treatments only to photography. Keep product captures opaque and free of washes. Label simulated data and use a populated example for each dashboard.
+
 | Purpose | Tailwind | Paper | Midnight |
 | --- | --- | --- | --- |
 | Page | bg-surface-base | #FCF8F1 | #100E1B |

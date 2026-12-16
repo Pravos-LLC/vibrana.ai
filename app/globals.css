@@ -290,14 +290,14 @@
 
 :root {
   /* Effects — repointed to Prism hues (low-alpha colored glows, no grey) */
-  --glow-emerald: 0 0 60px rgba(45, 212, 191, 0.18);
+  --glow-emerald: 0 0 60px rgba(218, 150, 80, 0.18);
   --glow-amber:   0 0 60px rgba(245, 158, 11, 0.18);
   --glow-lime:    0 0 60px rgba(74, 222, 128, 0.18);
-  --glow-purple:  0 0 60px rgba(124, 58, 237, 0.18);
+  --glow-purple:  0 0 60px rgba(139, 99, 180, 0.18);
 
   /* Gradient shorthands — repointed to Prism prism/regenerative */
-  --gradient-primary: linear-gradient(135deg, #7c3aed 0%, #2dd4bf 100%);
-  --gradient-success: linear-gradient(135deg, #4ade80 0%, #2dd4bf 100%);
+  --gradient-primary: var(--gradient-prism-fill);
+  --gradient-success: linear-gradient(135deg, #45846a, #527c73);
   --gradient-warning: linear-gradient(90deg,  #f59e0b 0%, #fcd34d 100%);
 }
 
@@ -324,16 +324,16 @@
 /* Mesh Gradient Backgrounds */
 .mesh-gradient-hero {
   background:
-    radial-gradient(at 20% 30%, rgba(124, 58, 237, 0.06) 0px, transparent 50%),
-    radial-gradient(at 80% 20%, rgba(59, 130, 246, 0.07) 0px, transparent 50%),
-    radial-gradient(at 50% 80%, rgba(45, 212, 191, 0.05) 0px, transparent 50%),
-    radial-gradient(at 90% 70%, rgba(124, 58, 237, 0.04) 0px, transparent 50%);
+    radial-gradient(at 20% 30%, rgba(139, 99, 180, 0.06) 0px, transparent 50%),
+    radial-gradient(at 80% 20%, rgba(197, 99, 114, 0.07) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, rgba(218, 150, 80, 0.05) 0px, transparent 50%),
+    radial-gradient(at 90% 70%, rgba(139, 99, 180, 0.04) 0px, transparent 50%);
 }
 
 .mesh-gradient-section {
   background:
-    radial-gradient(circle at 30% 40%, rgba(59, 130, 246, 0.05) 0px, transparent 60%),
-    radial-gradient(circle at 70% 60%, rgba(124, 58, 237, 0.04) 0px, transparent 60%);
+    radial-gradient(circle at 30% 40%, rgba(197, 99, 114, 0.05) 0px, transparent 60%),
+    radial-gradient(circle at 70% 60%, rgba(139, 99, 180, 0.04) 0px, transparent 60%);
 }
 
 /* Radial Glow Effects */
@@ -388,17 +388,11 @@ button:focus-visible {
    Reference the semantic vars below in components — never hard-code surfaces.
    =========================================================================== */
 :root {
-  /* --- Accent spectrum (invariant across variants) ---
-     Cool family (primary): violet / blue / cyan — the Prism spectrum.
-     Warm family: emerald / red / amber / yellow — used ONLY in the rainbow
-     gradient (button hover borders, nav underlines, prismatic dividers),
-     form error states (.field-error), and success indicators. Never used
-     as independent accent colors in page composition. See DESIGN.md
-     palette-discipline rule. */
+  /* Illustration, chart and motion accents. Keep semantic status colors separate. */
   --violet:      #6741a2;   /* primary accent, CTAs, prism start */
   --violet-tint: #8862bc;   /* button fills + glows */
   --blue:        #4267ba;   /* secondary accent, prism mid */
-  --cyan:        #2dd4bf;   /* tertiary accent, prism end */
+  --cyan:        #b46536;   /* tertiary accent, prism end */
   --emerald:     #4ade80;   /* positive, regenerative start */
   --red:         #ef4444;   /* warm start, error */
   --amber:       #f59e0b;   /* warm mid */
@@ -408,7 +402,7 @@ button:focus-visible {
      Use these (not the spectrum vars) whenever an accent is rendered as text. */
   --violet-strong:  #6741a2;
   --blue-strong:    #264f92;
-  --cyan-strong:    #20665e;
+  --cyan-strong:    #96521d;
   --emerald-strong: #16a34a;
   --amber-strong:   #b45309;
   --red-strong:     #dc2626;
@@ -445,24 +439,16 @@ button:focus-visible {
   /* --- Gradients --- */
   --gradient-prism:        linear-gradient(112deg, #4361bb, #8454ca 35%, #cd506c 70%, #ecaa57);
   --gradient-warm:         linear-gradient(135deg, #ef4444 0%, #f59e0b 50%, #fcd34d 100%);
-  --gradient-regenerative: linear-gradient(135deg, #4ade80 0%, #2dd4bf 50%, #3b82f6 100%);
+  --gradient-regenerative: linear-gradient(135deg, #8b63b4, #c56372, #da9650);
   /* Deeper stops for gradient *text* on white (adjustment #2 — WCAG contrast).
      The cyan end of prism is weakest on white, so it is darkened most. */
   --gradient-prism-text:        linear-gradient(105deg, #34519a, #6741a2 48%, #943d51);
   --gradient-warm-text:         linear-gradient(135deg, #dc2626 0%, #d97706 50%, #b45309 100%);
-  --gradient-regenerative-text: linear-gradient(135deg, #16a34a 0%, #0d9488 50%, #2563eb 100%);
+  --gradient-regenerative-text: var(--visual-gradient);
   /* Prism as a *fill* under white text (primary button). Deeper stops than
      --gradient-prism so the label holds AA contrast across the whole sweep. */
   --gradient-prism-fill:        linear-gradient(115deg, #463384, #793657);
-  /* Light-tuned 6-stop rainbow (adjustment #1 — stops dropped ~10–15% lightness
-     / more saturated so the masked edge reads on white). Same hue order. */
-  --gradient-rainbow: linear-gradient(135deg,
-      rgba(224, 86, 98, 0.95),
-      rgba(232, 150, 40, 0.95),
-      rgba(40, 200, 120, 0.95),
-      rgba(45, 150, 230, 0.95),
-      rgba(150, 70, 230, 0.95),
-      rgba(224, 86, 98, 0.95));
+  --gradient-rainbow: var(--gradient-prism);
 
   /* --- Fluid type scale (invariant) --- */
   --pl-text-xs:   clamp(0.7rem, 0.65rem + 0.25vw, 0.8rem);
@@ -581,9 +567,25 @@ button:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 .tabular { font-variant-numeric: tabular-nums; }
-/* Accent text for the landing kit: the gradient's two ends, readable on either ground. */
-:root { --lk-violet-text: #6d28d9; --lk-teal-text: #0f766e; }
-[data-theme="dark"] { --lk-violet-text: #a78bfa; --lk-teal-text: #5eead4; }
+/* Visual colors are resolved locally so light product frames stay readable in Midnight. */
+:root, [data-theme="light"] {
+  --visual-plum: #674282;
+  --visual-rose: #963f54;
+  --visual-gold: #96521d;
+  --visual-ink: #191529;
+}
+[data-theme="dark"] {
+  --visual-plum: #cbb0f7;
+  --visual-rose: #ffa99e;
+  --visual-gold: #ffd295;
+  --visual-ink: #fff8ed;
+}
+:root, [data-theme] {
+  --visual-gradient: linear-gradient(105deg, var(--visual-plum), var(--visual-rose), var(--visual-gold));
+  --lk-violet-text: var(--visual-plum);
+  --lk-teal-text: var(--visual-gold);
+  --gradient-regenerative-text: var(--visual-gradient);
+}
 .prism-light .type-xs   { font-size: var(--pl-text-xs); }
 .prism-light .type-sm   { font-size: var(--pl-text-sm); }
 .prism-light .type-base { font-size: var(--pl-text-base); }
@@ -728,7 +730,7 @@ button:focus-visible {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  outline: 1px solid rgba(124, 58, 237, 0.4);
+  outline: 1px solid rgba(139, 99, 180, 0.4);
   outline-offset: 0;
   opacity: 0;
   pointer-events: none;
@@ -761,7 +763,7 @@ button:focus-visible {
   border-color: transparent;
   transform: translateY(-1px);
   box-shadow:
-    0 8px 30px rgba(124, 58, 237, 0.12),
+    0 8px 30px rgba(139, 99, 180, 0.12),
     0 0 46px rgba(45, 150, 230, 0.07);
 }
 /* Same masked rainbow edge as the primary on hover, with no fill. */
@@ -832,7 +834,7 @@ button:focus-visible {
      tokens as the rest of the gradient, layered as a low-alpha tint rather
      than a flat white fill. Barely perceptible at rest, reads as depth. */
   background:
-    linear-gradient(135deg, rgba(124, 58, 237, 0.035), rgba(45, 212, 191, 0.02)),
+    linear-gradient(135deg, rgba(139, 99, 180, 0.035), rgba(218, 150, 80, 0.02)),
     var(--surface-frost);
   backdrop-filter: blur(10px);
 }
@@ -843,9 +845,9 @@ button:focus-visible {
 .prism-light .card-glow-hover { transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1); }
 .prism-light .card-glow-hover:hover {
   box-shadow:
-    0 0 24px rgba(124, 58, 237, 0.13),
-    0 0 48px rgba(59, 130, 246, 0.08),
-    0 0 72px rgba(45, 212, 191, 0.05);
+    0 0 24px rgba(139, 99, 180, 0.13),
+    0 0 48px rgba(197, 99, 114, 0.08),
+    0 0 72px rgba(218, 150, 80, 0.05);
 }
 
 /* Media frame: video/image slots in the Card language. Same hairline and frost as .card-feature,
@@ -856,16 +858,16 @@ button:focus-visible {
   border: 1px solid var(--border-subtle);
   background: var(--surface-frost);
   box-shadow:
-    0 0 24px rgba(124, 58, 237, 0.09),
-    0 0 48px rgba(59, 130, 246, 0.05),
-    0 0 72px rgba(45, 212, 191, 0.03);
+    0 0 24px rgba(139, 99, 180, 0.09),
+    0 0 48px rgba(197, 99, 114, 0.05),
+    0 0 72px rgba(218, 150, 80, 0.03);
   transition: box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .prism-light .media-frame:hover {
   box-shadow:
-    0 0 24px rgba(124, 58, 237, 0.13),
-    0 0 48px rgba(59, 130, 246, 0.08),
-    0 0 72px rgba(45, 212, 191, 0.05);
+    0 0 24px rgba(139, 99, 180, 0.13),
+    0 0 48px rgba(197, 99, 114, 0.08),
+    0 0 72px rgba(218, 150, 80, 0.05);
 }
 
 /* Animated prism gradient border on hover */
@@ -876,8 +878,8 @@ button:focus-visible {
   inset: 0;
   padding: 1px;
   background: linear-gradient(135deg,
-      rgba(124, 58, 237, 0.4),
-      rgba(59, 130, 246, 0.4),
+      rgba(139, 99, 180, 0.4),
+      rgba(197, 99, 114, 0.4),
       rgba(13, 148, 136, 0.4));
   border-radius: inherit;
   -webkit-mask:
@@ -901,7 +903,7 @@ button:focus-visible {
   width: 3rem;
   height: 3rem;
   border-radius: 0.75rem;
-  background: rgba(124, 58, 237, 0.1);
+  background: rgba(139, 99, 180, 0.1);
   color: var(--violet-strong);
 }
 
@@ -1035,10 +1037,10 @@ button:focus-visible {
    crossing the page rather than a corner tint. No new hues, no new stops. */
 .prism-light .mesh-prism {
   background:
-    radial-gradient(at 20% 30%, rgba(124, 58, 237, 0.10) 0px, transparent 55%),
-    radial-gradient(at 80% 20%, rgba(59, 130, 246, 0.10) 0px, transparent 55%),
-    radial-gradient(at 50% 80%, rgba(45, 212, 191, 0.09) 0px, transparent 55%),
-    radial-gradient(at 90% 70%, rgba(124, 58, 237, 0.07) 0px, transparent 52%);
+    radial-gradient(at 20% 30%, rgba(139, 99, 180, 0.10) 0px, transparent 55%),
+    radial-gradient(at 80% 20%, rgba(197, 99, 114, 0.10) 0px, transparent 55%),
+    radial-gradient(at 50% 80%, rgba(218, 150, 80, 0.09) 0px, transparent 55%),
+    radial-gradient(at 90% 70%, rgba(139, 99, 180, 0.07) 0px, transparent 52%);
 }
 
 /* ---------------------------------------------------------------------------
@@ -1109,7 +1111,7 @@ button:focus-visible {
   --ring: 208 179 255;
   --violet-strong: #d0b3ff;
   --blue-strong: #a3c6ff;
-  --cyan-strong: #84ddcf;
+  --cyan-strong: #ffd295;
   --eu-ink: #8fb0ff;
   /* Background.tsx base wash (light presets fall back to their own gradient). */
   --bg-field-base: var(--surface-base);
@@ -1160,10 +1162,10 @@ button:focus-visible {
   --copper: #8e3f22;
   --violet-strong: #6741a2;
   --blue-strong: #264f92;
-  --cyan-strong: #20665e;
+  --cyan-strong: #96521d;
   color-scheme: light;
   --eu-ink: #003399;
-  --gradient-prism-text: linear-gradient(135deg, #6d28d9 0%, #2563eb 50%, #0d9488 100%);
+  --gradient-prism-text: var(--visual-gradient);
   --surface-base:       #ffffff;
   --surface-raised:     #fafafa;
   --surface-overlay:    #f4f4f5;
@@ -1178,8 +1180,6 @@ button:focus-visible {
   --text-primary:   rgba(15, 15, 17, 0.95);
   --text-secondary: rgba(15, 15, 17, 0.66);
   --text-tertiary:  rgba(15, 15, 17, 0.48);
-  --lk-violet-text: #6d28d9;
-  --lk-teal-text: #0f766e;
   --background:            255 255 255;
   --foreground:            15 15 17;
   --card:                  255 255 255;
@@ -1308,25 +1308,25 @@ button:focus-visible {
 .cg-spot::before, .cg-spot::after { content: ''; position: absolute; inset: 0; }
 .cg-spot::before { /* wide, soft mix */
   background:
-    radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(124,58,237,var(--cg-wash)), transparent 65%),
-    radial-gradient(420px circle at calc(var(--mx, 50%) + 140px) calc(var(--my, 50%) - 60px), rgba(59,130,246,var(--cg-wash)), transparent 65%),
-    radial-gradient(380px circle at calc(var(--mx, 50%) - 120px) calc(var(--my, 50%) + 80px), rgba(45,212,191,var(--cg-wash)), transparent 65%);
+    radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(139,99,180,var(--cg-wash)), transparent 65%),
+    radial-gradient(420px circle at calc(var(--mx, 50%) + 140px) calc(var(--my, 50%) - 60px), rgba(197,99,114,var(--cg-wash)), transparent 65%),
+    radial-gradient(380px circle at calc(var(--mx, 50%) - 120px) calc(var(--my, 50%) + 80px), rgba(218,150,80,var(--cg-wash)), transparent 65%);
 }
 .cg-grid[data-active='true'] .cg-spot { opacity: 1; }
 .cg-tile { position: relative; background: var(--surface-raised); }
 .cg-tile::before { /* gradient ring */
   content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; padding: 1.5px;
-  background: linear-gradient(135deg, rgba(124,58,237,0.9), rgba(59,130,246,0.8) 50%, rgba(203,93,105,0.9));
+  background: linear-gradient(135deg, rgba(139,99,180,0.9), rgba(197,99,114,0.8) 50%, rgba(203,93,105,0.9));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   transition: opacity 200ms var(--cg-ease);
 }
 .cg-tile::after { /* focus wash following the pointer inside the tile */
   content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
-  background: radial-gradient(170px circle at var(--tx, 50%) var(--ty, 50%), rgba(124,58,237,var(--cg-focus)), rgba(45,212,191,calc(var(--cg-focus) * 0.5)) 55%, transparent 80%);
+  background: radial-gradient(170px circle at var(--tx, 50%) var(--ty, 50%), rgba(139,99,180,var(--cg-focus)), rgba(218,150,80,calc(var(--cg-focus) * 0.5)) 55%, transparent 80%);
   transition: opacity 200ms var(--cg-ease);
 }
-.cg-icon { transition: transform 200ms var(--cg-ease), background-color 200ms var(--cg-ease), box-shadow 200ms var(--cg-ease); background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(203,93,105,0.14)); position: relative; }
+.cg-icon { transition: transform 200ms var(--cg-ease), background-color 200ms var(--cg-ease), box-shadow 200ms var(--cg-ease); background: linear-gradient(135deg, rgba(139,99,180,0.12), rgba(203,93,105,0.14)); position: relative; }
 .cg-icon::after { content: ''; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity 200ms var(--cg-ease);
   background: linear-gradient(135deg, #7c3aed, #3b82f6 55%, #2dd4bf); }
 .cg-icon > svg { position: relative; z-index: 1; transition: color 200ms var(--cg-ease); }
@@ -1336,7 +1336,7 @@ button:focus-visible {
   .cg-grid:has(.cg-tile:hover) .cg-tile:not(:hover) .cg-inner { opacity: 0.5; }
   .cg-tile:hover { z-index: 3; }
   .cg-tile:hover::before, .cg-tile:hover::after { opacity: 1; }
-  .cg-tile:hover .cg-icon { transform: translateY(-3px); box-shadow: 0 8px 20px -4px rgba(124,58,237,0.5); }
+  .cg-tile:hover .cg-icon { transform: translateY(-3px); box-shadow: 0 8px 20px -4px rgba(139,99,180,0.5); }
   .cg-tile:hover .cg-icon::after { opacity: 1; }
   .cg-tile:hover .cg-icon > svg { color: #fff; }
   .cg-tile:hover .cg-label { transform: translateY(-2px); font-weight: 600; }
@@ -1349,8 +1349,12 @@ button:focus-visible {
 /* ---------------------------------------------------------------------------
    Logo marquee (LogoRow): slow horizontal carousel with faded edges.
    --------------------------------------------------------------------------- */
-.logo-marquee {
-  overflow: hidden;
+.logo-marquee { overflow: hidden; }
+.logo-marquee:focus-visible {
+  outline: 2px solid var(--visual-plum);
+  outline-offset: 4px;
+}
+.logo-marquee-fade {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
 }
@@ -1381,7 +1385,7 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .logo-marquee-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 1.75rem; }
   .logo-marquee-item[aria-hidden='true'] { display: none; }
-  .logo-marquee { -webkit-mask-image: none; mask-image: none; }
+  .logo-marquee-fade { -webkit-mask-image: none; mask-image: none; }
 }
 
 /* Glass primary button in dark mode: a brighter wash, light label. */

@@ -1,14 +1,14 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Pause, Play } from 'lucide-react'
 import type { SimulatorResult } from '@/src/lib/simulator/types'
 import { formatAbout } from '@/src/lib/simulator/format'
 import { SIM_DASH, SIM_FUNCTION_SHORT } from '@/src/simulator-content'
-import { NODE_ICON } from './dept'
+import { CAPACITY_GREEN, NODE_ICON, tint } from './dept'
 import { RangeInput } from './RangeInput'
-import { BRAIN, DOT_IDLE, GROWTH, HALO, VIEW, buildLayout, frameState, type Layout } from './org-layout'
+import { BRAIN, GROWTH, HALO, VIEW, buildLayout, frameState, type Layout } from './org-layout'
 
 const AIOS_MARK = '/brand/aios-mark.svg'
 
@@ -33,6 +33,8 @@ type SceneProps = {
 
 /** The SVG itself. A pure function of (result, month): the same picture on screen, in the fallback and on the card. */
 export function OrgScene({ result, layout, month, animated, growthLabel, agents = false, bare = false }: SceneProps) {
+  // The page can show several timelines at once, including hidden responsive variants.
+  const scene = useId()
   const reduce = useReduced()
   const s = frameState(result, layout, month)
   const t = animated ? { duration: 0.5, ease: EASE } : { duration: 0 }
@@ -46,14 +48,14 @@ export function OrgScene({ result, layout, month, animated, growthLabel, agents 
       aria-label={`${c.month(Math.round(month))}: ${formatAbout(s.totalHours)} ${c.kpiUnit}`}
     >
       <defs>
-        <radialGradient id="sim-brain-layer" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#7c3aed" stopOpacity={0.16} />
-          <stop offset="55%" stopColor="#3b82f6" stopOpacity={0.08} />
-          <stop offset="100%" stopColor="#2dd4bf" stopOpacity={0} />
+        <radialGradient id={`sim-brain-layer-${scene}`} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="var(--visual-plum)" stopOpacity={0.16} />
+          <stop offset="55%" stopColor="var(--visual-rose)" stopOpacity={0.08} />
+          <stop offset="100%" stopColor="var(--visual-gold)" stopOpacity={0} />
         </radialGradient>
-        <linearGradient id="sim-link" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#7c3aed" />
-          <stop offset="100%" stopColor="#3b82f6" />
+        <linearGradient id={`sim-link-${scene}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="var(--visual-plum)" />
+          <stop offset="100%" stopColor="var(--visual-rose)" />
         </linearGradient>
       </defs>
 
@@ -79,8 +81,8 @@ export function OrgScene({ result, layout, month, animated, growthLabel, agents 
         const st = s.spokes[k]
         return (
           <g key={`spoke-${cl.id}`}>
-            <motion.path d={sp.path} fill="none" stroke="url(#sim-link)" strokeLinecap="round" initial={false} animate={{ opacity: st.opacity, strokeWidth: st.width }} transition={t} />
-            <motion.path d={sp.backPath} fill="none" stroke="url(#sim-link)" strokeLinecap="round" strokeDasharray="2 5" initial={false} animate={{ opacity: st.opacity * 0.7, strokeWidth: st.width }} transition={t} />
+            <motion.path d={sp.path} fill="none" stroke={`url(#sim-link-${scene})`} strokeLinecap="round" initial={false} animate={{ opacity: st.opacity, strokeWidth: st.width }} transition={t} />
+            <motion.path d={sp.backPath} fill="none" stroke={`url(#sim-link-${scene})`} strokeLinecap="round" strokeDasharray="2 5" initial={false} animate={{ opacity: st.opacity * 0.7, strokeWidth: st.width }} transition={t} />
             {animated && st.flow > 0 && !reduce && (
               <>
                 {/* Hidden until its motion begins, so a delayed particle never sits at the SVG origin. */}
@@ -88,7 +90,7 @@ export function OrgScene({ result, layout, month, animated, growthLabel, agents 
                   <set attributeName="opacity" to="1" begin={`${(k * 0.37) % 2.6}s`} />
                   <animateMotion dur="2.6s" repeatCount="indefinite" begin={`${(k * 0.37) % 2.6}s`} path={sp.path} />
                 </circle>
-                <circle r={2.6} fill="#7c3aed" opacity={0}>
+                <circle r={2.6} fill="var(--visual-plum)" opacity={0}>
                   <set attributeName="opacity" to="1" begin={`${(k * 0.37 + 1.3) % 2.6}s`} />
                   <animateMotion dur="2.6s" repeatCount="indefinite" begin={`${(k * 0.37 + 1.3) % 2.6}s`} path={sp.backPath} />
                 </circle>
@@ -104,7 +106,7 @@ export function OrgScene({ result, layout, month, animated, growthLabel, agents 
           slots.slice(0, s.agents[k]).map((a, j) => (
             <g key={`agent-${k}-${j}`}>
               <line x1={a.x} y1={a.y} x2={layout.clusters[k].cx} y2={layout.clusters[k].cy} stroke={layout.clusters[k].color} strokeOpacity={0.35} strokeDasharray="2 3" />
-              <line x1={a.x} y1={a.y} x2={BRAIN.x} y2={BRAIN.y} stroke="#7c3aed" strokeOpacity={0.3} strokeDasharray="2 3" />
+              <line x1={a.x} y1={a.y} x2={BRAIN.x} y2={BRAIN.y} stroke="var(--visual-plum)" strokeOpacity={0.3} strokeDasharray="2 3" />
               <rect x={a.x - 4.5} y={a.y - 4.5} width={9} height={9} rx={2} transform={`rotate(45 ${a.x} ${a.y})`} fill={layout.clusters[k].color} fillOpacity={0.92} />
             </g>
           )),
@@ -112,9 +114,9 @@ export function OrgScene({ result, layout, month, animated, growthLabel, agents 
 
       {/* Company brain: a node in the middle, always fully visible, with the AIOS mark. */}
       <g>
-        <circle cx={BRAIN.x} cy={BRAIN.y} r={BRAIN.r + 52} fill="url(#sim-brain-layer)" />
-        <motion.circle cx={BRAIN.x} cy={BRAIN.y} r={BRAIN.r + 10} fill="none" stroke="url(#sim-link)" strokeWidth={1.2} strokeDasharray="1 5" strokeLinecap="round" initial={false} animate={{ opacity: 0.35 + 0.5 * s.brain }} transition={t} />
-        <circle cx={BRAIN.x} cy={BRAIN.y} r={BRAIN.r} className="fill-surface-base" stroke="#7c3aed" strokeOpacity={0.55} strokeWidth={1.6} />
+        <circle cx={BRAIN.x} cy={BRAIN.y} r={BRAIN.r + 52} fill={`url(#sim-brain-layer-${scene})`} />
+        <motion.circle cx={BRAIN.x} cy={BRAIN.y} r={BRAIN.r + 10} fill="none" stroke={`url(#sim-link-${scene})`} strokeWidth={1.2} strokeDasharray="1 5" strokeLinecap="round" initial={false} animate={{ opacity: 0.35 + 0.5 * s.brain }} transition={t} />
+        <circle cx={BRAIN.x} cy={BRAIN.y} r={BRAIN.r} className="fill-surface-base" stroke="var(--visual-plum)" strokeOpacity={0.55} strokeWidth={1.6} />
         <image href={AIOS_MARK} x={BRAIN.x - 27} y={BRAIN.y - 27} width={54} height={54} />
         {!bare && (
           <text x={BRAIN.x} y={BRAIN.y + BRAIN.r + 26} textAnchor="middle" className="fill-ink max-md:hidden" style={{ fontSize: 13, fontWeight: 600 }}>
@@ -143,7 +145,7 @@ export function OrgScene({ result, layout, month, animated, growthLabel, agents 
                 cx={d.x}
                 cy={d.y}
                 r={isBuilder ? r2(layout.dotR * 0.62) : layout.dotR}
-                fill={isLit ? cl.color : DOT_IDLE}
+                fill={isLit ? cl.color : 'var(--border-default)'}
                 style={{ transition: dotTransition }}
               />
             )
@@ -159,7 +161,7 @@ export function OrgScene({ result, layout, month, animated, growthLabel, agents 
 
       {/* Capacity for growth. */}
       <motion.g initial={false} animate={{ opacity: s.drift > 0 ? 1 : 0 }} transition={t}>
-        <motion.circle cx={GROWTH.x} cy={GROWTH.y} initial={false} animate={{ r: r2(Math.max(8, s.growthR)) }} transition={t} fill="rgba(22,163,74,0.12)" stroke={HALO.stroke} strokeWidth={1.4} />
+        <motion.circle cx={GROWTH.x} cy={GROWTH.y} initial={false} animate={{ r: r2(Math.max(8, s.growthR)) }} transition={t} fill={tint(CAPACITY_GREEN, 0.12)} stroke={HALO.stroke} strokeWidth={1.4} />
         {!bare && (
           <g className="max-md:hidden">
             <text x={GROWTH.x} y={GROWTH.y - Math.max(8, s.growthR) - 26} textAnchor="middle" className="fill-ink" style={{ fontSize: 14, fontWeight: 600 }}>
@@ -320,10 +322,10 @@ export function OrgVisual({ result, growthLabel }: { result: SimulatorResult; gr
           role="switch"
           aria-checked={agents}
           onClick={() => setAgents((v) => !v)}
-          className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 type-xs font-medium transition-colors ${agents ? 'border-brand-violet bg-[rgba(124,58,237,0.08)] text-ink' : 'border-line text-ink-secondary hover:text-ink'}`}
+          className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 type-xs font-medium transition-colors ${agents ? 'border-brand-violet bg-brand-violet-strong/10 text-ink' : 'border-line text-ink-secondary hover:text-ink'}`}
         >
           <svg width="12" height="12" aria-hidden>
-            <rect x="3" y="3" width="6" height="6" rx="1.2" transform="rotate(45 6 6)" fill="#7c3aed" />
+            <rect x="3" y="3" width="6" height="6" rx="1.2" transform="rotate(45 6 6)" fill="var(--visual-plum)" />
           </svg>
           {c.agents.toggle}
         </button>
@@ -352,27 +354,27 @@ function Legend({ layout, agents }: { layout: Layout; agents: boolean }) {
       <ul className="flex flex-wrap gap-x-6 gap-y-2 type-xs text-ink-tertiary">
         <li className="flex items-center gap-2">
           <svg width="12" height="12" aria-hidden>
-            <circle cx="6" cy="6" r="4" fill="#7c3aed" />
+            <circle cx="6" cy="6" r="4" fill="var(--visual-plum)" />
           </svg>
           {c.dotLegend(layout.peoplePerDot)}
         </li>
         <li className="flex items-center gap-2">
           <svg width="14" height="14" aria-hidden>
-            <circle cx="7" cy="7" r="3" fill="#2563eb" />
-            <circle cx="7" cy="7" r="5.6" fill="none" stroke="#2563eb" strokeWidth="1.2" />
+            <circle cx="7" cy="7" r="3" fill="var(--visual-rose)" />
+            <circle cx="7" cy="7" r="5.6" fill="none" stroke="var(--visual-rose)" strokeWidth="1.2" />
           </svg>
           {c.builderLegend}
         </li>
         <li className="flex items-center gap-2">
           <svg width="22" height="10" aria-hidden>
-            <path d="M1 8 Q11 0 21 8" fill="none" stroke="#6d28d9" strokeWidth="1.6" strokeOpacity="0.6" />
+            <path d="M1 8 Q11 0 21 8" fill="none" stroke="var(--visual-plum)" strokeWidth="1.6" strokeOpacity="0.6" />
           </svg>
           {c.linkLegend}
         </li>
         {agents && (
           <li className="flex items-center gap-2">
             <svg width="14" height="14" aria-hidden>
-              <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" transform="rotate(45 7 7)" fill="#7c3aed" />
+              <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" transform="rotate(45 7 7)" fill="var(--visual-plum)" />
             </svg>
             {c.agents.legend}
           </li>

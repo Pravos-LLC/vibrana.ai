@@ -1,7 +1,7 @@
 'use client';
 
+import { ARCHETYPE_COLORS } from '@/src/lib/assessment/dimension-colors';
 import { Archetype, AxisScores } from '@/src/types/assessment';
-import { ARCHETYPES } from '@/src/lib/assessment/scoring';
 
 interface ArchetypeQuadrantProps {
   axisScores: AxisScores;
@@ -26,30 +26,6 @@ const Q = {
     visionHint: 'Leadership, culture and governance',
     opsHint: 'Data, technology and talent',
 } as const;
-
-// Archetype definitions for the quadrants
-const QUADRANTS = {
-  topRight: {
-    name: 'Apex Integrator' as const,
-    hook: ARCHETYPES.ApexIntegrator.hook,
-    color: '#7c3aed',
-  },
-  topLeft: {
-    name: 'Visionary Architect' as const,
-    hook: ARCHETYPES.VisionaryArchitect.hook,
-    color: '#2dd4bf',
-  },
-  bottomRight: {
-    name: 'Tactical Powerhouse' as const,
-    hook: ARCHETYPES.TacticalPowerhouse.hook,
-    color: '#2dd4bf',
-  },
-  bottomLeft: {
-    name: 'Calculated Scout' as const,
-    hook: ARCHETYPES.CalculatedScout.hook,
-    color: '#4ade80',
-  },
-};
 
 export default function ArchetypeQuadrant({
   axisScores,
@@ -87,7 +63,7 @@ export default function ArchetypeQuadrant({
           <div className="flex items-center gap-2">
             <span
               className="text-lg font-semibold"
-              style={{ color: predictedArchetype.color }}
+              style={{ color: ARCHETYPE_COLORS[predictedArchetype.name] }}
             >
               {predictedArchetype.name}
             </span>
@@ -113,7 +89,7 @@ export default function ArchetypeQuadrant({
             }`}
             style={{
               backgroundColor: activeQuadrant === 'topLeft' && hasEnoughData
-                ? `${QUADRANTS.topLeft.color}15`
+                ? `color-mix(in srgb, ${ARCHETYPE_COLORS['Visionary Architect']} 8%, transparent)`
                 : 'rgba(255,255,255,0.02)',
             }}
           >
@@ -125,7 +101,7 @@ export default function ArchetypeQuadrant({
               <div
                 className="absolute inset-0 rounded-tl-lg animate-pulse"
                 style={{
-                  boxShadow: `inset 0 0 20px ${QUADRANTS.topLeft.color}20`,
+                  boxShadow: `inset 0 0 20px color-mix(in srgb, ${ARCHETYPE_COLORS['Visionary Architect']} 12%, transparent)`,
                 }}
               />
             )}
@@ -138,7 +114,7 @@ export default function ArchetypeQuadrant({
             }`}
             style={{
               backgroundColor: activeQuadrant === 'topRight' && hasEnoughData
-                ? `${QUADRANTS.topRight.color}15`
+                ? `color-mix(in srgb, ${ARCHETYPE_COLORS['Apex Integrator']} 8%, transparent)`
                 : 'rgba(255,255,255,0.02)',
             }}
           >
@@ -150,7 +126,7 @@ export default function ArchetypeQuadrant({
               <div
                 className="absolute inset-0 rounded-tr-lg animate-pulse"
                 style={{
-                  boxShadow: `inset 0 0 20px ${QUADRANTS.topRight.color}20`,
+                  boxShadow: `inset 0 0 20px color-mix(in srgb, ${ARCHETYPE_COLORS['Apex Integrator']} 12%, transparent)`,
                 }}
               />
             )}
@@ -163,7 +139,7 @@ export default function ArchetypeQuadrant({
             }`}
             style={{
               backgroundColor: activeQuadrant === 'bottomLeft' && hasEnoughData
-                ? `${QUADRANTS.bottomLeft.color}15`
+                ? `color-mix(in srgb, ${ARCHETYPE_COLORS['Calculated Scout']} 8%, transparent)`
                 : 'rgba(255,255,255,0.02)',
             }}
           >
@@ -175,7 +151,7 @@ export default function ArchetypeQuadrant({
               <div
                 className="absolute inset-0 rounded-bl-lg animate-pulse"
                 style={{
-                  boxShadow: `inset 0 0 20px ${QUADRANTS.bottomLeft.color}20`,
+                  boxShadow: `inset 0 0 20px color-mix(in srgb, ${ARCHETYPE_COLORS['Calculated Scout']} 12%, transparent)`,
                 }}
               />
             )}
@@ -188,7 +164,7 @@ export default function ArchetypeQuadrant({
             }`}
             style={{
               backgroundColor: activeQuadrant === 'bottomRight' && hasEnoughData
-                ? `${QUADRANTS.bottomRight.color}15`
+                ? `color-mix(in srgb, ${ARCHETYPE_COLORS['Tactical Powerhouse']} 8%, transparent)`
                 : 'rgba(255,255,255,0.02)',
             }}
           >
@@ -200,7 +176,7 @@ export default function ArchetypeQuadrant({
               <div
                 className="absolute inset-0 rounded-br-lg animate-pulse"
                 style={{
-                  boxShadow: `inset 0 0 20px ${QUADRANTS.bottomRight.color}20`,
+                  boxShadow: `inset 0 0 20px color-mix(in srgb, ${ARCHETYPE_COLORS['Tactical Powerhouse']} 12%, transparent)`,
                 }}
               />
             )}
@@ -230,14 +206,14 @@ export default function ArchetypeQuadrant({
               top: `${dotY}%`,
               backgroundColor: 'white',
               boxShadow: predictedArchetype
-                ? `0 0 12px 4px ${predictedArchetype.color}, 0 0 24px 8px ${predictedArchetype.color}40`
+                ? `0 0 0 2px ${ARCHETYPE_COLORS[predictedArchetype.name]}, 0 0 12px 4px color-mix(in srgb, ${ARCHETYPE_COLORS[predictedArchetype.name]} 22%, transparent)`
                 : '0 0 12px 4px rgba(255,255,255,0.5)',
             }}
           >
             <div
               className="absolute inset-0 rounded-full animate-ping"
               style={{
-                backgroundColor: predictedArchetype?.color || 'white',
+                backgroundColor: predictedArchetype ? ARCHETYPE_COLORS[predictedArchetype.name] : 'white',
                 opacity: 0.4,
               }}
             />
@@ -276,7 +252,7 @@ export default function ArchetypeQuadrant({
       {hasEnoughData && predictedArchetype && (
         <p
           className="mt-4 text-center text-xs italic"
-          style={{ color: `${predictedArchetype.color}80` }}
+          style={{ color: 'var(--text-secondary)' }}
         >
           {predictedArchetype.hook}
         </p>

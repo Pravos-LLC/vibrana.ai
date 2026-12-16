@@ -84,7 +84,7 @@ function Tile({ tile, progress }: { tile: FloatingCardsTile; progress: MotionVal
           aria-hidden
           className="absolute inset-0"
           style={{
-            background: 'linear-gradient(135deg, rgba(124,58,237,0.14), rgba(45,212,191,0.08))',
+            background: 'linear-gradient(135deg, rgba(139,99,180,0.14), rgba(218,150,80,0.08))',
             mixBlendMode: 'overlay',
           }}
         />

@@ -9,7 +9,7 @@ export default function NotFound() {
         className="absolute inset-0 opacity-60"
         style={{
           background:
-            'radial-gradient(ellipse at 50% 0%, rgba(124, 58, 237, 0.08) 0%, transparent 50%), radial-gradient(ellipse at 80% 80%, rgba(45, 212, 191, 0.06) 0%, transparent 40%)',
+            'radial-gradient(ellipse at 50% 0%, rgba(139, 99, 180, 0.08) 0%, transparent 50%), radial-gradient(ellipse at 80% 80%, rgba(218, 150, 80, 0.06) 0%, transparent 40%)',
         }}
       />
 

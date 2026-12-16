@@ -24,10 +24,10 @@ import { sceneSvg } from '../org-layout'
 export const CARD_SIZE = { width: 1200, height: 630 } as const
 
 const ROOT = process.cwd()
-const WHITE = 'rgba(255,255,255,0.96)'
-const WHITE2 = 'rgba(255,255,255,0.72)'
-const WHITE3 = 'rgba(255,255,255,0.55)'
-const GREEN = '#4ade80'
+const WHITE = '#fff8ed'
+const WHITE2 = '#dcd3e1'
+const WHITE3 = '#c1bbd1'
+const GREEN = '#add6b9'
 
 async function font(file: string) {
   return readFile(join(ROOT, 'src/og/fonts', file))
@@ -93,7 +93,7 @@ export async function renderSimulatorCard(run: StoredRun, opts: { download?: boo
           display: 'flex',
           position: 'relative',
           backgroundColor: '#100e1b',
-          backgroundImage: 'radial-gradient(circle at 78% 30%, rgba(124,58,237,0.45), rgba(20,17,43,0) 55%), radial-gradient(circle at 95% 95%, rgba(45,212,191,0.25), rgba(20,17,43,0) 45%)',
+          backgroundImage: 'radial-gradient(circle at 78% 30%, rgba(103,66,130,0.45), rgba(16,14,27,0) 55%), radial-gradient(circle at 95% 95%, rgba(183,101,54,0.25), rgba(16,14,27,0) 45%)',
           fontFamily: 'Hanken Grotesk',
         }}
       >
@@ -109,7 +109,7 @@ export async function renderSimulatorCard(run: StoredRun, opts: { download?: boo
             left: 0,
             width: 1200,
             height: 630,
-            backgroundImage: 'linear-gradient(90deg, rgba(14,12,32,0.94) 0%, rgba(14,12,32,0.82) 46%, rgba(30,27,75,0.55) 100%)',
+            backgroundImage: 'linear-gradient(90deg, rgba(16,14,27,0.94) 0%, rgba(16,14,27,0.82) 46%, rgba(25,21,41,0.55) 100%)',
           }}
         />
         <div style={{ display: 'flex', width: '100%', height: '100%', padding: '46px 56px', position: 'relative' }}>

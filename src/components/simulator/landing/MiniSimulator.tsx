@@ -24,7 +24,7 @@ const chip = (on: boolean) =>
   cn(
     'inline-flex min-h-9 items-center rounded-full border px-3.5 py-1.5 type-sm transition-[border-color,background-color,color,transform] duration-150 ease-out active:scale-[0.97]',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-    on ? 'border-brand-violet-strong ring-1 ring-inset ring-brand-violet-strong bg-[rgba(124,58,237,0.09)] font-semibold text-ink' : 'border-line text-ink-secondary hover:border-line-strong hover:text-ink',
+    on ? 'border-brand-violet-strong ring-1 ring-inset ring-brand-violet-strong bg-brand-violet-strong/10 font-semibold text-ink' : 'border-line text-ink-secondary hover:border-line-strong hover:text-ink',
   )
 
 function Output({ label, text, unit }: { label: string; text: string; unit?: string }) {
@@ -96,7 +96,7 @@ export function MiniSimulator({ value, onChange, onStart }: { value: Sandbox; on
             style={{ fontSize: 'clamp(2.25rem, 1.25rem + 3.1vw, 3.9rem)', lineHeight: 1.03, letterSpacing: '-0.035em' }}
           >
             {SIM_HERO.title.before}
-            <span className="font-serif-accent text-brand-violet-strong">{SIM_HERO.title.accent}</span>
+            <span className="font-serif-accent text-copper">{SIM_HERO.title.accent}</span>
             {SIM_HERO.title.after}
           </h1>
         </div>
@@ -110,7 +110,7 @@ export function MiniSimulator({ value, onChange, onStart }: { value: Sandbox; on
       <div
         role="region"
         aria-label={SIM_MINI.label}
-        className="mt-8 grid overflow-hidden rounded-[1.75rem] border border-line-subtle bg-surface-base shadow-[0_30px_80px_rgba(30,27,75,0.10)] lg:mt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:grid-rows-[auto_1fr]"
+        className="mt-8 grid overflow-hidden rounded-[1.75rem] border border-line-subtle bg-surface-base shadow-[0_30px_80px_rgba(25,21,41,0.10)] lg:mt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:grid-rows-[auto_1fr]"
       >
         {/* Outputs first in the source, so on phones the ranges sit right above the controls that move them. */}
         <div className="min-w-0 border-b border-line-subtle px-5 pt-1 sm:px-7 sm:pt-3 lg:col-start-2 lg:row-start-1 lg:pt-7">

@@ -123,7 +123,7 @@ export function Nav({
                                 key={d.label}
                                 href={d.href}
                                 onClick={() => setIsDropdownOpen(false)}
-                                className="transition-colors hover:bg-[rgba(124,58,237,0.06)]"
+                                className="transition-colors hover:bg-[rgba(139,99,180,0.06)]"
                               >
                                 <div className="type-sm font-display font-semibold text-primary-token">{d.label}</div>
                                 {d.sublabel && <div className="type-xs mt-0.5 text-tertiary-token">{d.sublabel}</div>}

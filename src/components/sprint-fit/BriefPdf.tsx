@@ -42,7 +42,7 @@ const s = StyleSheet.create({
   row: { flexDirection: 'row', borderBottomWidth: 0.5, borderBottomColor: '#eeeaf2', paddingVertical: 7 },
   label: { width: '30%', paddingRight: 12, color: '#6b6375', fontSize: 8 },
   value: { width: '70%', fontSize: 9 },
-  example: { paddingLeft: 14, borderLeftWidth: 2, borderLeftColor: '#7c3aed' },
+  example: { paddingLeft: 14, borderLeftWidth: 2, borderLeftColor: '#674282' },
   exampleName: { fontSize: 13, marginBottom: 4 },
   link: { color: '#7131ca', textDecoration: 'none' },
   listRow: { flexDirection: 'row', marginBottom: 7 },

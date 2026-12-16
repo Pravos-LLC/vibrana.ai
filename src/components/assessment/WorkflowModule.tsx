@@ -36,7 +36,7 @@ export function toWorkflows(rows: Row[], currency: Currency): AssessmentWorkflow
 }
 
 const inputClass =
-  'w-full px-3.5 py-2.5 bg-surface-card border border-line-subtle rounded-lg text-ink type-sm transition-colors focus:outline-hidden focus:border-emerald-500/50 placeholder:text-ink-tertiary';
+  'w-full px-3.5 py-2.5 bg-surface-card border border-line-subtle rounded-lg text-ink type-sm transition-colors focus:outline-hidden focus:border-copper placeholder:text-ink-tertiary';
 
 interface WorkflowModuleProps {
   onSubmit: (workflows: AssessmentWorkflows | null) => void;
@@ -53,7 +53,7 @@ export default function WorkflowModule({ onSubmit, onBack, isSubmitting }: Workf
       <div className="min-h-[400px] flex flex-col items-center justify-center text-center">
         <div className="w-16 h-16 mx-auto mb-6 relative">
           <div className="absolute inset-0 rounded-full border-4 border-line-subtle" />
-          <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-purple-500 animate-spin" />
+          <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-copper animate-spin" />
         </div>
         <h2 className="text-xl font-semibold text-ink mb-2">{ASSESSMENT_COPY.shared.analyzingResponses}</h2>
         <p className="type-sm text-ink-secondary max-w-sm mx-auto">{ASSESSMENT_COPY.shared.analyzingResponsesSub}</p>

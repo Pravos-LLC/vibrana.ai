@@ -46,7 +46,7 @@ export function BrowserFrame({
         className="pointer-events-none absolute -inset-6 -z-10"
         style={{
           background:
-            'radial-gradient(60% 55% at 50% 42%, rgba(124,58,237,0.10), transparent 72%)',
+            'radial-gradient(60% 55% at 50% 42%, rgba(139,99,180,0.10), transparent 72%)',
           filter: 'blur(8px)',
         }}
       />
@@ -126,7 +126,7 @@ export function PhoneFrame({
         className="pointer-events-none absolute -inset-4 -z-10"
         style={{
           background:
-            'radial-gradient(55% 50% at 50% 40%, rgba(6,182,212,0.14), transparent 72%)',
+            'radial-gradient(55% 50% at 50% 40%, rgba(197,99,114,0.14), transparent 72%)',
           filter: 'blur(8px)',
         }}
       />

@@ -48,6 +48,21 @@ export function PortraitGrades() {
           </feComponentTransfer>
           <feComposite in2="SourceGraphic" operator="arithmetic" k2="0.5400" k3="0.4600" />
         </filter>
+        {/* Only saturated cool accents in the two legacy title films. Keep neutral UI and warm skin intact. */}
+        <filter id="reel-accents" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+          <feColorMatrix in="SourceGraphic" result="cool" type="matrix" values="
+            0 0 0 0 1
+            0 0 0 0 1
+            0 0 0 0 1
+            -5 1 4 0 -0.42" />
+          <feColorMatrix in="SourceGraphic" result="titles" type="matrix" values="
+            0.05 0 0.95 0 0
+            0.3 0.7 0 0 0
+            0.35 0 0.65 0 0
+            0 0 0 1 0" />
+          <feComposite in="titles" in2="cool" operator="in" />
+          <feComposite in2="SourceGraphic" operator="over" />
+        </filter>
       </defs>
     </svg>
   )

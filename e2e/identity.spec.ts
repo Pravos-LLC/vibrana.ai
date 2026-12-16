@@ -33,6 +33,26 @@ for (const theme of ['light', 'dark']) {
     expect(
       contrast(await secondary.evaluate((el) => getComputedStyle(el).color), base),
     ).toBeGreaterThanOrEqual(4.5)
+    const row = page.locator('.logo-marquee').first()
+    await page.keyboard.press('Tab')
+    await row.focus()
+    await expect(row).toHaveCSS('mask-image', 'none')
+    await expect(row).toHaveCSS('outline-style', 'solid')
+    await expect(row.locator('.logo-marquee-track')).toHaveCSS('animation-play-state', 'paused')
+
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const field = page.getByTestId('ascii-field-canvas')
+    await field.scrollIntoViewIfNeeded()
+    // Sample outside the question. A legible target alone can hide an empty code field.
+    await expect.poll(() => field.evaluate((canvas: HTMLCanvasElement, dark) => {
+      const pixels = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height / 3).data
+      let count = 0
+      for (let i = 0; i < pixels.length; i += 4) {
+        if (pixels[i + 3] > 22 && (dark ? pixels[i] > 200 : pixels[i] < 80)) count++
+      }
+      return count
+    }, theme === 'dark')).toBeGreaterThan(100)
+
     await page.goto('/feedback')
     const start = page.locator('.fb-scope .btn-primary').first()
     await expect(start).toBeVisible()
@@ -180,7 +200,13 @@ test('a held touch survives motion changes until contact is canceled', async ({ 
   await page.waitForTimeout(500)
   expect(await position()).toBe(held)
   await track.dispatchEvent('touchcancel')
-  await expect.poll(position).toBeGreaterThan(held)
+  const momentum = await track.evaluate(el => {
+    el.scrollLeft += 35
+    return el.scrollLeft
+  })
+  await page.waitForTimeout(350)
+  expect(await position()).toBe(momentum)
+  await expect.poll(position, { timeout: 8000 }).toBeGreaterThan(momentum)
 })
 
 test('the hero shows a static mark without an interactive control when Canvas 2D is unavailable', async ({ page }) => {

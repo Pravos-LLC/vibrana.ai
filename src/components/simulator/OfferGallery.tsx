@@ -82,7 +82,11 @@ export function OfferGallery({
   const set = (key: 'hover' | 'focus' | 'contact', on: boolean) => {
     holds.current[key] = on
   }
-  const releaseTouchSoon = () => {
+  // The browser may take over a swipe and keep scrolling after touchcancel.
+  // Preserve the same momentum grace period on either kind of release.
+  const releaseContact = (event: TouchEvent<HTMLDivElement>) => {
+    if (hasGalleryContact(event)) return
+    set('contact', false)
     if (hold.current !== null) window.clearTimeout(hold.current)
     hold.current = window.setTimeout(() => {
       hold.current = null
@@ -142,14 +146,8 @@ export function OfferGallery({
       onTouchStart={() => {
         set('contact', true)
       }}
-      onTouchEnd={(event) => {
-        if (hasGalleryContact(event)) return
-        set('contact', false)
-        releaseTouchSoon()
-      }}
-      onTouchCancel={(event) => {
-        if (!hasGalleryContact(event)) set('contact', false)
-      }}
+      onTouchEnd={releaseContact}
+      onTouchCancel={releaseContact}
     >
       <div className="flex items-center justify-end gap-2">
         <button

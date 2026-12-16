@@ -32,11 +32,11 @@ export interface ChartSpec {
 }
 
 const ACCENTS = {
-  violet: '#7c3aed',
-  blue: '#3b82f6',
-  cyan: '#0d9488',
-  emerald: '#16a34a',
-  amber: '#b45309',
+  violet: 'var(--visual-plum)',
+  blue: 'var(--visual-rose)',
+  cyan: 'var(--visual-gold)',
+  emerald: 'var(--visual-ink)',
+  amber: 'var(--copper)',
 } as const
 
 const ORDER: (keyof typeof ACCENTS)[] = ['violet', 'blue', 'cyan', 'emerald', 'amber']

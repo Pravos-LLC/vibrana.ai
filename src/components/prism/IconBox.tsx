@@ -3,9 +3,9 @@ import { LucideIcon } from 'lucide-react';
 import { cn } from './utils/cn';
 
 const TINT: Record<string, { bg: string; fg: string }> = {
-  violet: { bg: 'rgba(124,58,237,0.10)', fg: 'var(--violet)' },
-  blue: { bg: 'rgba(59,130,246,0.10)', fg: 'var(--blue)' },
-  cyan: { bg: 'rgba(45,212,191,0.12)', fg: 'var(--cyan-strong)' },
+  violet: { bg: 'rgba(139,99,180,0.10)', fg: 'var(--visual-plum)' },
+  blue: { bg: 'rgba(197,99,114,0.10)', fg: 'var(--visual-rose)' },
+  cyan: { bg: 'rgba(218,150,80,0.12)', fg: 'var(--cyan-strong)' },
   emerald: { bg: 'rgba(74,222,128,0.12)', fg: 'var(--emerald-strong)' },
 };
 

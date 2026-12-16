@@ -9,10 +9,10 @@ export const DUR = { press: 0.16, swap: 0.24, draw: 0.38, tick: 0.22, reduced: 0
 
 /** The two ends of the Prism gradient. A product or page takes one, never both. */
 export const ACCENTS = {
-  violet: { solid: '#7c3aed', text: 'var(--lk-violet-text)', tint: 'rgba(124, 58, 237, 0.10)', ring: 'rgba(124, 58, 237, 0.28)' },
-  teal: { solid: '#2dd4bf', text: 'var(--lk-teal-text)', tint: 'rgba(45, 212, 191, 0.12)', ring: 'rgba(13, 148, 136, 0.30)' },
+  violet: { solid: 'var(--visual-plum)', text: 'var(--lk-violet-text)', tint: 'rgba(139, 99, 180, 0.10)', ring: 'rgba(139, 99, 180, 0.28)' },
+  teal: { solid: 'var(--visual-gold)', text: 'var(--lk-teal-text)', tint: 'rgba(218, 150, 80, 0.12)', ring: 'rgba(218, 150, 80, 0.30)' },
 } as const
 export type Accent = keyof typeof ACCENTS
 
 /** The single gradient stroke used for strikes, progress and active markers. */
-export const PRISM_STROKE = 'linear-gradient(90deg, #7c3aed 0%, #3b82f6 50%, #2dd4bf 100%)'
+export const PRISM_STROKE = 'var(--visual-gradient)'

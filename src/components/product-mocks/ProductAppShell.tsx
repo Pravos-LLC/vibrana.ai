@@ -29,10 +29,10 @@ export function ProductAppShell({
   className,
 }: ProductAppShellProps) {
   return (
-    <div data-theme="light" className={cn('mock-screen flex h-full w-full min-h-0 bg-surface-base text-ink', className)}>
+    <div data-theme="light" className={cn('lk-native mock-screen flex h-full w-full min-h-0 bg-surface-base text-ink', className)}>
       {/* sidebar */}
       <aside className="flex w-[52px] shrink-0 flex-col items-center gap-1 border-r border-line-subtle bg-surface-raised py-3">
-        <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg bg-(image:--gradient-prism) text-[10px] font-bold text-white">
+        <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg bg-(image:--gradient-prism-fill) text-[10px] font-bold text-white">
           V
         </div>
         {nav.map((item) => (
@@ -82,20 +82,24 @@ export function ProductAvatar({
   size?: 'sm' | 'md' | 'lg'
 }) {
   const sizes = { sm: 'h-7 w-7 text-[10px]', md: 'h-9 w-9 text-xs', lg: 'h-11 w-11 text-sm' }
-  const fills: Record<string, string> = {
-    violet: 'linear-gradient(135deg, rgba(124,58,237,0.85), rgba(59,130,246,0.75))',
-    cyan: 'linear-gradient(135deg, rgba(45,212,191,0.85), rgba(59,130,246,0.75))',
-    blue: 'linear-gradient(135deg, rgba(59,130,246,0.85), rgba(124,58,237,0.75))',
-    emerald: 'linear-gradient(135deg, rgba(74,222,128,0.85), rgba(45,212,191,0.75))',
-    amber: 'linear-gradient(135deg, rgba(245,158,11,0.85), rgba(252,211,77,0.75))',
+  const inks = {
+    violet: 'var(--visual-plum)',
+    cyan: 'var(--copper)',
+    blue: 'var(--blue-strong)',
+    emerald: 'var(--emerald-strong)',
+    amber: 'var(--visual-rose)',
   }
   return (
     <span
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-white',
+        'inline-flex shrink-0 items-center justify-center rounded-full font-semibold',
         sizes[size],
       )}
-      style={{ background: fills[tint] }}
+      style={{
+        color: inks[tint],
+        background: 'color-mix(in srgb, currentColor 8%, var(--surface-base))',
+        boxShadow: 'inset 0 0 0 1px color-mix(in srgb, currentColor 20%, transparent)',
+      }}
     >
       {initials}
     </span>

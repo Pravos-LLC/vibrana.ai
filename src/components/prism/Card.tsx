@@ -2,9 +2,9 @@ import React from 'react';
 import { cn } from './utils/cn';
 
 const TINT_FILL: Record<string, string> = {
-  prism: 'linear-gradient(135deg, rgba(124,58,237,0.10), rgba(45,212,191,0.05))',
+  prism: 'linear-gradient(135deg, rgba(139,99,180,0.10), rgba(218,150,80,0.05))',
   warm: 'linear-gradient(135deg, rgba(239,68,68,0.10), rgba(252,211,77,0.05))',
-  regenerative: 'linear-gradient(135deg, rgba(74,222,128,0.10), rgba(59,130,246,0.05))',
+  regenerative: 'linear-gradient(135deg, rgba(74,222,128,0.10), rgba(197,99,114,0.05))',
 };
 
 /**

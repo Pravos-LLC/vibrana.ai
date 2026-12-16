@@ -41,11 +41,11 @@ export function ReadinessCard({ result, assessmentHref, onSetBaseline }: { resul
               <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`} className="-rotate-90" aria-hidden>
                 <defs>
                   <linearGradient id="sim-readiness-ring" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#7c3aed" />
-                    <stop offset="100%" stopColor="#2dd4bf" />
+                    <stop offset="0%" stopColor="var(--visual-plum)" />
+                    <stop offset="100%" stopColor="var(--visual-gold)" />
                   </linearGradient>
                 </defs>
-                <circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} fill="none" strokeWidth={STROKE} className="stroke-[rgba(120,120,140,0.2)]" />
+                <circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} fill="none" strokeWidth={STROKE} className="stroke-line" />
                 <motion.circle
                   cx={SIZE / 2}
                   cy={SIZE / 2}

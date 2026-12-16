@@ -35,8 +35,8 @@ function ChecklistItem({ children }: { children: React.ReactNode }) {
       <motion.span
         className="mt-0.5 flex h-7 w-7 flex-none items-center justify-center rounded-full text-brand-violet-strong"
         style={{
-          background: 'linear-gradient(135deg, rgba(124,58,237,0.20), rgba(45,212,191,0.22))',
-          boxShadow: 'inset 0 0 0 1px rgba(124,58,237,0.28)',
+          background: 'linear-gradient(135deg, rgba(139,99,180,0.20), rgba(218,150,80,0.22))',
+          boxShadow: 'inset 0 0 0 1px rgba(139,99,180,0.28)',
         }}
         initial={{ opacity: 0, scale: 0.5 }}
         whileInView={{ opacity: 1, scale: 1 }}
@@ -100,7 +100,7 @@ export function FromToSection({ from, to }: { from: FromToSide; to: FromToSide }
           style={{ scaleY: draw }}
         />
         <div className="sticky top-1/2 flex -translate-y-1/2 justify-center">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-surface-base shadow-[0_0_0_1px_var(--border-subtle),0_4px_18px_rgba(124,58,237,0.22)]">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-surface-base shadow-[0_0_0_1px_var(--border-subtle),0_4px_18px_rgba(139,99,180,0.22)]">
             <span className="h-2.5 w-2.5 rounded-full" style={{ background: 'var(--gradient-prism)' }} />
           </span>
         </div>
@@ -112,7 +112,7 @@ export function FromToSection({ from, to }: { from: FromToSide; to: FromToSide }
       </div>
 
       {/* TO: framed arrival */}
-      <RevealGroup className="rounded-3xl border border-line-subtle bg-surface-frost p-4 shadow-[0_8px_40px_rgba(124,58,237,0.08)] backdrop-blur-md sm:p-6">
+      <RevealGroup className="rounded-3xl border border-line-subtle bg-surface-frost p-4 shadow-[0_8px_40px_rgba(139,99,180,0.08)] backdrop-blur-md sm:p-6">
         <RevealItem>
           <ParallaxMedia
             src={to.image.src}

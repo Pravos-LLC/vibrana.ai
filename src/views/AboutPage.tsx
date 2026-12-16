@@ -117,7 +117,7 @@ function TeamCard({ member }: { member: TeamMember }) {
       ) : (
         <div
           className="flex h-16 w-16 flex-none items-center justify-center rounded-full text-lg font-semibold text-brand-violet-strong"
-          style={{ background: 'rgba(124,58,237,0.10)' }}
+          style={{ background: 'rgba(139,99,180,0.10)' }}
           aria-hidden
         >
           {initials}

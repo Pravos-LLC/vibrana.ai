@@ -14,9 +14,9 @@ import {
  * density, 4px type. Here each product has its own frame language and accent (set by
  * DistinctProductFrame), its own density, and a layout that reflows instead of scaling:
  *
- * - Insurtech call reviews: an operator console. Dense, violet, a live transcript beside the
+ * - Insurtech call reviews: an operator console. Dense, with a live transcript beside the
  *   real-time scores and the script checklist.
- * - Real-estate knowledge assistant: a reading pane. Airy, teal, one cited reply in German with
+ * - Real-estate knowledge assistant: a reading pane. Airy, with one cited reply in German with
  *   its sources and the review step.
  *
  * Under 640px each shows a purpose-made crop (the scores and nudge; the reply and its review
@@ -216,7 +216,7 @@ export function RealEstateAnswerScreen() {
           </div>
           <div className="mt-1 text-[13px] leading-snug text-ink-secondary">{MERIDIAN_REPLY_LABELS.reviewReason}</div>
           <div className="mt-3">
-            <span className="inline-flex rounded-lg bg-[#0f766e] px-3.5 py-2 text-[13px] font-semibold text-white">{MERIDIAN_REPLY_LABELS.approveCta}</span>
+            <span className="inline-flex rounded-lg bg-copper px-3.5 py-2 text-[13px] font-semibold text-surface-base">{MERIDIAN_REPLY_LABELS.approveCta}</span>
           </div>
         </div>
       </div>

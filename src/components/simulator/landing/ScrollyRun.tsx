@@ -124,8 +124,8 @@ function ReadinessView({ run }: { run: Run }) {
             <p className="mt-3 type-xs text-ink-tertiary">{R.cost}</p>
             <p className="font-display type-lg font-semibold tabular text-ink">{formatMoney(cost, 'USD', { compact: true })}</p>
             <p className="type-xs text-ink-tertiary">{R.sameInAll}</p>
-            <div className="mt-2 h-1.5 rounded-full bg-[rgba(124,58,237,0.12)]">
-              <div className="h-full rounded-full bg-brand-violet-strong" style={{ width: `${(cost / maxCost) * 100}%` }} />
+            <div className="mt-2 h-1.5 rounded-full bg-copper/10">
+              <div className="h-full rounded-full bg-copper" style={{ width: `${(cost / maxCost) * 100}%` }} />
             </div>
           </div>
         )
@@ -147,7 +147,7 @@ function View({ id, run }: { id: StepId; run: Run }) {
           <RoadmapStrip result={run.cautious} ghost={run.steady} caption={SIM_MINI.roadmapLabel} label={SIM_MINI.roadmapAria(SIM_PACES.cautious.label.toLowerCase())} />
           <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 type-xs text-ink-secondary">
             <span className="inline-flex items-center gap-2">
-              <span aria-hidden className="inline-block h-0.5 w-5 rounded bg-brand-violet-strong" />
+              <span aria-hidden className="inline-block h-0.5 w-5 rounded bg-copper" />
               {SIM_PACES.cautious.label}
             </span>
             <span className="inline-flex items-center gap-2">
@@ -175,7 +175,7 @@ const VIEW_CAPTION: Partial<Record<StepId, string>> = {
 }
 
 const pill = (on: boolean) =>
-  cn('inline-flex items-center rounded-full border px-3 py-1 type-xs transition-colors duration-200', on ? 'border-brand-violet bg-[rgba(124,58,237,0.09)] text-ink' : 'border-line-subtle text-ink-tertiary')
+  cn('inline-flex items-center rounded-full border px-3 py-1 type-xs transition-colors duration-200', on ? 'border-brand-violet bg-copper/10 text-ink' : 'border-line-subtle text-ink-tertiary')
 
 /** The sticky panel: the sandbox's inputs as the run sets them, its three outputs, and the step's picture. */
 function Panel({
@@ -201,7 +201,7 @@ function Panel({
   return (
     <div
       className={cn(
-        'flex flex-col overflow-hidden rounded-[1.5rem] border border-line-subtle bg-surface-base shadow-[0_30px_80px_rgba(30,27,75,0.10)]',
+        'flex flex-col overflow-hidden rounded-[1.5rem] border border-line-subtle bg-surface-base shadow-[0_30px_80px_rgba(25,21,41,0.10)]',
         // Pinned beside the captions it never outgrows the viewport, less the nav and the sticky CTA bar: the picture scrolls, the hand-back button stays.
         capped && 'max-h-[calc(100dvh-11.5rem)]',
       )}

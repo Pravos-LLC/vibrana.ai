@@ -5,9 +5,9 @@ import { cn } from './utils/cn';
 type Tint = 'violet' | 'blue' | 'cyan' | 'emerald' | 'amber' | 'red' | 'neutral';
 
 const TINT: Record<Tint, { bg: string; fg: string; border: string }> = {
-  violet: { bg: 'rgba(124,58,237,0.10)', fg: 'var(--violet-strong)', border: 'rgba(124,58,237,0.22)' },
-  blue: { bg: 'rgba(59,130,246,0.10)', fg: 'var(--blue-strong)', border: 'rgba(59,130,246,0.22)' },
-  cyan: { bg: 'rgba(45,212,191,0.12)', fg: 'var(--cyan-strong)', border: 'rgba(45,212,191,0.28)' },
+  violet: { bg: 'rgba(139,99,180,0.10)', fg: 'var(--violet-strong)', border: 'rgba(139,99,180,0.22)' },
+  blue: { bg: 'rgba(197,99,114,0.10)', fg: 'var(--blue-strong)', border: 'rgba(197,99,114,0.22)' },
+  cyan: { bg: 'rgba(218,150,80,0.12)', fg: 'var(--cyan-strong)', border: 'rgba(218,150,80,0.28)' },
   emerald: { bg: 'rgba(74,222,128,0.12)', fg: 'var(--emerald-strong)', border: 'rgba(74,222,128,0.28)' },
   amber: { bg: 'rgba(245,158,11,0.12)', fg: 'var(--amber-strong)', border: 'rgba(245,158,11,0.28)' },
   red: { bg: 'rgba(239,68,68,0.10)', fg: 'var(--red-strong)', border: 'rgba(239,68,68,0.22)' },

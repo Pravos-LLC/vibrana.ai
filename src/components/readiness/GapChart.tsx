@@ -117,7 +117,7 @@ export function GapChart({ title, subtitle, legend, tableToggle, chartToggle, co
                         <span
                           aria-hidden
                           className="absolute top-1/2 h-[2px] -translate-y-1/2 rounded-full"
-                          style={{ left: `${r.rest}%`, width: `${r.leaders - r.rest}%`, background: on ? 'rgba(124,58,237,0.45)' : 'rgba(124,58,237,0.22)' }}
+                          style={{ left: `${r.rest}%`, width: `${r.leaders - r.rest}%`, background: on ? 'rgba(139,99,180,0.45)' : 'rgba(139,99,180,0.22)' }}
                         />
                         <span
                           aria-hidden

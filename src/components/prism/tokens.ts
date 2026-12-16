@@ -1,10 +1,25 @@
+/** Stable colors for exports that cannot resolve CSS, such as generated SVGs. */
+export const visualColors = {
+  plum: '#674282',
+  rose: '#963f54',
+  gold: '#96521d',
+  ink: '#191529',
+} as const
+
+/** Midtones for translucent decorative strokes on either ground. */
+export const visualStrokes = {
+  plum: [139, 99, 180],
+  rose: [197, 99, 114],
+  gold: [218, 150, 80],
+} as const
+
 /** The public design tokens mirror app/globals.css. Prefer runtime variables in components. */
 /** Accent spectrum + WCAG-deepened text variants (Paper). */
 export const prismColors = {
   violet: '#6741a2',
   violetTint: '#8862bc',
   blue: '#4267ba',
-  cyan: '#2dd4bf',
+  cyan: '#b46536',
   emerald: '#4ade80',
   red: '#ef4444',
   amber: '#f59e0b',
@@ -12,7 +27,7 @@ export const prismColors = {
   // Deepened accent-as-text colors (WCAG AA on white).
   violetStrong: '#6741a2',
   blueStrong: '#264f92',
-  cyanStrong: '#20665e',
+  cyanStrong: visualColors.gold,
   emeraldStrong: '#16a34a',
   amberStrong: '#b45309',
   redStrong: '#dc2626',
@@ -57,12 +72,11 @@ export const prismMidnight = {
 export const prismGradients = {
   prism: 'linear-gradient(112deg, #4361bb, #8454ca 35%, #cd506c 70%, #ecaa57)',
   warm: 'linear-gradient(135deg, #ef4444 0%, #f59e0b 50%, #fcd34d 100%)',
-  regenerative: 'linear-gradient(135deg, #4ade80 0%, #2dd4bf 50%, #3b82f6 100%)',
+  regenerative: 'linear-gradient(135deg, #8b63b4, #c56372, #da9650)',
   prismText: 'linear-gradient(105deg, #34519a, #6741a2 48%, #943d51)',
   warmText: 'linear-gradient(135deg, #dc2626 0%, #d97706 50%, #b45309 100%)',
-  regenerativeText: 'linear-gradient(135deg, #16a34a 0%, #0d9488 50%, #2563eb 100%)',
-  rainbow:
-    'linear-gradient(135deg, rgba(224,86,98,0.95), rgba(232,150,40,0.95), rgba(40,200,120,0.95), rgba(45,150,230,0.95), rgba(150,70,230,0.95), rgba(224,86,98,0.95))',
+  regenerativeText: 'linear-gradient(135deg, #674282, #963f54, #96521d)',
+  rainbow: 'linear-gradient(112deg, #4361bb, #8454ca 35%, #cd506c 70%, #ecaa57)',
 } as const;
 
 /** Typography — shared across themes (fluid clamp). */

@@ -1,8 +1,7 @@
 'use client'
-import { CURRICULUM_HERO_GEOMETRY } from '@/src/curriculum-content'
+import { LearningDashboardPreview, LessonCollage, ReadinessProfilePreview } from '@/src/components/curriculum/PlatformPreviews'
 
 import Link from 'next/link'
-import Image from '@/src/components/PublicDemoImage'
 import { ArrowRight, Check } from 'lucide-react'
 import { EnterprisePageShell } from '@/src/components/enterprise/EnterprisePageShell'
 import { Button, Eyebrow, GradientText, Heading, Reveal, RoleImage, BrowserFrame, PhoneFrame, cn } from '@/src/components/prism'
@@ -54,18 +53,7 @@ export default function CurriculumPage() {
             </div>
           </div>
 
-          {/* Live platform preview — tablet (curriculum), laptop (admin dashboard),
-              phone (day lesson) screenshots, layered as one hero collage. */}
-          <div className="hidden lg:block" aria-hidden>
-            <Image
-              src={"/assets/public-demo/platform-hero.svg"}
-              alt=""
-              width={CURRICULUM_HERO_GEOMETRY.width}
-              height={CURRICULUM_HERO_GEOMETRY.height}
-              className="mx-auto h-auto w-full max-w-xl"
-              priority
-            />
-          </div>
+          <LessonCollage />
         </div>
       </section>
 
@@ -79,7 +67,7 @@ export default function CurriculumPage() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {CURRICULUM_HOW_IT_WORKS.map((step, i) => (
               <div key={step.title} className={cn('overflow-hidden', CARD)}>
-                <RoleImage src={step.image} alt={step.imageAlt} accents={step.accents} seed={i + 1} />
+                <RoleImage src={step.image} alt={step.imageAlt} />
                 <div className="p-6">
                   <div className="type-xs uppercase tracking-[0.12em] text-brand-violet-strong">
                     Step {i + 1}
@@ -93,8 +81,7 @@ export default function CurriculumPage() {
         </div>
       </section>
 
-      {/* Inside the platform — real product screenshots (framed), used sparingly:
-          one showcase block, learner experience + the org-side dashboard. */}
+      {/* Daily lesson captures and illustrated profiles with demo data. */}
       <section className="px-6 py-16">
         <div className="mx-auto max-w-6xl">
           <Eyebrow>Inside the platform</Eyebrow>
@@ -136,25 +123,15 @@ export default function CurriculumPage() {
           </div>
 
           {/* Supporting: readiness profile + org dashboard */}
-          <div className="mt-12 grid gap-8 sm:grid-cols-2">
-            <figure>
-              <BrowserFrame
-                src={"/assets/public-demo/readiness-profile-desktop.svg"}
-                alt="A participant's AI-readiness profile with a composite score and category breakdown"
-                width={1600}
-                height={1000}
-              />
+          <div className="mt-12 grid gap-8 lg:grid-cols-2">
+            <figure className="grid grid-rows-[1fr_auto]">
+              <ReadinessProfilePreview />
               <figcaption className="mt-4 text-sm leading-6 text-ink-secondary">
                 A personal AI-readiness profile, scored across capability areas.
               </figcaption>
             </figure>
-            <figure>
-              <BrowserFrame
-                src={"/assets/public-demo/admin-dashboard-desktop.svg"}
-                alt="The Vibrana admin dashboard showing engagement and progress analytics"
-                width={1600}
-                height={1000}
-              />
+            <figure className="grid grid-rows-[1fr_auto]">
+              <LearningDashboardPreview />
               <figcaption className="mt-4 text-sm leading-6 text-ink-secondary">
                 The org dashboard — engagement, progress and pulse at a glance.
               </figcaption>
@@ -239,7 +216,7 @@ export default function CurriculumPage() {
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {CURRICULUM_PROOF.stats.map((s) => (
               <div key={s.label} className={cn(CARD, 'p-6')}>
-                <div className="type-2xl font-display font-semibold text-gradient-prism">{s.value}</div>
+                <div className="type-2xl font-display font-semibold text-copper">{s.value}</div>
                 <p className="mt-2 text-sm leading-6 text-ink-secondary">{s.label}</p>
               </div>
             ))}
@@ -271,9 +248,9 @@ export default function CurriculumPage() {
           </p>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {CURRICULUM_PRICING.modelExplainer.map((m, i) => (
+            {CURRICULUM_PRICING.modelExplainer.map((m) => (
               <div key={m.part} className={cn('overflow-hidden', CARD)}>
-                <RoleImage src={m.image} alt={m.imageAlt} accents={m.accents} seed={i + 1} />
+                <RoleImage src={m.image} alt={m.imageAlt} />
                 <div className="p-6">
                   <div className="type-xs uppercase tracking-[0.12em] text-brand-violet-strong">{m.part}</div>
                   <div className="mt-2 type-base font-display font-semibold text-ink">{m.plain}</div>
@@ -317,31 +294,27 @@ export default function CurriculumPage() {
         </div>
       </section>
 
-      {/* Closing CTA — the landing point. A full-height, high-contrast handover
-          moment: the whole model pays off in "you keep the keys". Built light
-          (violet/cyan glow field + frosted panel + gradient headline), never a
-          dark block, per the Prism Light guardrail. */}
+      {/* Closing CTA */}
       <section className="relative isolate overflow-hidden px-6 py-16">
-        {/* Bold-but-light backdrop: layered brand-hue radial glows on white. */}
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10"
           style={{
             background:
-              'radial-gradient(60% 55% at 50% 8%, rgba(124,58,237,0.14) 0%, transparent 70%),' +
-              'radial-gradient(45% 45% at 12% 88%, rgba(59,130,246,0.12) 0%, transparent 70%),' +
-              'radial-gradient(45% 45% at 90% 82%, rgba(45,212,191,0.12) 0%, transparent 70%)',
+              'radial-gradient(60% 55% at 50% 8%, color-mix(in srgb, var(--visual-plum) 14%, transparent) 0%, transparent 70%),' +
+              'radial-gradient(45% 45% at 12% 88%, color-mix(in srgb, var(--visual-rose) 12%, transparent) 0%, transparent 70%),' +
+              'radial-gradient(45% 45% at 90% 82%, color-mix(in srgb, var(--visual-gold) 12%, transparent) 0%, transparent 70%)',
           }}
         />
         <Reveal className="mx-auto flex min-h-[80vh] max-w-5xl flex-col items-center justify-center text-center">
           <div
             className="w-full rounded-4xl border border-line bg-surface-frost px-6 py-16 backdrop-blur-md sm:px-12 md:py-24"
-            style={{ boxShadow: '0 40px 120px -40px rgba(124,58,237,0.35)' }}
+            style={{ boxShadow: '0 40px 120px -40px color-mix(in srgb, var(--visual-plum) 35%, transparent)' }}
           >
-            <Eyebrow gradient="prism">{CURRICULUM_CLOSING.eyebrow}</Eyebrow>
+            <Eyebrow>{CURRICULUM_CLOSING.eyebrow}</Eyebrow>
             <h2 className="mx-auto mt-6 max-w-4xl type-3xl font-display font-semibold leading-[1.05] tracking-tight text-ink md:type-4xl">
               {CURRICULUM_CLOSING.headlineLead}{' '}
-              <GradientText gradient="prism">{CURRICULUM_CLOSING.headlineAccent}</GradientText>
+              <GradientText className="font-serif-accent">{CURRICULUM_CLOSING.headlineAccent}</GradientText>
             </h2>
             <p className="mx-auto mt-8 max-w-2xl text-base leading-7 text-ink-secondary md:text-xl md:leading-8">
               {CURRICULUM_CLOSING.subhead}
@@ -355,7 +328,7 @@ export default function CurriculumPage() {
                 >
                   <span
                     className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full"
-                    style={{ background: 'rgba(124,58,237,0.10)' }}
+                    style={{ background: 'color-mix(in srgb, var(--visual-plum) 10%, transparent)' }}
                   >
                     <Check className="h-3.5 w-3.5 text-brand-violet-strong" aria-hidden />
                   </span>

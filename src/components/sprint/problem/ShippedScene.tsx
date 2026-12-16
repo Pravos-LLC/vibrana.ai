@@ -3,11 +3,11 @@
 import { motion, type Variants } from 'framer-motion'
 import { Check, Lock } from 'lucide-react'
 import { SPRINT_PROBLEM } from '@/src/ai-build-sprint-content'
-import { AMBER, BLUE, Chip, G, GREEN, Loop, P, PRISM, Scene, TEAL, VIOLET, Win, growVariants, popVariants } from './sceneKit'
+import { COPPER, Chip, G, GOLD, INK, Loop, P, PLUM, RIBBON, ROSE, Scene, Win, growVariants, popVariants } from './sceneKit'
 
 const { scene, closeCaption } = SPRINT_PROBLEM
 const BARS = [34, 52, 44, 68, 58, 82, 74]
-const SPARK = [VIOLET, BLUE, TEAL, GREEN, AMBER, '#ec4899', BLUE, TEAL]
+const SPARK = [PLUM, ROSE, GOLD, INK, COPPER, PLUM, ROSE, GOLD]
 
 const flipVariants: Variants = {
   hidden: { opacity: 0, y: 36, rotateY: 0 },
@@ -42,12 +42,12 @@ const face = { backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' 
 /** The close: the same window as the pilot, flipped to live; checks tick; a Shipped stamp lands. */
 export function ShippedScene({ still }: { still: boolean }) {
   return (
-    <Scene still={still} tint={[TEAL, GREEN]}>
+    <Scene still={still} tint={[GOLD, ROSE]}>
       <div className="absolute inset-x-[6%] inset-y-[7%]" style={{ perspective: 1400 }}>
         <motion.div variants={flipVariants} className="relative h-full w-full" style={{ transformStyle: 'preserve-3d' }}>
           {/* Front: the demo window from line one, still locked. */}
           <div className="absolute inset-0" style={face}>
-            <Win title={scene.windowTitle} badge={<span className="label-mono rounded-full border border-dashed px-2 py-0.5" style={{ color: AMBER, borderColor: AMBER }}>{scene.demoBadge}</span>}>
+            <Win title={scene.windowTitle} badge={<span className="label-mono rounded-full border border-dashed px-2 py-0.5" style={{ color: COPPER, borderColor: COPPER }}>{scene.demoBadge}</span>}>
               <div className="flex min-h-0 flex-1 flex-col gap-3 p-3 md:p-4">
                 <div className="grid grid-cols-3 gap-2">
                   {[0, 1, 2].map((i) => (
@@ -76,8 +76,8 @@ export function ShippedScene({ still }: { still: boolean }) {
             <Win
               title={scene.windowTitle}
               badge={
-                <span className="label-mono inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-brand-emerald-strong" style={{ background: 'rgba(34,197,94,0.14)' }}>
-                  <Loop animate={{ scale: [1, 1.7, 1], opacity: [1, 0.4, 1] }} duration={1.8} className="h-1.5 w-1.5 rounded-full" style={{ background: GREEN }} />
+                <span className="label-mono inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 bg-copper/10 text-copper">
+                  <Loop animate={{ scale: [1, 1.7, 1], opacity: [1, 0.4, 1] }} duration={1.8} className="h-1.5 w-1.5 rounded-full" style={{ background: COPPER }} />
                   live
                 </span>
               }
@@ -86,13 +86,13 @@ export function ShippedScene({ still }: { still: boolean }) {
                 <div className="grid min-h-0 flex-1 grid-cols-[1.15fr_1fr] gap-3">
                   <div className="flex min-h-0 items-end gap-1.5 rounded-lg border border-line-subtle bg-surface-raised px-2.5 pb-2 pt-3">
                     {BARS.map((h, i) => (
-                      <P key={i} variants={growVariants} className="flex-1 origin-bottom rounded-t-md" style={{ height: `${h}%`, background: `linear-gradient(to top, ${VIOLET}, ${TEAL})` }} />
+                      <P key={i} variants={growVariants} className="flex-1 origin-bottom rounded-t-md" style={{ height: `${h}%`, background: `linear-gradient(to top, ${PLUM}, ${GOLD})` }} />
                     ))}
                   </div>
                   <G className="flex flex-col justify-between gap-2" stagger={0.14}>
                     {scene.checks.map((label) => (
                       <P key={label} c={{ x: 28, y: 0, r: 8 }} className="flex items-center gap-2 rounded-lg border border-line-subtle bg-surface-raised px-2 py-2 text-[11.5px] font-medium text-ink md:text-[12.5px]">
-                        <motion.span variants={popVariants} className="grid h-4 w-4 shrink-0 place-items-center rounded-full text-white md:h-[18px] md:w-[18px]" style={{ background: GREEN }}>
+                        <motion.span variants={popVariants} className="grid h-4 w-4 shrink-0 place-items-center rounded-full text-surface-base md:h-[18px] md:w-[18px]" style={{ background: COPPER }}>
                           <Check className="h-2.5 w-2.5 md:h-3 md:w-3" strokeWidth={3.5} />
                         </motion.span>
                         <span className="truncate">{label}</span>
@@ -102,14 +102,14 @@ export function ShippedScene({ still }: { still: boolean }) {
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <G className="hidden -space-x-2 sm:flex" stagger={0.08}>
-                    {[VIOLET, BLUE, TEAL].map((c, i) => (
-                      <P key={i} variants={popVariants} className="grid h-7 w-7 place-items-center rounded-full border-2 text-[10px] font-bold text-white" style={{ background: c, borderColor: GREEN }}>
+                    {[PLUM, ROSE, GOLD].map((c, i) => (
+                      <P key={i} variants={popVariants} className="grid h-7 w-7 place-items-center rounded-full border-2 text-[10px] font-bold text-surface-base" style={{ background: c, borderColor: COPPER }}>
                         {['A', 'B', 'C'][i]}
                       </P>
                     ))}
                   </G>
                   <P c={{ x: 20, r: 6 }}>
-                    <Chip dot={GREEN} className="text-[10.5px]">{closeCaption}</Chip>
+                    <Chip dot={COPPER} className="text-[10.5px]">{closeCaption}</Chip>
                   </P>
                 </div>
               </G>
@@ -118,14 +118,14 @@ export function ShippedScene({ still }: { still: boolean }) {
         </motion.div>
       </div>
 
-      <motion.span variants={ringVariants} aria-hidden className="pointer-events-none absolute bottom-[36%] left-[36%] h-24 w-24 rounded-full border-2" style={{ borderColor: TEAL }} />
+      <motion.span variants={ringVariants} aria-hidden className="pointer-events-none absolute bottom-[36%] left-[36%] h-24 w-24 rounded-full border-2" style={{ borderColor: GOLD }} />
       {SPARK.map((c, i) => (
         <motion.span key={i} custom={i} variants={sparkVariants} aria-hidden className="pointer-events-none absolute bottom-[45%] left-[44%] h-2 w-2 rounded-full" style={{ background: c }} />
       ))}
       <motion.div variants={stampVariants} className="absolute bottom-[30%] left-[30%]" style={{ transformOrigin: 'center' }}>
-        <div className="rounded-xl p-[3px] shadow-[0_18px_34px_-12px_rgba(45,212,191,0.55)]" style={{ background: PRISM }}>
+        <div className="rounded-xl p-[3px] shadow-[0_18px_34px_-12px_rgba(25,17,39,0.24)]" style={{ background: RIBBON }}>
           <div className="rounded-[9px] bg-surface-base px-4 py-1.5">
-            <span className="font-label text-[18px] font-bold uppercase tracking-[0.12em] md:text-[22px]" style={{ background: 'var(--gradient-prism-text)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>
+            <span className="font-label text-[18px] font-bold uppercase tracking-[0.12em] md:text-[22px]" style={{ color: COPPER }}>
               {scene.shipped}
             </span>
           </div>

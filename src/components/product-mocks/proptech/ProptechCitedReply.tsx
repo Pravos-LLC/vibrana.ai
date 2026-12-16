@@ -155,7 +155,7 @@ export function ProptechCitedReply({ t = 1 }: ProptechCitedReplyProps) {
           </div>
 
           <div className="flex-1 overflow-hidden p-4" data-focus="draft">
-            <div className="rounded-xl rounded-tr-sm border border-[rgba(124,58,237,0.22)] bg-white px-3.5 py-3">
+            <div className="rounded-xl rounded-tr-sm border border-line bg-white px-3.5 py-3">
               <p className="min-h-[88px] text-[11px] leading-relaxed text-ink">
                 {draft}
                 {typing ? (
@@ -179,8 +179,8 @@ export function ProptechCitedReply({ t = 1 }: ProptechCitedReplyProps) {
             data-focus="review"
             className="flex items-center gap-3 border-t px-4 py-3"
             style={{
-              borderColor: `rgba(124,58,237,${0.08 + 0.18 * waiting})`,
-              background: `rgba(124,58,237,${0.035 * waiting})`,
+              borderColor: `color-mix(in srgb, var(--visual-plum) ${(0.08 + 0.18 * waiting) * 100}%, transparent)`,
+              background: `color-mix(in srgb, var(--visual-plum) ${(0.035 * waiting) * 100}%, transparent)`,
             }}
           >
             <UserCheck className="h-4 w-4 shrink-0 text-brand-violet-strong" style={{ opacity: 0.4 + 0.6 * waiting }} />
@@ -192,7 +192,7 @@ export function ProptechCitedReply({ t = 1 }: ProptechCitedReplyProps) {
               <span
                 className="absolute inset-0 flex items-center justify-center rounded-lg text-[10px] font-medium text-white"
                 style={{
-                  background: 'var(--gradient-prism)',
+                  background: 'var(--gradient-prism-fill)',
                   opacity: (1 - approved) * (0.35 + 0.65 * waiting),
                   transform: `scale(${1 - 0.05 * Math.sin(Math.PI * press)})`,
                 }}
@@ -204,8 +204,8 @@ export function ProptechCitedReply({ t = 1 }: ProptechCitedReplyProps) {
                 style={{
                   opacity: approved,
                   color: 'var(--emerald-strong)',
-                  borderColor: 'rgba(74,222,128,0.4)',
-                  background: 'rgba(74,222,128,0.10)',
+                  borderColor: 'color-mix(in srgb, var(--emerald-strong) 40%, transparent)',
+                  background: 'color-mix(in srgb, var(--emerald-strong) 10%, transparent)',
                 }}
               >
                 <Check className="h-3 w-3" strokeWidth={2.5} />
@@ -226,11 +226,11 @@ function CiteChip({ n, pop = 1 }: { n: number; pop?: number }) {
     <span
       className="mx-0.5 inline-flex h-[14px] min-w-[14px] items-center justify-center rounded px-1 align-[1px] font-mono text-[8.5px] font-semibold"
       style={{
-        color: 'var(--cyan-strong)',
-        background: 'rgba(45,212,191,0.14)',
-        border: '1px solid rgba(45,212,191,0.35)',
+        color: 'var(--copper)',
+        background: 'color-mix(in srgb, var(--visual-gold) 14%, transparent)',
+        border: '1px solid color-mix(in srgb, var(--visual-gold) 35%, transparent)',
         transform: scale !== 1 ? `scale(${scale})` : undefined,
-        boxShadow: pop < 1 ? `0 0 ${8 * (1 - pop)}px rgba(45,212,191,${0.6 * (1 - pop)})` : undefined,
+        boxShadow: pop < 1 ? `0 0 ${8 * (1 - pop)}px color-mix(in srgb, var(--visual-gold) ${(0.6 * (1 - pop)) * 100}%, transparent)` : undefined,
       }}
     >
       {n}

@@ -70,7 +70,7 @@ export default function RoiCalculatorPage() {
             </ol>
           </Reveal>
           <Reveal y={20} delay={0.08} className="md:pt-16">
-            <ul className="space-y-4 border-l-2 border-[rgba(124,58,237,0.35)] pl-5">
+            <ul className="space-y-4 border-l-2 border-[rgba(139,99,180,0.35)] pl-5">
               {ROI_METHOD.rules.map((rule) => (
                 <li key={rule} className="text-ink">{rule}</li>
               ))}

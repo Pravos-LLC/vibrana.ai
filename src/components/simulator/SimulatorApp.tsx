@@ -510,14 +510,14 @@ export function Reading({ domain, progress: controlled }: { domain: string; prog
     <div aria-live="polite">
       <p className="type-xs font-medium text-ink-tertiary">{s.reading.label}</p>
       <p className="mt-1 font-display type-xl font-semibold text-ink">{domain}</p>
-      <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[rgba(15,15,17,0.06)]">
-        <div className="h-full rounded-full bg-[linear-gradient(90deg,#7c3aed,#3b82f6,#2dd4bf)]" style={{ width: `${progress * 100}%` }} />
+      <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-line-subtle">
+        <div className="h-full rounded-full [background:var(--visual-gradient)]" style={{ width: `${progress * 100}%` }} />
       </div>
       <ul className="mt-4 space-y-1.5">
         {s.reading.lines.map((line, i) => (
           <li key={line} className={`flex items-center gap-2 type-sm transition-colors ${i < active ? 'text-ink-secondary' : i === active ? 'text-ink' : 'text-ink-tertiary'}`}>
-            <span className={`inline-flex h-4 w-4 items-center justify-center rounded-full ${i < active ? 'bg-[rgba(124,58,237,0.12)]' : ''}`}>
-              {i < active ? <Check className="h-3 w-3 text-brand-violet-strong" aria-hidden /> : <span className={`h-1.5 w-1.5 rounded-full ${i === active ? 'animate-pulse bg-brand-violet' : 'bg-[rgba(15,15,17,0.2)]'}`} />}
+            <span className={`inline-flex h-4 w-4 items-center justify-center rounded-full ${i < active ? 'bg-brand-violet-strong/10' : ''}`}>
+              {i < active ? <Check className="h-3 w-3 text-brand-violet-strong" aria-hidden /> : <span className={`h-1.5 w-1.5 rounded-full ${i === active ? 'animate-pulse bg-brand-violet' : 'bg-line-strong'}`} />}
             </span>
             {line}
           </li>
@@ -564,7 +564,7 @@ function SectorChipLogo({ id }: { id: SectorId }) {
 
 const chip = (on: boolean) =>
   `inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 type-sm transition-[border-color,background-color,transform] active:scale-[0.97] ${
-    on ? 'border-brand-violet bg-[rgba(124,58,237,0.07)] text-ink' : 'border-line text-ink-secondary hover:border-line-strong hover:text-ink'
+    on ? 'border-brand-violet bg-brand-violet-strong/10 text-ink' : 'border-line text-ink-secondary hover:border-line-strong hover:text-ink'
   }`
 
 export function SetupControls(p: SetupProps) {
@@ -640,7 +640,7 @@ export function SetupControls(p: SetupProps) {
             return (
               <label
                 key={id}
-                className={`relative flex cursor-pointer flex-col gap-1.5 rounded-xl border p-3.5 transition-[border-color,background-color] ${on ? 'border-brand-violet bg-[rgba(124,58,237,0.045)]' : 'border-line-subtle hover:border-line'}`}
+                className={`relative flex cursor-pointer flex-col gap-1.5 rounded-xl border p-3.5 transition-[border-color,background-color] ${on ? 'border-brand-violet bg-brand-violet-strong/10' : 'border-line-subtle hover:border-line'}`}
               >
                 <input type="radio" name="sim-data" className="sr-only" checked={on} onChange={() => p.onDataRule(id)} />
                 <span className="flex items-center gap-2">
@@ -743,8 +743,8 @@ export function SetupControls(p: SetupProps) {
                 const on = p.tools.includes(id)
                 const t = TOOLING[id]
                 return (
-                  <label key={id} className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition-[border-color,background-color] ${on ? 'border-brand-violet bg-[rgba(124,58,237,0.045)]' : 'border-line-subtle hover:border-line'}`}>
-                    <input type="checkbox" className="mt-1 accent-[#7c3aed]" checked={on} onChange={() => p.onTools(on ? p.tools.filter((x) => x !== id) : [...p.tools, id])} />
+                  <label key={id} className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition-[border-color,background-color] ${on ? 'border-brand-violet bg-brand-violet-strong/10' : 'border-line-subtle hover:border-line'}`}>
+                    <input type="checkbox" className="mt-1 accent-brand-violet" checked={on} onChange={() => p.onTools(on ? p.tools.filter((x) => x !== id) : [...p.tools, id])} />
                     <span className="min-w-0">
                       <span className="block type-sm font-medium text-ink">{t.label}</span>
                       <span className="block type-xs text-ink-tertiary">

@@ -10,7 +10,7 @@ import { useWidth } from './CostChart'
 const N = SIM_DELIVERY.net
 const PAD = { top: 16, right: 92, bottom: 26, left: 64 }
 const TICKS = [0, 6, 12, 18, 24]
-const COLORS: Record<Delivery, string> = { consultant: '#7c3aed', diy: '#64748b' }
+const COLORS: Record<Delivery, string> = { consultant: 'var(--visual-rose)', diy: 'var(--text-secondary)' }
 const ORDER: Delivery[] = ['consultant', 'diy']
 
 /**
@@ -52,7 +52,7 @@ export function NetChart({ comparison, active, currency }: { comparison: Record<
             return (
               <li key={d} className="min-w-[10rem]">
                 <p className="flex items-center gap-2 type-xs font-medium text-ink-secondary">
-                  <span aria-hidden className="inline-block h-2 w-5 rounded-full" style={{ background: COLORS[d], opacity: d === active ? 1 : 0.55 }} />
+                  <span aria-hidden className="inline-block h-2 w-5 rounded-full" style={{ background: COLORS[d], opacity: d === active ? 1 : 0.85 }} />
                   {SIM_DELIVERY.options[d]}
                 </p>
                 <p className="mt-1 font-display type-xl font-semibold tabular-nums text-ink">{formatMoney(end(d), currency, { compact: true })}</p>
@@ -70,7 +70,7 @@ export function NetChart({ comparison, active, currency }: { comparison: Record<
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="block max-w-full" role="img" aria-label={N.heading} onMouseLeave={() => setHover(null)}>
           {yTicks.map((v) => (
             <g key={v}>
-              <line x1={PAD.left} x2={W - PAD.right} y1={y(v)} y2={y(v)} stroke={v === 0 ? 'rgba(120,120,140,0.55)' : 'rgba(120,120,140,0.14)'} strokeDasharray={v === 0 ? '4 3' : undefined} />
+              <line x1={PAD.left} x2={W - PAD.right} y1={y(v)} y2={y(v)} stroke={v === 0 ? 'var(--border-strong)' : 'var(--border-subtle)'} strokeDasharray={v === 0 ? '4 3' : undefined} />
               <text x={PAD.left - 8} y={y(v) + 4} textAnchor="end" className="fill-ink-tertiary" style={{ fontSize: 11 }}>
                 {formatMoney(v, currency, { compact: true })}
               </text>
@@ -92,7 +92,7 @@ export function NetChart({ comparison, active, currency }: { comparison: Record<
               strokeWidth={d === active ? 2.75 : 2}
               strokeLinecap="round"
               strokeLinejoin="round"
-              opacity={d === active ? 1 : 0.6}
+              opacity={d === active ? 1 : 0.85}
               initial={{ pathLength: reduce ? 1 : 0 }}
               whileInView={{ pathLength: 1 }}
               viewport={{ once: true, amount: 0.4 }}
@@ -129,7 +129,7 @@ export function NetChart({ comparison, active, currency }: { comparison: Record<
           {Array.from({ length: 25 }, (_, i) => (
             <rect key={i} x={x(i) - innerW / 48} y={PAD.top} width={innerW / 24} height={innerH} fill="transparent" onMouseEnter={() => setHover(i)} />
           ))}
-          {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={H - PAD.bottom} stroke="rgba(120,120,140,0.4)" />}
+          {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={H - PAD.bottom} stroke="var(--border-strong)" />}
         </svg>
         {hover !== null && (
           <div

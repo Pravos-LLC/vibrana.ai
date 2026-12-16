@@ -107,7 +107,7 @@ export default function AIReadinessPage({ sample }: { sample: SampleReport }) {
                 <h2 className="font-display font-semibold text-ink" style={H2}>{DO.title}</h2>
                 <Steps items={DO.items} />
               </div>
-              <Plate caption={CHAPTERS.figures.question} tone>
+              <Plate caption={CHAPTERS.figures.question}>
                 {/* On phones the shot crops to the question itself, at a size that can be read. */}
                 <div className="relative aspect-[6/5] md:aspect-[16/10]">
                   <Image src={QUESTION.path} alt={QUESTION.alt} fill sizes="(max-width: 768px) 150vw, (max-width: 1024px) 92vw, 560px" className="object-cover object-[92%_0%] md:object-center" />
@@ -115,7 +115,7 @@ export default function AIReadinessPage({ sample }: { sample: SampleReport }) {
               </Plate>
             </div>
             <div className="mt-20 grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14">
-              <Plate caption={CHAPTERS.figures.loop} className="lg:order-first" bare tone>
+              <Plate caption={CHAPTERS.figures.loop} className="lg:order-first" bare>
                 <ScreenLoop wide={LOOP_WIDE} tall={LOOP_TALL} label={LOOP_WIDE.mp4.alt} labels={CHAPTERS.loopControls} />
               </Plate>
               <div>
@@ -371,16 +371,12 @@ function Steps({ items }: { items: readonly string[] }) {
   )
 }
 
-/**
- * A product figure on a neutral mat, with its mono caption under it. `tone` quiets the capture's
- * own gradient wash (the page keeps one gradient per viewport) and dims it a little in dark mode,
- * where no dark capture of the assessment exists yet.
- */
-function Plate({ caption, className, bare, tone, children }: { caption: string; className?: string; bare?: boolean; tone?: boolean; children: React.ReactNode }) {
+// Keep product captures at their native brightness in both themes.
+function Plate({ caption, className, bare, children }: { caption: string; className?: string; bare?: boolean; children: React.ReactNode }) {
   return (
     <figure className={cn('m-0 min-w-0', className)}>
       <div className={cn('rounded-2xl border border-line bg-surface-raised p-2 sm:p-2.5', bare && 'max-md:mx-auto max-md:max-w-[380px] max-md:rounded-[30px]')}>
-        <div className={cn('overflow-hidden', bare ? 'rounded-xl max-md:rounded-[22px]' : 'rounded-xl', tone && 'saturate-[.55] dark:brightness-[.82]')}>
+        <div className={cn('overflow-hidden', bare ? 'rounded-xl max-md:rounded-[22px]' : 'rounded-xl')}>
           {children}
         </div>
       </div>

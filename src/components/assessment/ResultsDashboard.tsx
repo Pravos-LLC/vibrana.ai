@@ -1,4 +1,5 @@
 'use client';
+import { ARCHETYPE_COLORS } from '@/src/lib/assessment/dimension-colors';
 import { PublicDemoImg } from '@/src/components/PublicDemoImage'
 
 import { AssessmentResult, CompanyInsights } from '@/src/types/assessment';
@@ -71,8 +72,8 @@ function categorizeSignal(signal: string) {
   return {
     icon: <Info className="w-4 h-4 text-brand-blue-strong shrink-0 mt-0.5" />,
     type: 'info',
-    bgColor: 'bg-blue-500/5',
-    borderColor: 'border-blue-500/20',
+    bgColor: 'bg-brand-blue-strong/5',
+    borderColor: 'border-brand-blue-strong/20',
   };
 }
 
@@ -349,7 +350,7 @@ export default function ResultsDashboard({ result, assessmentId, analysisGenerat
                 <p className="type-xs text-ink-secondary mb-1">AI Archetype</p>
                 <p
                   className="text-lg font-semibold"
-                  style={{ color: archetype.color }}
+                  style={{ color: ARCHETYPE_COLORS[archetype.name] }}
                 >
                   {archetype.name}
                 </p>
@@ -374,9 +375,9 @@ export default function ResultsDashboard({ result, assessmentId, analysisGenerat
               </h1>
 
               {/* Executive Summary */}
-              <div className="p-5 bg-linear-to-br/srgb from-indigo-500/10 to-purple-500/10 rounded-xl border border-indigo-500/20">
+              <div className="p-5 bg-linear-to-br/srgb from-copper/10 to-brand-violet/5 rounded-xl border border-line">
                 <h2 className="type-sm font-semibold text-ink mb-3 flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-indigo-400" />
+                  <Sparkles className="w-4 h-4 text-copper" />
                   About you, from your website
                 </h2>
                 {companyInsights?.company_summary ? (
@@ -386,7 +387,7 @@ export default function ResultsDashboard({ result, assessmentId, analysisGenerat
                     </p>
                     <p className="type-sm text-ink-secondary leading-relaxed">
                       With an AI Readiness Score of <strong className="text-ink">{overallScore}/100</strong> and a{' '}
-                      <strong style={{ color: archetype.color }}>{archetype.name}</strong> profile, {companyData.name} demonstrates{' '}
+                      <strong style={{ color: ARCHETYPE_COLORS[archetype.name] }}>{archetype.name}</strong> profile, {companyData.name} demonstrates{' '}
                       {overallScore >= 70
                         ? 'broad self-reported foundations. This heuristic result still requires technical, governance, workforce, and operating diligence before any investment or deployment decision.'
                         : overallScore >= 50
@@ -432,7 +433,7 @@ export default function ResultsDashboard({ result, assessmentId, analysisGenerat
                 </div>
                 <div className="h-2 rounded-full bg-surface-card-hover overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-blue-500"
+                    className="h-full rounded-full bg-brand-blue-strong"
                     style={{ width: `${axisScores.vision}%` }}
                   />
                 </div>
@@ -447,7 +448,7 @@ export default function ResultsDashboard({ result, assessmentId, analysisGenerat
                 <div className="h-2 rounded-full bg-surface-card-hover overflow-hidden">
                   <div
                     className="h-full rounded-full"
-                    style={{ width: `${axisScores.ops}%`, background: 'linear-gradient(90deg, rgba(124,58,237,0.5), rgba(45,212,191,0.6))', boxShadow: 'inset 0 0 0 1px rgba(124,58,237,0.25)' }}
+                    style={{ width: `${axisScores.ops}%`, background: 'var(--copper)' }}
                   />
                 </div>
                 <p className="type-sm text-ink-secondary mt-2">Data, Technology & Talent</p>
@@ -485,7 +486,7 @@ export default function ResultsDashboard({ result, assessmentId, analysisGenerat
           <h2 className="heading-subsection mb-6">Dimension Scores</h2>
           <div className="rounded-xl overflow-hidden border border-line-subtle">
             {/* Table Header */}
-            <div className="bg-linear-to-r/srgb from-purple-600/15 to-teal-400/20 px-6 py-3 grid grid-cols-[1fr_120px_120px] gap-4">
+            <div className="bg-linear-to-r/srgb from-copper/10 to-brand-violet/10 px-6 py-3 grid grid-cols-[1fr_120px_120px] gap-4">
               <span className="text-sm font-semibold text-ink">Dimension</span>
               <span className="text-sm font-semibold text-ink text-center">Score</span>
               <span className="text-sm font-semibold text-ink text-center">Status</span>
@@ -561,7 +562,7 @@ export default function ResultsDashboard({ result, assessmentId, analysisGenerat
                             {companyInsights.tech_insights.ai_use_cases.map((useCase, i) => (
                               <span
                                 key={i}
-                                className="px-2 py-1 bg-blue-500/10 text-brand-blue-strong rounded text-xs border border-blue-500/20"
+                                className="px-2 py-1 bg-brand-blue-strong/10 text-brand-blue-strong rounded text-xs border border-brand-blue-strong/20"
                               >
                                 {useCase}
                               </span>
@@ -606,9 +607,9 @@ export default function ResultsDashboard({ result, assessmentId, analysisGenerat
         {/* Industry-Specific Insights Section */}
         {(analysis || analysisLoading) && (
           <section className="mb-12">
-            <div className="bg-linear-to-br/srgb from-indigo-900/20 to-purple-900/20 rounded-2xl border border-indigo-500/20 p-6 md:p-8">
+            <div className="bg-linear-to-br/srgb from-copper/10 to-brand-violet/5 rounded-2xl border border-line p-6 md:p-8">
               <h2 className="heading-subsection mb-6 flex items-center gap-3">
-                <svg className="h-5 w-5 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="h-5 w-5 text-copper" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                 </svg>
                 {AC.heading}
@@ -616,11 +617,11 @@ export default function ResultsDashboard({ result, assessmentId, analysisGenerat
               {analysisLoading ? (
                 <div className="flex flex-col items-center justify-center py-8 space-y-4">
                   <div className="relative">
-                    <div className="w-12 h-12 border-4 border-indigo-500/20 rounded-full" />
-                    <div className="absolute top-0 left-0 w-12 h-12 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+                    <div className="w-12 h-12 border-4 border-line rounded-full" />
+                    <div className="absolute top-0 left-0 w-12 h-12 border-4 border-copper border-t-transparent rounded-full animate-spin" />
                   </div>
                   <div className="text-center">
-                    <p className="text-sm text-indigo-300 font-medium">{AC.generatingTitle}</p>
+                    <p className="text-sm text-copper font-medium">{AC.generatingTitle}</p>
                     <p className="text-xs text-ink-secondary mt-1">{AC.generatingBody}</p>
                   </div>
                 </div>
@@ -690,7 +691,7 @@ export default function ResultsDashboard({ result, assessmentId, analysisGenerat
                   className="relative pl-10 border-l-2 border-line-subtle"
                 >
                   {/* Larger timeline dot */}
-                  <div className="absolute -left-4 top-0 w-8 h-8 rounded-full bg-linear-to-br/srgb from-indigo-500 to-purple-600 border-2 border-surface-base flex items-center justify-center shadow-lg">
+                  <div className="absolute -left-4 top-0 w-8 h-8 rounded-full bg-(image:--gradient-prism-fill) border-2 border-surface-base flex items-center justify-center shadow-lg">
                     <span className="text-sm font-bold text-white">{idx + 1}</span>
                   </div>
 
@@ -702,8 +703,8 @@ export default function ResultsDashboard({ result, assessmentId, analysisGenerat
                   <div className="p-6 rounded-xl bg-surface-card border border-line-subtle hover:bg-white/[0.07] transition-all">
                     {/* Phase header */}
                     <div className="flex items-center gap-4 mb-4">
-                      <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-500/30">
-                        <span className="text-sm font-semibold text-indigo-300">{rec.phase}</span>
+                      <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-raised border border-line">
+                        <span className="text-sm font-semibold text-copper">{rec.phase}</span>
                       </span>
                     </div>
 
@@ -729,10 +730,10 @@ export default function ResultsDashboard({ result, assessmentId, analysisGenerat
 
         {/* Whitepaper Upgrade Card */}
         <div className="mb-12">
-          <div className="p-6 md:p-8 rounded-2xl bg-linear-to-br/srgb from-purple-900/30 to-blue-900/30 border border-purple-500/20">
+          <div className="p-6 md:p-8 rounded-2xl bg-linear-to-br/srgb from-copper/10 to-brand-violet/5 border border-line">
             <div className="flex flex-col md:flex-row gap-6 items-start">
               {/* Icon */}
-              <div className="w-14 h-14 shrink-0 rounded-xl bg-linear-to-br/srgb from-purple-500/20 to-blue-500/20 border border-purple-500/30 flex items-center justify-center">
+              <div className="w-14 h-14 shrink-0 rounded-xl bg-linear-to-br/srgb from-copper/10 to-brand-violet/5 border border-line flex items-center justify-center">
                 <FileText className="w-7 h-7 text-brand-violet-strong" />
               </div>
 
@@ -769,7 +770,7 @@ export default function ResultsDashboard({ result, assessmentId, analysisGenerat
                   <button
                     onClick={handleWhitepaperDownload}
                     disabled={whitepaperSending}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-linear-to-r/srgb from-purple-600/20 to-blue-600/20 hover:from-purple-600/30 hover:to-blue-600/30 border border-violet-500/30 backdrop-blur-md text-ink font-medium rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-surface-card hover:bg-surface-card-hover border border-line backdrop-blur-md text-ink font-medium rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {whitepaperSending ? (
                       <>
@@ -790,7 +791,7 @@ export default function ResultsDashboard({ result, assessmentId, analysisGenerat
         </div>
 
         {/* CTA */}
-        <div className="p-8 rounded-2xl bg-linear-to-br/srgb from-indigo-900/40 to-violet-900/40 border border-indigo-500/20 text-center">
+        <div className="p-8 rounded-2xl bg-linear-to-br/srgb from-copper/10 to-brand-violet/5 border border-line text-center">
           <h2 className="heading-subsection mb-3">Want to talk it through?</h2>
           <p className="type-base text-ink-secondary mb-6 max-w-lg mx-auto">
             Book a 30-minute call with one of our builders to go through your results and pick a first workflow. No commitment.
@@ -800,7 +801,7 @@ export default function ResultsDashboard({ result, assessmentId, analysisGenerat
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackCallClick('report', entryRef.current)}
-            className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 type-base font-semibold text-indigo-900 hover:bg-indigo-50 transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-ink px-6 py-3 type-base font-semibold text-surface-base hover:opacity-90 transition-colors"
           >
             Book a 30-minute call
             <ArrowRight className="h-4 w-4" />

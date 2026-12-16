@@ -24,7 +24,7 @@ export function EngagementsSection({ lead, pair }: { lead: Engagement; pair: Eng
     <div className="space-y-6">
       <RevealGroup>
         <RevealItem>
-          <article className="grid overflow-hidden rounded-3xl border border-line-subtle bg-surface-raised shadow-[0_8px_40px_rgba(124,58,237,0.08)] lg:grid-cols-[7fr_5fr]">
+          <article className="grid overflow-hidden rounded-3xl border border-line-subtle bg-surface-raised shadow-[0_8px_40px_rgba(139,99,180,0.08)] lg:grid-cols-[7fr_5fr]">
             <div className="p-3 lg:p-4">
               <ParallaxMedia
                 src={lead.image.src}
@@ -41,7 +41,7 @@ export function EngagementsSection({ lead, pair }: { lead: Engagement; pair: Eng
       <RevealGroup className="grid gap-6 md:grid-cols-2">
         {pair.map((engagement, i) => (
           <RevealItem key={engagement.title} className="h-full">
-            <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-line-subtle bg-surface-raised shadow-[0_8px_40px_rgba(124,58,237,0.06)]">
+            <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-line-subtle bg-surface-raised shadow-[0_8px_40px_rgba(139,99,180,0.06)]">
               <div className="p-3">
                 <ParallaxMedia
                   src={engagement.image.src}
@@ -60,9 +60,9 @@ export function EngagementsSection({ lead, pair }: { lead: Engagement; pair: Eng
 }
 
 const ACCENTS = {
-  violet: { bg: 'rgba(124,58,237,0.10)', fg: 'var(--violet-strong)' },
-  blue: { bg: 'rgba(59,130,246,0.10)', fg: '#1d4ed8' },
-  cyan: { bg: 'rgba(45,212,191,0.14)', fg: '#0f766e' },
+  violet: { bg: 'rgba(139,99,180,0.10)', fg: 'var(--violet-strong)' },
+  blue: { bg: 'rgba(197,99,114,0.10)', fg: 'var(--visual-rose)' },
+  cyan: { bg: 'rgba(218,150,80,0.14)', fg: 'var(--visual-gold)' },
 } as const
 
 function EngagementBody({

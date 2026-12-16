@@ -24,7 +24,7 @@ export function MacBookFrame({ children, url, className, label }: MacBookFramePr
         className="pointer-events-none absolute -inset-8 -z-10"
         style={{
           background:
-            'radial-gradient(62% 58% at 50% 42%, rgba(124,58,237,0.12), transparent 74%)',
+            'radial-gradient(62% 58% at 50% 42%, color-mix(in srgb, var(--visual-rose) 12%, transparent), transparent 74%)',
           filter: 'blur(10px)',
         }}
       />
